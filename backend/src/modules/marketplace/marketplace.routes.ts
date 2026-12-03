@@ -2,7 +2,8 @@ import { Router } from "express";
 import { z } from "zod";
 import { ListingType, Prisma, Rarity } from "@prisma/client";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { requireAuth } from "../../middleware/auth";
+import { optionalUserId, requireAuth } from "../../middleware/auth";
+import { blockStatus, hiddenUserIds } from "../blocks/blocks";
 import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import { distanceKm } from "../../utils/geo";
@@ -52,8 +53,11 @@ marketplaceRouter.get(
   "/",
   asyncHandler(async (req, res) => {
     const q = listQuerySchema.parse(req.query);
+    // Signed-in viewers don't see listings from anyone they've blocked or who blocked them.
+    const hidden = await hiddenUserIds(optionalUserId(req));
     const where: Prisma.MarketplaceListingWhereInput = {
       status: "ACTIVE",
+      ...(hidden.length ? { sellerId: { notIn: hidden } } : {}),
       listingType: q.listingType,
       priceCents: { gte: q.minPriceCents, lte: q.maxPriceCents },
       item: {
@@ -106,6 +110,7 @@ marketplaceRouter.get(
       },
     });
     if (!listing) throw notFound("Listing not found");
+    if ((await blockStatus(optionalUserId(req), listing.sellerId)).blockedMe) throw notFound("Listing not found");
     res.json(listing);
   })
 );

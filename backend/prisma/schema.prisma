@@ -65,6 +65,8 @@ model User {
   planExpiresAt DateTime?
 
   emailVerifiedAt DateTime?
+  // When the user ticked "I agree to the Terms of Use" at sign-up (Google Play / App Store UGC rules).
+  termsAcceptedAt DateTime?
   // Push-notification toggles and trade preferences from Settings; shape and
   // defaults live in users/preferences.ts so new keys don't need a migration.
   preferences     Json?
@@ -108,6 +110,11 @@ model User {
   checkIns              DealerCheckIn[]
   pointsEntries         PointsEntry[]
   chipPurchases         OfficialChipPurchase[]
+  blocksMade            UserBlock[]               @relation("Blocker")
+  blockedBy             UserBlock[]               @relation("Blocked")
+  reportsMade           Report[]                  @relation("ReportReporter")
+  reportsAgainst        Report[]                  @relation("ReportReportedUser")
+  reportsHandled        Report[]                  @relation("ReportHandler")
 
   @@index([status])
   @@map("users")
@@ -862,4 +869,71 @@ model AuditLog {
 
   @@index([targetType, targetId])
   @@map("audit_logs")
+}
+
+// ---------------------------------------------------------------------------
+// Safety: blocking and reporting (App Store Guideline 1.2, Google Play UGC policy)
+// ---------------------------------------------------------------------------
+
+// One row per "A blocked B". Either direction stops the two from messaging, trading,
+// making offers or bidding on each other, and hides each other's profile and listings.
+model UserBlock {
+  blockerId Int
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId Int
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("user_blocks")
+}
+
+enum ReportTargetType {
+  USER
+  ITEM
+  LISTING
+  MESSAGE
+}
+
+enum ReportReason {
+  SPAM
+  HARASSMENT
+  INAPPROPRIATE
+  SCAM
+  COUNTERFEIT
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  ACTIONED
+  DISMISSED
+}
+
+// A user flagging a person, item, listing or chat message. Admins work the queue
+// (Apple expects action within 24 hours) and close each report as actioned or dismissed.
+model Report {
+  id             Int              @id @default(autoincrement())
+  reporterId     Int
+  reporter       User             @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType     ReportTargetType
+  targetId       Int
+  // Whoever is responsible for the reported thing (the user, item owner, seller or message sender).
+  reportedUserId Int
+  reportedUser   User             @relation("ReportReportedUser", fields: [reportedUserId], references: [id], onDelete: Cascade)
+  reason         ReportReason
+  details        String?          @db.Text
+  status         ReportStatus     @default(OPEN)
+  contentRemoved Boolean          @default(false)
+  handledById    Int?
+  handledBy      User?            @relation("ReportHandler", fields: [handledById], references: [id])
+  handledAt      DateTime?
+  adminNote      String?          @db.Text
+  createdAt      DateTime         @default(now())
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@index([reportedUserId])
+  @@map("reports")
 }

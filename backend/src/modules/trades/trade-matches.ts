@@ -1,4 +1,5 @@
 import { prisma } from "../../config/prisma";
+import { hiddenUserIds } from "../blocks/blocks";
 
 // Screen: Trade Matches. Pairs an item someone else has FOR_TRADE that you
 // want ("You Get") with an item of yours they want ("You Give"). Wants come
@@ -53,6 +54,7 @@ async function wantsOf(userIds: number[]) {
 export async function findTradeMatches(userId: number) {
   const myWants = (await wantsOf([userId])).get(userId) ?? [];
   if (myWants.length === 0) return [];
+  const hidden = await hiddenUserIds(userId);
 
   const itemSelect = {
     id: true,
@@ -64,7 +66,7 @@ export async function findTradeMatches(userId: number) {
   };
   const [candidates, myOffers] = await Promise.all([
     prisma.item.findMany({
-      where: { status: "FOR_TRADE", ownerId: { not: userId }, owner: { status: "ACTIVE" } },
+      where: { status: "FOR_TRADE", ownerId: { notIn: [userId, ...hidden] }, owner: { status: "ACTIVE" } },
       select: { ...itemSelect, owner: { select: { id: true, username: true, fullName: true, avatarUrl: true } } },
       orderBy: { createdAt: "desc" },
       take: CANDIDATE_CAP,

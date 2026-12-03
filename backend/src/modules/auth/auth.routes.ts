@@ -11,6 +11,9 @@ const registerSchema = z.object({
   password: z.string().min(8),
   username: z.string().min(3).max(30),
   fullName: z.string().optional(),
+  // The sign-up screen's "I agree to the Terms of Use" checkbox. Required by Google Play / App Store
+  // for apps with user content; send true once the user has ticked it.
+  acceptedTerms: z.boolean().optional(),
 });
 
 // Screens: Create Account -> Verify Your Email -> Enter The Code -> Congratulations

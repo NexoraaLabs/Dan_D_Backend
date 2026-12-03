@@ -26,6 +26,9 @@ import { promotionsRouter } from "./modules/promotions/promotions.routes";
 import { subscriptionsRouter } from "./modules/subscriptions/subscriptions.routes";
 import { uploadDir, uploadsRouter } from "./modules/uploads/uploads.routes";
 import { feedbackRouter } from "./modules/feedback/feedback.routes";
+import { blocksRouter } from "./modules/blocks/blocks.routes";
+import { reportsRouter } from "./modules/reports/reports.routes";
+import { adminReportsRouter } from "./modules/admin/admin.reports.routes";
 import { adminDashboardRouter } from "./modules/admin/admin.dashboard.routes";
 import { adminUsersRouter } from "./modules/admin/admin.users.routes";
 import { adminPlansRouter } from "./modules/admin/admin.plans.routes";
@@ -95,6 +98,8 @@ export function createApp() {
   app.use("/api/subscriptions", subscriptionsRouter);
   app.use("/api/uploads", uploadsRouter);
   app.use("/api/feedback", feedbackRouter);
+  app.use("/api/blocks", blocksRouter);
+  app.use("/api/reports", reportsRouter);
   app.use("/api/wallet", walletRouter);
   app.use("/api/leaderboard", leaderboardRouter);
   app.use("/api/official-chips", officialChipsRouter);
@@ -104,6 +109,7 @@ export function createApp() {
   app.use("/api/admin", requireAdmin);
   app.use("/api/admin", adminDashboardRouter);
   app.use("/api/admin/users", adminUsersRouter);
+  app.use("/api/admin/reports", adminReportsRouter);
   app.use("/api/admin/plans", adminPlansRouter);
   app.use("/api/admin/subscriptions", adminSubscriptionsRouter);
   app.use("/api/admin/promotions", adminPromotionsRouter);

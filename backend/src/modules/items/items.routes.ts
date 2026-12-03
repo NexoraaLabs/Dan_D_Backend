@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ItemStatus, Prisma, Rarity } from "@prisma/client";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { optionalUserId, requireAuth } from "../../middleware/auth";
+import { blockStatus, hiddenUserIds } from "../blocks/blocks";
 import { prisma } from "../../config/prisma";
 import { HttpError, badRequest, conflict, forbidden, notFound } from "../../utils/httpError";
 import { assertCanAddItem } from "../plans/plan-limit";
@@ -66,7 +67,13 @@ itemsRouter.get(
   asyncHandler(async (req, res) => {
     const q = listQuerySchema.parse(req.query);
     const viewer = optionalUserId(req);
+    const hidden = await hiddenUserIds(viewer);
+    if (q.ownerId !== undefined && hidden.includes(q.ownerId)) {
+      res.json({ items: [], total: 0, page: q.page, pageSize: q.pageSize });
+      return;
+    }
     const where: Prisma.ItemWhereInput = {
+      ...(hidden.length && q.ownerId === undefined ? { NOT: { ownerId: { in: hidden } } } : {}),
       // Chips in someone else's private collection are left out.
       ...(q.ownerId !== undefined && q.ownerId === viewer ? {} : { OR: [{ collectionId: null }, { collection: { isPrivate: false } }] }),
       ownerId: q.ownerId,
@@ -105,6 +112,7 @@ itemsRouter.get(
       },
     });
     if (!item) throw notFound("Item not found");
+    if ((await blockStatus(optionalUserId(req), item.ownerId)).blockedMe) throw notFound("Item not found");
     res.json(item);
   })
 );

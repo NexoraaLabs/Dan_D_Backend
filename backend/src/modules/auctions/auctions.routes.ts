@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { requireAuth } from "../../middleware/auth";
+import { optionalUserId, requireAuth } from "../../middleware/auth";
+import { blockStatus } from "../blocks/blocks";
 import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import * as auctionsService from "./auctions.service";
@@ -16,6 +17,7 @@ auctionsRouter.get(
       include: { listing: { include: { item: { include: { images: true } } } }, bids: { orderBy: { amountCents: "desc" }, take: 20, include: { bidder: { select: { id: true, username: true } } } } },
     });
     if (!auction) throw notFound("Auction not found");
+    if ((await blockStatus(optionalUserId(req), auction.listing.sellerId)).blockedMe) throw notFound("Auction not found");
     res.json(auction);
   })
 );

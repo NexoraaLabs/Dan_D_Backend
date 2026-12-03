@@ -4,6 +4,7 @@ import { asyncHandler } from "../../utils/asyncHandler";
 import { requireAuth } from "../../middleware/auth";
 import { prisma } from "../../config/prisma";
 import * as messagesService from "./messages.service";
+import { hiddenUserIds } from "../blocks/blocks";
 
 export const messagesRouter = Router();
 
@@ -12,8 +13,13 @@ messagesRouter.get(
   "/conversations",
   requireAuth,
   asyncHandler(async (req, res) => {
+    // Conversations with someone either side has blocked drop out of the inbox.
+    const hidden = await hiddenUserIds(req.userId!);
     const conversations = await prisma.conversation.findMany({
-      where: { participants: { some: { userId: req.userId! } } },
+      where: {
+        participants: { some: { userId: req.userId! } },
+        ...(hidden.length ? { NOT: { participants: { some: { userId: { in: hidden } } } } } : {}),
+      },
       include: {
         participants: { include: { user: { select: { id: true, username: true, avatarUrl: true } } } },
         messages: { orderBy: { createdAt: "desc" }, take: 1 },
