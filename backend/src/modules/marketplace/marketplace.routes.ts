@@ -7,6 +7,7 @@ import { blockStatus, hiddenUserIds } from "../blocks/blocks";
 import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import { distanceKm } from "../../utils/geo";
+import { notifyWishlistMatches } from "../wishlist/wishlist-matches";
 
 export const marketplaceRouter = Router();
 
@@ -162,6 +163,7 @@ marketplaceRouter.post(
       },
       include: { auction: true },
     });
+    void notifyWishlistMatches(item.id);
     res.status(201).json(listing);
   })
 );

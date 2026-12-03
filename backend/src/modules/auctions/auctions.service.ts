@@ -38,7 +38,7 @@ export async function placeBid(auctionId: number, bidderId: number, amountCents:
         type: "bid_outbid",
         title: "You've been outbid",
         body: `Someone placed a higher bid on ${auction.listing.itemId ? "an item you're bidding on" : "an auction"}.`,
-        data: { auctionId },
+        data: { auctionId, listingId: auction.listingId },
       });
     }
 
@@ -67,7 +67,7 @@ export async function closeAuction(auctionId: number) {
         type: "auction_won",
         title: "You won the auction!",
         body: "Complete checkout to claim your item.",
-        data: { auctionId },
+        data: { auctionId, listingId: auction.listingId },
       });
       await tx.marketplaceListing.update({ where: { id: auction.listingId }, data: { status: "SOLD" } });
     }

@@ -2,6 +2,7 @@ import { prisma } from "../config/prisma";
 import { closeAuction } from "../modules/auctions/auctions.service";
 import { refreshStoreSubscription } from "../modules/subscriptions/iap/iap.service";
 import { purgeDueAccounts } from "../modules/users/account-deletion";
+import { createNotification } from "../modules/notifications/notifications.service";
 
 const TICK_MS = 60 * 1000;
 
@@ -44,17 +45,32 @@ export async function runScheduledJobs(now = new Date()) {
   // Web/admin subscriptions don't renew on their own yet (no card processor).
   const ended = await prisma.subscription.findMany({
     where: { status: "ACTIVE", expiresAt: { lte: now } },
-    select: { id: true, userId: true },
+    select: { id: true, userId: true, plan: { select: { name: true } } },
   });
   if (ended.length > 0) {
     const freePlan = await prisma.plan.findUnique({ where: { code: "FREE" } });
-    await prisma.$transaction([
-      prisma.subscription.updateMany({ where: { id: { in: ended.map((s) => s.id) } }, data: { status: "EXPIRED" } }),
-      prisma.user.updateMany({
-        where: { id: { in: ended.map((s) => s.userId) }, subscriptions: { none: { status: "ACTIVE", expiresAt: { gt: now } } } },
-        data: { planId: freePlan?.id ?? null, planExpiresAt: null },
-      }),
-    ]);
+    // Only people who actually drop to Free hear about it (not someone who already has a newer plan).
+    const droppedUsers = await prisma.user.findMany({
+      where: { id: { in: ended.map((s) => s.userId) }, subscriptions: { none: { status: "ACTIVE", expiresAt: { gt: now } } } },
+      select: { id: true },
+    });
+    const dropped = new Set(droppedUsers.map((u) => u.id));
+    await prisma.$transaction(async (tx) => {
+      await tx.subscription.updateMany({ where: { id: { in: ended.map((s) => s.id) } }, data: { status: "EXPIRED" } });
+      await tx.user.updateMany({ where: { id: { in: [...dropped] } }, data: { planId: freePlan?.id ?? null, planExpiresAt: null } });
+      const told = new Set<number>();
+      for (const sub of ended) {
+        if (!dropped.has(sub.userId) || told.has(sub.userId)) continue;
+        told.add(sub.userId);
+        await createNotification(tx, {
+          userId: sub.userId,
+          type: "subscription_expired",
+          title: `Your ${sub.plan.name} plan has ended`,
+          body: "You're on the Free plan now. Renew any time from Subscription.",
+          data: { subscriptionId: sub.id },
+        });
+      }
+    });
   }
 
   // Accounts whose 14-day deletion grace period is over (Settings -> Delete Account).

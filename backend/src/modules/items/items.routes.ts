@@ -8,6 +8,7 @@ import { prisma } from "../../config/prisma";
 import { HttpError, badRequest, conflict, forbidden, notFound } from "../../utils/httpError";
 import { assertCanAddItem } from "../plans/plan-limit";
 import { scanChip } from "./chip-scan";
+import { isPublicStatus, notifyWishlistMatches } from "../wishlist/wishlist-matches";
 
 export const itemsRouter = Router();
 
@@ -161,6 +162,7 @@ itemsRouter.post(
       },
       include: { images: true, dealer: { select: DEALER_FIELDS } },
     });
+    if (isPublicStatus(item.status)) void notifyWishlistMatches(item.id);
     res.status(201).json(item);
   })
 );
@@ -181,6 +183,7 @@ itemsRouter.patch(
       data: input,
       include: { images: true, dealer: { select: DEALER_FIELDS } },
     });
+    if (isPublicStatus(item.status) && !isPublicStatus(existing.status)) void notifyWishlistMatches(item.id);
     res.json(item);
   })
 );

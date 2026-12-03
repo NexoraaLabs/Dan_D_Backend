@@ -848,3 +848,21 @@ device and browser the user is signed in on, once `FIREBASE_SERVICE_ACCOUNT_JSON
   orders and account notices always push.
 - **New messages** aren't pushed while the recipient has that chat open (joined over the socket).
 - Tokens Firebase reports as unregistered are deleted automatically.
+
+## Added 2026-12-04 — notifications, completed
+
+- **Live ping:** every notification now also emits `notification:new` over the socket to the
+  user's room (`{ type, notificationId, ...data }`), about 1.5 s after it's saved and only if the
+  action committed. Chat keeps its own immediate `{ type: "new_message", conversationId }` ping.
+- **New types:**
+  - `wishlist_match` — `data: { itemId, wishlistId }`. Sent when a chip is listed on the marketplace,
+    or created/changed to For Trade or Showcase, and its title contains a collector's wishlist text
+    (category must match when the wishlist entry has one). Once per collector per chip; blocked users
+    and the owner are skipped. Respects Settings → "When items near you match" (`wishlistMatches`).
+  - `subscription_expired` — `data: { subscriptionId }`. Sent by the scheduler when a plan ends and
+    the user drops back to Free.
+- **`bid_outbid` / `auction_won`** now also carry `listingId` (the marketplace listing, for opening
+  the auction screen).
+- **`GET /api/admin/notifications`** also returns reports:
+  `{ type: "report", at, user (reporter), reportedUser, reason, targetType, status, targetId (report id) }`.
+  Open reports stay in the feed whatever their age; handled ones show for 7 days.

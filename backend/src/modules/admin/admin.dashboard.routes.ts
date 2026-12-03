@@ -165,17 +165,34 @@ adminDashboardRouter.get(
   asyncHandler(async (_req, res) => {
     const since = new Date(Date.now() - 7 * DAY_MS);
     const userSummary = { select: { id: true, username: true, fullName: true, avatarUrl: true } };
-    const [signups, subscriptions, failedPayments, feedback] = await Promise.all([
+    const [signups, subscriptions, failedPayments, feedback, reports] = await Promise.all([
       prisma.user.findMany({ where: { createdAt: { gte: since } }, select: { id: true, username: true, fullName: true, avatarUrl: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 20 }),
       prisma.subscription.findMany({ where: { createdAt: { gte: since } }, include: { user: userSummary, plan: { select: { name: true } } }, orderBy: { createdAt: "desc" }, take: 20 }),
       prisma.payment.findMany({ where: { status: "FAILED", createdAt: { gte: since } }, include: { user: userSummary }, orderBy: { createdAt: "desc" }, take: 20 }),
       prisma.feedback.findMany({ where: { createdAt: { gte: since } }, include: { user: userSummary }, orderBy: { createdAt: "desc" }, take: 20 }),
+      // Open reports stay in the feed however old they are: the stores expect them handled within a day.
+      prisma.report.findMany({
+        where: { OR: [{ status: "OPEN" }, { createdAt: { gte: since } }] },
+        include: { reporter: userSummary, reportedUser: userSummary },
+        orderBy: { createdAt: "desc" },
+        take: 20,
+      }),
     ]);
     const feed = [
       ...signups.map((u) => ({ type: "user_signup" as const, at: u.createdAt, user: u, targetId: u.id })),
       ...subscriptions.map((s) => ({ type: "subscription_started" as const, at: s.createdAt, user: s.user, planName: s.plan.name, amountCents: s.amountCents, targetId: s.id })),
       ...failedPayments.map((p) => ({ type: "payment_failed" as const, at: p.createdAt, user: p.user, amountCents: p.amountCents, targetId: p.subscriptionId ?? p.promotionId })),
       ...feedback.map((f) => ({ type: "feedback" as const, at: f.createdAt, user: f.user, message: f.message, targetId: f.id })),
+      ...reports.map((r) => ({
+        type: "report" as const,
+        at: r.createdAt,
+        user: r.reporter,
+        reportedUser: r.reportedUser,
+        reason: r.reason,
+        targetType: r.targetType,
+        status: r.status,
+        targetId: r.id,
+      })),
     ].sort((a, b) => b.at.getTime() - a.at.getTime());
     res.json(feed.slice(0, 40));
   })
