@@ -4,11 +4,18 @@ import { z } from "zod";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { requireAuth } from "../../middleware/auth";
 import { prisma } from "../../config/prisma";
-import { badRequest, notFound } from "../../utils/httpError";
+import { badRequest, HttpError, notFound } from "../../utils/httpError";
 import { createNotification } from "../notifications/notifications.service";
 import { countTrades } from "../plans/plan-limit";
 
 export const subscriptionsRouter = Router();
+
+/** Apple and Google own renewal for store purchases: users change them in their phone's settings. */
+function assertNotStore(subscription: { store: string | null }) {
+  if (!subscription.store) return;
+  const where = subscription.store === "apple" ? "Settings → Apple ID → Subscriptions" : "Google Play → Payments & subscriptions";
+  throw new HttpError(409, `This subscription was bought in the app. Change or cancel it in ${where}.`, { code: "STORE_MANAGED" });
+}
 
 function periodEnd(start: Date, billingPeriod: string): Date {
   const end = new Date(start);
@@ -123,6 +130,7 @@ subscriptionsRouter.patch(
     const { autoRenew } = z.object({ autoRenew: z.boolean() }).parse(req.body);
     const current = await prisma.subscription.findFirst({ where: { userId: req.userId!, status: "ACTIVE" } });
     if (!current) throw notFound("No active subscription");
+    assertNotStore(current);
     const updated = await prisma.subscription.update({
       where: { id: current.id },
       data: { autoRenew, renewsAt: autoRenew ? current.expiresAt : null },
@@ -139,6 +147,7 @@ subscriptionsRouter.post(
   asyncHandler(async (req, res) => {
     const current = await prisma.subscription.findFirst({ where: { userId: req.userId!, status: "ACTIVE" } });
     if (!current) throw notFound("No active subscription");
+    assertNotStore(current);
     const updated = await prisma.subscription.update({
       where: { id: current.id },
       data: { autoRenew: false, renewsAt: null },

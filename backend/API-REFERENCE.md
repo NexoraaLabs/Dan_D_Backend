@@ -748,3 +748,44 @@ Apple expects reports to be acted on within 24 hours (remove the content, and ej
 | `GET /api/admin/reports?status=OPEN&targetType=&reportedUserId=&page=` | The queue. `status=OPEN` lists oldest first. Response `{ items, total, open, page, pageSize }`; each item has `reporter`, `reportedUser`, `handledBy`. |
 | `GET /api/admin/reports/{id}` | One report plus `target` (the reported user/item/listing/message), `otherReportsAgainstUser` and `moderationHistory`. |
 | `PATCH /api/admin/reports/{id}` | Close it: `{ "status": "ACTIONED" \| "DISMISSED", "removeContent"?: true, "note"?: "..." }`. `removeContent` cancels a listing; takes an item off the market and clears its photos and text; replaces a message with "[This message was removed by a moderator]". It isn't used for `USER` reports: act on the person with `/api/admin/users/{id}/warn`, `/suspend` or `/ban`, then close the report as `ACTIONED`. Closing a report closes every other open report on the same thing. Audited. |
+
+---
+
+## Added 2026-12-03 — in-app subscriptions (App Store / Google Play)
+
+Silver, Gold and Platinum are sold in the mobile apps as **auto-renewing yearly subscriptions**
+through Apple and Google, as both stores require. The server never trusts the app: it asks
+Apple/Google for the purchase before giving the plan, and keeps it in step with renewals,
+cancellations and refunds through store notifications.
+
+Store product IDs (identical in both stores) live on `Plan.storeProductId`:
+`dand_silver_yearly`, `dand_gold_yearly`, `dand_platinum_yearly`. `GET /api/plans` returns them.
+
+### `GET /api/subscriptions/iap/config` — Auth: no
+`{ apple: boolean, google: boolean, plans: [{ id, code, name, storeProductId }] }`: whether the
+server has the store credentials yet, and which product each plan is sold as.
+
+### `POST /api/subscriptions/iap/verify` — Auth: yes
+After a purchase or a restore, the app sends what the store gave it:
+```json
+{ "platform": "ios", "productId": "dand_gold_yearly", "transactionId": "2000000812345678" }
+{ "platform": "android", "productId": "dand_gold_yearly", "purchaseToken": "opaque-token-from-play" }
+```
+Response `200`: `{ entitled, expiresAt, subscription }`. When `entitled` is true the user is on
+the plan until `expiresAt` (`GET /api/subscriptions/me` shows it too). Only then should the app
+call `completePurchase`. Errors: `404 IAP_NOT_FOUND`, `400 IAP_WRONG_APP`,
+`409 IAP_OTHER_ACCOUNT` (that store subscription already unlocks a different DAN D account),
+`503 IAP_NOT_CONFIGURED` (server credentials missing), `502 IAP_STORE_ERROR`.
+
+### Store-managed subscriptions
+`subscription.store` is `"apple"` or `"google"` for app purchases. `PATCH /api/subscriptions/me`
+and `POST /api/subscriptions/me/cancel` answer `409 STORE_MANAGED` for those: users change or
+cancel them in their phone's subscription settings.
+
+### Webhooks (configured in the stores, not called by the apps)
+- `POST /api/subscriptions/iap/apple-notifications`: App Store Server Notifications V2.
+- `POST /api/subscriptions/iap/google-notifications?token=<GOOGLE_RTDN_TOKEN>`: Google Play
+  Real-time developer notifications via a Pub/Sub push subscription.
+
+Both only identify which subscription changed; the server then re-reads it from Apple/Google.
+The scheduler also re-checks any store subscription that reaches its expiry date before ending it.

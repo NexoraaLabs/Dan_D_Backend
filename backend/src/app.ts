@@ -24,6 +24,7 @@ import { notificationsRouter } from "./modules/notifications/notifications.route
 import { dealersRouter } from "./modules/dealers/dealers.routes";
 import { promotionsRouter } from "./modules/promotions/promotions.routes";
 import { subscriptionsRouter } from "./modules/subscriptions/subscriptions.routes";
+import { iapRouter } from "./modules/subscriptions/iap/iap.routes";
 import { uploadDir, uploadsRouter } from "./modules/uploads/uploads.routes";
 import { feedbackRouter } from "./modules/feedback/feedback.routes";
 import { blocksRouter } from "./modules/blocks/blocks.routes";
@@ -95,6 +96,7 @@ export function createApp() {
   app.use("/api/notifications", notificationsRouter);
   app.use("/api/dealers", dealersRouter);
   app.use("/api/promotions", promotionsRouter);
+  app.use("/api/subscriptions/iap", iapRouter);
   app.use("/api/subscriptions", subscriptionsRouter);
   app.use("/api/uploads", uploadsRouter);
   app.use("/api/feedback", feedbackRouter);
