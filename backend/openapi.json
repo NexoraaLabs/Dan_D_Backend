@@ -783,6 +783,35 @@
         },
         "responses": { "200": { "description": "Updated report" } }
       }
+    },
+    "/api/subscriptions/iap/config": {
+      "get": {
+        "tags": ["Subscriptions"],
+        "summary": "Which stores the server can verify, and the store product ID of each plan",
+        "security": [],
+        "responses": { "200": { "description": "{ apple, google, plans: [{ id, code, name, storeProductId }] }" } }
+      }
+    },
+    "/api/subscriptions/iap/verify": {
+      "post": {
+        "tags": ["Subscriptions"],
+        "summary": "Verify an App Store / Google Play subscription purchase with the store and give the plan",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["platform", "productId"], "properties": {
+            "platform": { "type": "string", "enum": ["ios", "android"] },
+            "productId": { "type": "string", "example": "dand_gold_yearly" },
+            "transactionId": { "type": "string", "description": "iOS only" },
+            "purchaseToken": { "type": "string", "description": "Android only" }
+          } } } }
+        },
+        "responses": {
+          "200": { "description": "{ entitled, expiresAt, subscription }" },
+          "404": { "description": "IAP_NOT_FOUND", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "409": { "description": "IAP_OTHER_ACCOUNT", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "503": { "description": "IAP_NOT_CONFIGURED", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
     }
   }
 }

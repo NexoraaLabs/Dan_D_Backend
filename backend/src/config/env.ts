@@ -26,4 +26,17 @@ export const env = {
   // they're also returned in the API response so the apps can be tested end
   // to end. Never enable it once real users sign up.
   exposeDevCodes: process.env.EXPOSE_DEV_CODES === "true",
+
+  // In-app subscriptions. Apple: App Store Server API key (App Store Connect -> Users and Access ->
+  // Integrations -> In-App Purchase). Google: a service account with Play Console financial access.
+  appleIapIssuerId: process.env.APPLE_IAP_ISSUER_ID,
+  appleIapKeyId: process.env.APPLE_IAP_KEY_ID,
+  // The .p8 file's contents; newlines may be written as \n in the env var.
+  appleIapPrivateKey: process.env.APPLE_IAP_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+  appleBundleId: process.env.APPLE_BUNDLE_ID ?? "com.dandcollection.app",
+  googlePlayPackageName: process.env.GOOGLE_PLAY_PACKAGE_NAME ?? "com.dandcollection.app",
+  // The service account key file's JSON, on one line.
+  googleServiceAccountJson: process.env.GOOGLE_SERVICE_ACCOUNT_JSON,
+  // Optional secret the Pub/Sub push URL must carry as ?token=… (Google Play notifications).
+  googleRtdnToken: process.env.GOOGLE_RTDN_TOKEN,
 };

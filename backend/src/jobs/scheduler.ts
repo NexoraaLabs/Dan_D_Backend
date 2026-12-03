@@ -1,5 +1,6 @@
 import { prisma } from "../config/prisma";
 import { closeAuction } from "../modules/auctions/auctions.service";
+import { refreshStoreSubscription } from "../modules/subscriptions/iap/iap.service";
 
 const TICK_MS = 60 * 1000;
 
@@ -29,9 +30,17 @@ export async function runScheduledJobs(now = new Date()) {
     data: { status: "EXPIRED" },
   });
 
+  // App Store / Google Play subscriptions renew on the store's side. Before ending one, ask the
+  // store again in case a renewal notification was missed. Renewed ones get a later expiresAt.
+  const storeDue = await prisma.subscription.findMany({
+    where: { status: "ACTIVE", expiresAt: { lte: now }, store: { not: null }, storeTransactionId: { not: null } },
+    select: { store: true, storeTransactionId: true },
+    take: 50,
+  });
+  for (const sub of storeDue) await refreshStoreSubscription(sub.store!, sub.storeTransactionId!);
+
   // Subscriptions end at expiresAt and the user drops back to the Free plan.
-  // Auto-renew isn't honoured yet: renewal needs a real charge, which belongs
-  // to the payment processor / IAP webhook once one is wired up.
+  // Web/admin subscriptions don't renew on their own yet (no card processor).
   const ended = await prisma.subscription.findMany({
     where: { status: "ACTIVE", expiresAt: { lte: now } },
     select: { id: true, userId: true },

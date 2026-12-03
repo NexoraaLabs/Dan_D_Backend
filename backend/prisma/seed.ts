@@ -9,9 +9,9 @@ async function main() {
   await prisma.plan.createMany({
     data: [
       { code: "FREE", name: "Free Trial", priceCents: 0, billingPeriod: "trial_15d", itemLimit: 100, bidLimit: 5, tradeLimit: 3 },
-      { code: "SILVER", name: "Silver Package", priceCents: 499, billingPeriod: "year", itemLimit: 200 },
-      { code: "GOLD", name: "Gold Package", priceCents: 999, billingPeriod: "year", itemLimit: 450 },
-      { code: "PLATINUM", name: "Platinum Package", priceCents: 1999, billingPeriod: "year", itemLimit: null },
+      { code: "SILVER", name: "Silver Package", priceCents: 499, billingPeriod: "year", itemLimit: 200, storeProductId: "dand_silver_yearly" },
+      { code: "GOLD", name: "Gold Package", priceCents: 999, billingPeriod: "year", itemLimit: 450, storeProductId: "dand_gold_yearly" },
+      { code: "PLATINUM", name: "Platinum Package", priceCents: 1999, billingPeriod: "year", itemLimit: null, storeProductId: "dand_platinum_yearly" },
     ],
     skipDuplicates: true,
   });
@@ -19,6 +19,14 @@ async function main() {
   // rows still at null are touched, so an admin's later value is left alone.
   await prisma.plan.updateMany({ where: { code: "FREE", bidLimit: null }, data: { bidLimit: 5 } });
   await prisma.plan.updateMany({ where: { code: "FREE", tradeLimit: null }, data: { tradeLimit: 3 } });
+  // App Store / Google Play product IDs for the paid tiers (set once; an admin's later value is kept).
+  for (const [code, storeProductId] of [
+    ["SILVER", "dand_silver_yearly"],
+    ["GOLD", "dand_gold_yearly"],
+    ["PLATINUM", "dand_platinum_yearly"],
+  ] as const) {
+    await prisma.plan.updateMany({ where: { code, storeProductId: null }, data: { storeProductId } });
+  }
 
   const motorcycles = await prisma.category.upsert({
     where: { slug: "motorcycles" },
