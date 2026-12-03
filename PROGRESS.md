@@ -41,6 +41,7 @@ Postgres), Socket.IO for realtime.
 | Image storage | Built (local disk) | `POST /api/uploads` → served at `/uploads`; needs a Railway Volume (`UPLOAD_DIR`) to survive redeploys. Swap for S3/Cloudinary later |
 | Email verification & password reset | Built, delivery stubbed | 6-digit codes, hashed, 10-min expiry; `utils/mailer.ts` only logs until an email provider is chosen |
 | Subscriptions (app side) | Built, charge stubbed | `/api/subscriptions` — needs Apple/Google IAP for store builds; scheduler expires ended plans |
+| In-app subscriptions (Apple/Google) | Built, needs store credentials | `POST /api/subscriptions/iap/verify` checks purchases with the App Store Server API / Google Play Developer API; store notifications + scheduler keep renewals in step. Set the `APPLE_IAP_*` and `GOOGLE_*` env vars on Railway. Web subscriptions are still stubbed |
 | Admin dashboard API | Built | Users, plans, subscriptions, promotions, dashboard stats, analytics, settings, notifications, feedback. First admin: `npm run admin:grant -- <email>` |
 | Trade matches, activity, preferences, feedback | Built | `/api/trades/matches`, `/api/users/me/activity`, `/api/users/me/preferences`, `/api/feedback` |
 | Camera-scan item entry | Stubbed | No OCR vendor chosen |

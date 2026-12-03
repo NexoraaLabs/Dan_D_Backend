@@ -28,6 +28,8 @@ model Plan {
   priceCents       Int // 0 for the 30-day free trial
   billingPeriod    String // "trial_15d" (the free trial, now 30 days; code kept so existing rows still match) | "month" | "year"
   itemLimit        Int? // null = unlimited (Platinum)
+  // App Store / Google Play product ID for this plan (same ID in both stores); null = not sold in the apps.
+  storeProductId   String?        @unique
   bidLimit         Int? // bids allowed on this plan; null = unlimited (paid plans)
   tradeLimit       Int? // trades proposed or accepted; null = unlimited (paid plans)
   active           Boolean        @default(true) // offered to new subscribers
@@ -708,20 +710,26 @@ enum SubscriptionStatus {
 }
 
 model Subscription {
-  id            Int                @id @default(autoincrement())
-  userId        Int
-  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  planId        Int
-  plan          Plan               @relation(fields: [planId], references: [id])
-  amountCents   Int // price at purchase time; the plan's price can change later
-  billingPeriod String // copied from the plan: "month" | "year"
-  status        SubscriptionStatus @default(ACTIVE)
-  autoRenew     Boolean            @default(true)
-  startedAt     DateTime           @default(now())
-  renewsAt      DateTime?
-  expiresAt     DateTime?
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  id                 Int                @id @default(autoincrement())
+  userId             Int
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId             Int
+  plan               Plan               @relation(fields: [planId], references: [id])
+  amountCents        Int // price at purchase time; the plan's price can change later
+  billingPeriod      String // copied from the plan: "month" | "year"
+  status             SubscriptionStatus @default(ACTIVE)
+  autoRenew          Boolean            @default(true)
+  // Set when bought in the iPhone/Android app: "apple" | "google". Null = web / admin.
+  store              String?
+  storeProductId     String?
+  // Apple originalTransactionId or Google purchaseToken: identifies the store subscription across renewals.
+  storeTransactionId String?            @unique @db.VarChar(512)
+  storeEnvironment   String? // "Production" | "Sandbox"
+  startedAt          DateTime           @default(now())
+  renewsAt           DateTime?
+  expiresAt          DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
 
   payments Payment[]
 
