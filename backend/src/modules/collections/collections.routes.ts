@@ -2,6 +2,7 @@ import { Request, Router } from "express";
 import { z } from "zod";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { optionalUserId, requireAuth } from "../../middleware/auth";
+import { blockStatus } from "../blocks/blocks";
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
@@ -80,6 +81,7 @@ collectionsRouter.get(
       : null;
     // A private collection is the owner's business; to anyone else it doesn't exist.
     if (!collection || (collection.isPrivate && collection.ownerId !== optionalUserId(req))) throw notFound("Collection not found");
+    if ((await blockStatus(optionalUserId(req), collection.ownerId)).blockedMe) throw notFound("Collection not found");
     const base = baseUrl(req);
     const children = sortCollections(collection.children).map((child) => withCover(child, base));
     res.json(withCover({ ...collection, children }, base));

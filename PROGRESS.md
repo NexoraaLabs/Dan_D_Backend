@@ -45,6 +45,7 @@ Postgres), Socket.IO for realtime.
 | Trade matches, activity, preferences, feedback | Built | `/api/trades/matches`, `/api/users/me/activity`, `/api/users/me/preferences`, `/api/feedback` |
 | Camera-scan item entry | Stubbed | No OCR vendor chosen |
 | Push notifications | Tokens stored only | `POST /api/users/me/device-tokens` stores tokens; nothing sends to FCM/APNs yet |
+| Report & block | Built | `POST /api/reports`, `/api/blocks`; blocks enforced both ways across chat, trades, offers, bids and browsing; admin queue at `/api/admin/reports`; `termsAcceptedAt` on sign-up. App screens still to build (mobile dev) — required for App Store 1.2 / Play UGC approval |
 
 ## Docs & handoff (for the frontend/mobile dev)
 
@@ -95,6 +96,7 @@ screenshots, not editable — mobile UI will need to be eyeballed per screen).
 - "Chips" resolved: the Flutter app treats them as physical collectibles (casino/rally chips) — no wallet subsystem needed
 - Bring `openapi.json` up to date with the 2026-10-29 endpoints (they're in `API-REFERENCE.md` for now)
 - Fill in a real payment processor for checkout once one's picked
+- Mobile app: Report / Block / Blocked Users screens and the sign-up Terms checkbox (see API-REFERENCE.md, "report & block"); someone has to work the admin Reports queue daily (Apple: 24-hour response)
 
 ---
 

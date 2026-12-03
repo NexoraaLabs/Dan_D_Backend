@@ -2,7 +2,8 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { requireAuth } from "../../middleware/auth";
+import { optionalUserId, requireAuth } from "../../middleware/auth";
+import { blockStatus } from "../blocks/blocks";
 import { prisma } from "../../config/prisma";
 import { badRequest, notFound, unauthorized } from "../../utils/httpError";
 import { mergePreferences, preferencesPatchSchema, readPreferences } from "./preferences";
@@ -170,7 +171,11 @@ usersRouter.get(
       select: publicUserSelect,
     });
     if (!user) throw notFound("User not found");
-    res.json({ ...user, stats: await profileStats(user.id) });
+    // Someone who blocked the viewer looks like they don't exist. If the viewer did the
+    // blocking, the profile still loads (with blockedByMe) so the app can offer "Unblock".
+    const block = await blockStatus(optionalUserId(req), user.id);
+    if (block.blockedMe) throw notFound("User not found");
+    res.json({ ...user, stats: await profileStats(user.id), blockedByMe: block.blockedByMe });
   })
 );
 

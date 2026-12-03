@@ -6,6 +6,7 @@ import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import { createNotification } from "../notifications/notifications.service";
 import * as ordersService from "./orders.service";
+import { assertNotBlocked } from "../blocks/blocks";
 
 export const ordersRouter = Router();
 
@@ -83,6 +84,7 @@ ordersRouter.post(
     const listing = await prisma.marketplaceListing.findUnique({ where: { id: input.listingId } });
     if (!listing) throw notFound("Listing not found");
     if (listing.sellerId === req.userId) throw badRequest("Can't request your own listing");
+    await assertNotBlocked(req.userId!, listing.sellerId);
 
     const request = await prisma.orderRequest.create({
       data: {
@@ -127,6 +129,7 @@ ordersRouter.post(
     if (!request) throw notFound("Order request not found");
     if (request.sellerId !== req.userId) throw forbidden("Only the seller can respond to this request");
     if (request.status !== "PENDING") throw badRequest("Request has already been responded to");
+    if (accept) await assertNotBlocked(req.userId!, request.buyerId);
 
     const updated = await prisma.orderRequest.update({
       where: { id: request.id },

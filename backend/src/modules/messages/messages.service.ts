@@ -2,6 +2,7 @@ import { prisma } from "../../config/prisma";
 import { forbidden, notFound } from "../../utils/httpError";
 import { createNotification } from "../notifications/notifications.service";
 import { emitToConversation, emitToUser } from "../../realtime/io";
+import { assertNotBlocked } from "../blocks/blocks";
 
 // Shared by the REST endpoint (POST /messages/conversations/:id/messages)
 // and the `message:send` socket event, so both paths validate and persist
@@ -11,6 +12,9 @@ export async function sendMessage(input: { conversationId: number; senderId: num
 
   const participants = await prisma.conversationParticipant.findMany({ where: { conversationId: input.conversationId } });
   if (!participants.some((p) => p.userId === input.senderId)) throw forbidden();
+  for (const p of participants) {
+    if (p.userId !== input.senderId) await assertNotBlocked(input.senderId, p.userId);
+  }
 
   const message = await prisma.message.create({
     data: {
@@ -42,6 +46,7 @@ export async function sendMessage(input: { conversationId: number; senderId: num
 
 export async function startConversation(input: { initiatorId: number; recipientId: number; body: string }) {
   if (input.initiatorId === input.recipientId) throw forbidden("Can't message yourself");
+  await assertNotBlocked(input.initiatorId, input.recipientId);
 
   const existing = await prisma.conversation.findFirst({
     where: {

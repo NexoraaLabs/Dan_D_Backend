@@ -699,3 +699,52 @@ Errors: `400 details.code = "INSUFFICIENT_POINTS"` (+ `balance`, `price`), `400`
 | `GET /api/admin/official-chips` · `POST` · `PATCH /{id}` | Chip Marketplace catalogue. Body `{ title, priceCents, series?, location?, description?, imageUrl?, badge?, stock?, perUserLimit?, active? }`. List adds `pricePoints` and `sold`. |
 | `GET /api/admin/check-ins?dealerId=&userId=&page=` | Recent check-ins with user and dealer. |
 | `GET /api/admin/points/{userId}` · `POST /api/admin/points/{userId}/adjust` | A user's balance and ledger; manual correction `{ points: -20, note: "..." }` (audited). |
+
+---
+
+## Added 2026-12-03 — report & block (App Store 1.2 / Google Play UGC)
+
+Both stores reject apps with user content (profiles, items, listings, chat) unless users
+can **report** content and **block** abusive users from inside the app, and agree to
+the Terms of Use at sign-up. The app needs, at minimum:
+
+- A **Report** action on user profiles, item and listing screens, and on each chat message (long-press).
+- A **Block user** action on user profiles and in a chat's menu.
+- **Settings → Blocked Users**, listing blocked users with an **Unblock** button.
+- A Terms of Use checkbox on Create Account that must be ticked before signing up.
+
+### Changes to existing endpoints
+
+- `POST /api/auth/register` takes `acceptedTerms: true` once the user ticks the Terms checkbox; it's stored as `termsAcceptedAt`.
+- `GET /api/users/{id}` returns `blockedByMe: boolean` (send the bearer token). Shows **Unblock** instead of **Block** when true. If that user has blocked the viewer, it returns `404`.
+- Blocks work both ways. Between two users where either blocked the other:
+  - `POST /api/messages/conversations`, sending a message (REST or `message:send` socket), `POST /api/trades`, accepting a trade, `POST /api/orders/requests`, accepting an offer, `POST /api/orders/checkout` and `POST /api/auctions/{id}/bids` return `403`. `details.code` is `USER_BLOCKED` (you blocked them; offer Unblock) or `USER_UNAVAILABLE` (they blocked you; the message is deliberately vague).
+  - Conversations with that user drop out of `GET /api/messages/conversations`.
+  - Their listings, items, auctions and collections are left out of `GET /api/marketplace`, `GET /api/items`, trade matches and wishlist matches, and their detail endpoints return `404` to the person they blocked. Send the bearer token on the public browse endpoints so this applies.
+- Blocking cancels pending trade requests and rejects pending offers between the two users.
+
+### `GET /api/blocks` — Auth: yes
+Screen: Settings → Blocked Users. Response `200`: `[{ "user": { "id", "username", "fullName", "avatarUrl" }, "blockedAt" }]`, newest first.
+
+### `POST /api/blocks/{userId}` — Auth: yes
+Block a user. No body. Response `201`: `{ "blocked": true, "userId": 12 }`. Calling it twice is fine. `400` blocking yourself; `403` the account is an admin (moderators can't be blocked).
+
+### `DELETE /api/blocks/{userId}` — Auth: yes
+Unblock. Response `204`.
+
+### `POST /api/reports` — Auth: yes
+```json
+{ "targetType": "MESSAGE", "targetId": 381, "reason": "HARASSMENT", "details": "Keeps sending threats" }
+```
+`targetType`: `USER` | `ITEM` | `LISTING` | `MESSAGE`. `reason`: `SPAM` | `HARASSMENT` | `INAPPROPRIATE` | `SCAM` | `COUNTERFEIT` | `OTHER`. `details` optional (max 2000).
+Response `201`: the `Report`. If you already have an open report on the same thing, `200` with that report. `400` reporting your own content; `403` reporting a message from a conversation you're not in; `404` target not found. Every admin gets a `report_new` notification.
+Tip: after "Report", offer "Also block this user?" and call `POST /api/blocks/{userId}`.
+
+### Admin: reports queue
+Apple expects reports to be acted on within 24 hours (remove the content, and eject the user where warranted).
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/admin/reports?status=OPEN&targetType=&reportedUserId=&page=` | The queue. `status=OPEN` lists oldest first. Response `{ items, total, open, page, pageSize }`; each item has `reporter`, `reportedUser`, `handledBy`. |
+| `GET /api/admin/reports/{id}` | One report plus `target` (the reported user/item/listing/message), `otherReportsAgainstUser` and `moderationHistory`. |
+| `PATCH /api/admin/reports/{id}` | Close it: `{ "status": "ACTIONED" \| "DISMISSED", "removeContent"?: true, "note"?: "..." }`. `removeContent` cancels a listing; takes an item off the market and clears its photos and text; replaces a message with "[This message was removed by a moderator]". It isn't used for `USER` reports: act on the person with `/api/admin/users/{id}/warn`, `/suspend` or `/ban`, then close the report as `ACTIONED`. Closing a report closes every other open report on the same thing. Audited. |

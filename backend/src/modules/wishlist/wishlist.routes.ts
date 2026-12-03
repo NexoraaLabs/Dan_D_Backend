@@ -4,6 +4,7 @@ import { asyncHandler } from "../../utils/asyncHandler";
 import { requireAuth } from "../../middleware/auth";
 import { prisma } from "../../config/prisma";
 import { forbidden, notFound } from "../../utils/httpError";
+import { hiddenUserIds } from "../blocks/blocks";
 
 export const wishlistRouter = Router();
 
@@ -59,11 +60,12 @@ wishlistRouter.get(
     const entry = await prisma.wishlist.findUnique({ where: { id: Number(req.params.id) } });
     if (!entry) throw notFound("Wishlist entry not found");
 
+    const hidden = await hiddenUserIds(req.userId!);
     const matches = await prisma.item.findMany({
       where: {
         categoryId: entry.categoryId ?? undefined,
         status: { in: ["FOR_TRADE", "SHOWCASE"] },
-        ownerId: { not: req.userId! },
+        ownerId: { notIn: [req.userId!, ...hidden] },
         title: { contains: entry.query },
       },
       include: { images: true, owner: { select: { id: true, username: true, avatarUrl: true } } },

@@ -1,6 +1,7 @@
 import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import { createNotification } from "../notifications/notifications.service";
+import { assertNotBlocked } from "../blocks/blocks";
 
 // Screens: Shipping -> Payment - Checkout -> Order Placed -> Track Order
 // NOTE: payment capture is stubbed. Wiring a real charge means picking a
@@ -20,6 +21,7 @@ export async function checkout(input: {
     if (listing.listingType === "AUCTION") throw badRequest("Auction items are settled via the auction winner flow, not direct checkout");
     if (listing.sellerId === input.buyerId) throw badRequest("Can't buy your own listing");
     if (!listing.priceCents) throw badRequest("Listing has no price");
+    await assertNotBlocked(input.buyerId, listing.sellerId, tx);
 
     const order = await tx.order.create({
       data: {

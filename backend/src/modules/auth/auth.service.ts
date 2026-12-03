@@ -17,7 +17,7 @@ function hashToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
 
-export async function register(input: { email: string; password: string; username: string; fullName?: string }) {
+export async function register(input: { email: string; password: string; username: string; fullName?: string; acceptedTerms?: boolean }) {
   const existing = await prisma.user.findFirst({
     where: { OR: [{ email: input.email }, { username: input.username }] },
   });
@@ -37,6 +37,7 @@ export async function register(input: { email: string; password: string; usernam
       passwordHash,
       planId: freePlan?.id,
       trialEndsAt,
+      termsAcceptedAt: input.acceptedTerms ? new Date() : null,
     },
   });
 
