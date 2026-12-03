@@ -6,6 +6,7 @@ import { badRequest, conflict, unauthorized } from "../../utils/httpError";
 import { sendEmail } from "../../utils/mailer";
 import { env } from "../../config/env";
 import { assertAccountUsable } from "../users/account-status";
+import { deletionIsDue } from "../users/account-deletion";
 
 const TRIAL_DAYS = 30;
 const CODE_TTL_MS = 10 * 60 * 1000;
@@ -50,14 +51,25 @@ export async function login(input: { email: string; password: string }, options:
   const user = await prisma.user.findUnique({ where: { email: input.email } });
   if (!user) throw unauthorized("Invalid email or password");
 
+  if (user.deletedAt) throw unauthorized("Invalid email or password");
   const valid = await bcrypt.compare(input.password, user.passwordHash);
   if (!valid) throw unauthorized("Invalid email or password");
+
+  // Signing in during the 14-day grace period cancels a requested deletion.
+  let accountRestored = false;
+  if (user.deletionRequestedAt) {
+    if (deletionIsDue(user.deletionRequestedAt)) throw unauthorized("Invalid email or password");
+    await prisma.user.update({ where: { id: user.id }, data: { deletionRequestedAt: null } });
+    user.deletionRequestedAt = null;
+    accountRestored = true;
+  }
 
   await assertAccountUsable(user);
   // Same message as a wrong password for non-admins, so the admin login doesn't reveal who has an account.
   if (options.adminOnly && !user.isAdmin) throw unauthorized("Invalid email or password");
 
-  return issueSession(user.id, user.email);
+  const session = await issueSession(user.id, user.email);
+  return accountRestored ? { ...session, accountRestored } : session;
 }
 
 export async function refresh(refreshToken: string) {
@@ -145,7 +157,7 @@ export async function verifyEmail(userId: number, code: string) {
 // Always succeeds from the caller's view, so the endpoint can't be used to probe which emails have accounts.
 export async function forgotPassword(email: string) {
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user || user.status === "BANNED") return {};
+  if (!user || user.status === "BANNED" || user.deletedAt) return {};
   return sendCode(user.id, user.email, "reset_password");
 }
 

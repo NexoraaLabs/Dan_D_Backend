@@ -7,6 +7,7 @@ import { blockStatus } from "../blocks/blocks";
 import { prisma } from "../../config/prisma";
 import { badRequest, notFound, unauthorized } from "../../utils/httpError";
 import { mergePreferences, preferencesPatchSchema, readPreferences } from "./preferences";
+import { DELETION_GRACE_DAYS, requestAccountDeletion } from "./account-deletion";
 
 export const usersRouter = Router();
 
@@ -168,14 +169,15 @@ usersRouter.get(
   asyncHandler(async (req, res) => {
     const user = await prisma.user.findUnique({
       where: { id: Number(req.params.id) },
-      select: publicUserSelect,
+      select: { ...publicUserSelect, deletedAt: true },
     });
-    if (!user) throw notFound("User not found");
+    if (!user || user.deletedAt) throw notFound("User not found");
     // Someone who blocked the viewer looks like they don't exist. If the viewer did the
     // blocking, the profile still loads (with blockedByMe) so the app can offer "Unblock".
     const block = await blockStatus(optionalUserId(req), user.id);
     if (block.blockedMe) throw notFound("User not found");
-    res.json({ ...user, stats: await profileStats(user.id), blockedByMe: block.blockedByMe });
+    const { deletedAt, ...profile } = user;
+    res.json({ ...profile, stats: await profileStats(user.id), blockedByMe: block.blockedByMe });
   })
 );
 
@@ -219,5 +221,34 @@ usersRouter.post(
     const passwordHash = await bcrypt.hash(newPassword, 12);
     await prisma.user.update({ where: { id: req.userId! }, data: { passwordHash } });
     res.status(204).send();
+  })
+);
+
+const deleteAccountSchema = z.object({
+  password: z.string().min(1, "Enter your password"),
+  // The screen asks the user to type DELETE, as described on dandcollection.com/delete-account.
+  confirm: z.literal("DELETE", { message: "Type DELETE to confirm" }),
+});
+
+// Screen: Settings -> Delete Account. Signs the user out everywhere; signing in again within
+// 14 days keeps the account, otherwise the scheduler removes it (see account-deletion.ts).
+usersRouter.post(
+  "/me/delete",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const { password } = deleteAccountSchema.parse(req.body);
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: req.userId! } });
+    if (!(await bcrypt.compare(password, user.passwordHash))) throw unauthorized("Incorrect password");
+    const storeSubscription = await prisma.subscription.findFirst({
+      where: { userId: user.id, status: "ACTIVE", store: { not: null } },
+      select: { store: true },
+    });
+    const result = await requestAccountDeletion(user.id);
+    res.json({
+      ...result,
+      graceDays: DELETION_GRACE_DAYS,
+      // Apple/Google keep charging until the user cancels in their store account.
+      storeSubscription: storeSubscription?.store ?? null,
+    });
   })
 );
