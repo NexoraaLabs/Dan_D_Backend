@@ -30,7 +30,7 @@ export function optionalUserId(req: Request) {
 
 /** Rejects suspended/banned accounts, so an admin action takes effect on the next request rather than at token expiry. */
 export async function assertAccountActive(userId: number) {
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, status: true, suspendedUntil: true, lastActiveAt: true } });
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, status: true, suspendedUntil: true, lastActiveAt: true, deletionRequestedAt: true, deletedAt: true } });
   if (!user) throw unauthorized("Account no longer exists");
   await assertAccountUsable(user);
   if (!user.lastActiveAt || Date.now() - user.lastActiveAt.getTime() > LAST_ACTIVE_THROTTLE_MS) {

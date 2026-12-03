@@ -73,13 +73,17 @@ model User {
   // defaults live in users/preferences.ts so new keys don't need a migration.
   preferences     Json?
 
-  isAdmin        Boolean       @default(false)
-  status         AccountStatus @default(ACTIVE)
+  isAdmin             Boolean       @default(false)
+  status              AccountStatus @default(ACTIVE)
   // End of a timed suspension; the account reopens on its own after this. Null = until an admin restores it.
-  suspendedUntil DateTime?
-  lastActiveAt   DateTime?
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  suspendedUntil      DateTime?
+  // Settings -> Delete Account. Signing in again within 14 days cancels it; after that the
+  // scheduler removes the account's content and personal data (deletedAt is then set).
+  deletionRequestedAt DateTime?
+  deletedAt           DateTime?
+  lastActiveAt        DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
 
   interests             UserInterest[]
   collections           Collection[]

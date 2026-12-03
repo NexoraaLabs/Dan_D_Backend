@@ -16,7 +16,18 @@ function timeLeft(until: Date) {
  * user's next request or sign-in, so nothing has to run on a schedule. The message carries the note
  * the admin wrote, since the user can't open the app to read it anywhere else.
  */
-export async function assertAccountUsable(user: { id: number; status: AccountStatus; suspendedUntil: Date | null }) {
+export async function assertAccountUsable(user: {
+  id: number;
+  status: AccountStatus;
+  suspendedUntil: Date | null;
+  deletionRequestedAt?: Date | null;
+  deletedAt?: Date | null;
+}) {
+  if (user.deletedAt) throw new HttpError(401, "This account was deleted", { code: "ACCOUNT_DELETED" });
+  // Existing sessions end when deletion is requested; signing in with the password again keeps the account.
+  if (user.deletionRequestedAt) {
+    throw new HttpError(401, "This account is scheduled for deletion. Sign in again to keep it.", { code: "ACCOUNT_DELETION_PENDING" });
+  }
   if (user.status === "BANNED") throw new HttpError(403, "This account has been closed", { code: "ACCOUNT_BANNED" });
   if (user.status !== "SUSPENDED") return;
 

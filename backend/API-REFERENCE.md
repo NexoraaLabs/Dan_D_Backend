@@ -789,3 +789,42 @@ cancel them in their phone's subscription settings.
 
 Both only identify which subscription changed; the server then re-reads it from Apple/Google.
 The scheduler also re-checks any store subscription that reaches its expiry date before ending it.
+
+---
+
+## Added 2026-12-03 — account deletion (App Store 5.1.1(v) / Google Play)
+
+Follows dandcollection.com/delete-account: Settings → Delete Account → password + type DELETE →
+Confirm Deletion. The user is signed out everywhere; signing in again within **14 days** keeps
+the account; after that it is permanently removed.
+
+### `POST /api/users/me/delete` — Auth: yes
+```json
+{ "password": "their-password", "confirm": "DELETE" }
+```
+Response `200`: `{ deletionRequestedAt, deleteAfter, graceDays: 14, storeSubscription: "apple" | "google" | null }`.
+All sessions end (refresh tokens revoked, push tokens removed); the app should clear its tokens and
+go to Login. If `storeSubscription` is set, tell the user to cancel it in the App Store / Google Play,
+because the store keeps billing until they do. `401` wrong password; `400` if `confirm` isn't `DELETE`.
+
+### Signing back in
+`POST /api/auth/login` during the 14 days cancels the deletion and returns `accountRestored: true`
+alongside the tokens; show "Welcome back, your account won't be deleted". Any other request with
+an old token gets `401` `details.code = "ACCOUNT_DELETION_PENDING"`. After 14 days the login fails
+like an unknown account.
+
+### What removal does (scheduler, after 14 days)
+Deletes the user's chips (and their photos, listings and offers), collections, wishlist, messages,
+notifications, feedback, addresses, saved cards and blocks; cancels pending trades, offers,
+promotions and subscriptions. Chips that are part of someone else's order or completed trade keep
+only "Deleted item". The user row stays as an anonymous "deleted_<id>" so other people's orders,
+trades and payments still add up; the email is freed, so they can sign up again later.
+`GET /api/users/{id}` returns `404` for a deleted account.
+
+### Admin
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/admin/users/{id}/delete` | Act on an emailed request (info@dandcollection.com): same 14-day deletion. Body `{ reason? }`, audited. |
+| `POST /api/admin/users/{id}/cancel-deletion` | Undo a pending deletion. |
+
+`GET /api/admin/users` leaves out deleted accounts; each user row includes `deletionRequestedAt`.

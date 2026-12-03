@@ -1,7 +1,7 @@
 {
   "item": [
     {
-      "id": "c8fe5e70-abc5-49c7-9ad4-aa4225f45cbe",
+      "id": "945f4c90-4552-47c8-940f-56710c6795a9",
       "name": "Auth",
       "description": {
         "content": "",
@@ -9,7 +9,7 @@
       },
       "item": [
         {
-          "id": "9c81ff42-a825-4835-9208-ca89c56a119b",
+          "id": "64fc6c36-8e87-4a3f-9807-d3efd16a5f93",
           "name": "Create account (Screens: Create Account -> Verify Your Email -> Enter The Code -> Congratulations)",
           "request": {
             "name": "Create account (Screens: Create Account -> Verify Your Email -> Enter The Code -> Congratulations)",
@@ -50,7 +50,7 @@
           },
           "response": [
             {
-              "id": "7ecc6ae6-4e6d-4bac-8935-ead7c37aed70",
+              "id": "93e3444d-5f35-4a86-a73c-7299660029d4",
               "name": "Session issued",
               "originalRequest": {
                 "url": {
@@ -103,7 +103,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "7f0256af-2ac2-4244-96ac-c70923e3c350",
+              "id": "6e114528-6a03-4119-809b-6fdb1d0c4707",
               "name": "Email or username already in use",
               "originalRequest": {
                 "url": {
@@ -175,7 +175,7 @@
           }
         },
         {
-          "id": "ec94d7a7-1c95-4ddb-9b65-f5b3e114f32f",
+          "id": "3a585f62-b61d-48f8-907a-7f5b536c9b8d",
           "name": "Log in (Screen: Login)",
           "request": {
             "name": "Log in (Screen: Login)",
@@ -216,7 +216,7 @@
           },
           "response": [
             {
-              "id": "e154e2ee-24bf-424c-91cc-3533b711f8aa",
+              "id": "c7ce3e25-17d5-45db-bf3e-d4986d8131e4",
               "name": "Session issued",
               "originalRequest": {
                 "url": {
@@ -269,7 +269,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "208732c2-2f84-4230-b0c0-acfcf48ffde2",
+              "id": "406088a3-d0cf-4694-a24f-ba12fdbfa87f",
               "name": "Invalid credentials",
               "originalRequest": {
                 "url": {
@@ -337,7 +337,7 @@
           }
         },
         {
-          "id": "18cd986c-1128-445e-bb70-b69f69c8e2a5",
+          "id": "7e051824-d3d1-4ba0-8733-c5f69f9b0a1c",
           "name": "Exchange a refresh token for a new session",
           "request": {
             "name": "Exchange a refresh token for a new session",
@@ -378,7 +378,7 @@
           },
           "response": [
             {
-              "id": "d06785c9-b09f-4609-92e0-2bab797ef01c",
+              "id": "96ab08a6-d810-46ca-8678-43557dad24c5",
               "name": "New session",
               "originalRequest": {
                 "url": {
@@ -450,7 +450,7 @@
           }
         },
         {
-          "id": "98355e75-480f-4e7f-b4e7-2f019a979ef1",
+          "id": "a9b752d5-7ab0-4f41-adb0-4a434eadb28c",
           "name": "Revoke a refresh token",
           "request": {
             "name": "Revoke a refresh token",
@@ -487,7 +487,7 @@
           },
           "response": [
             {
-              "id": "96a09aad-79f4-40df-b336-7432706246eb",
+              "id": "0c138eba-7cbd-43fc-b154-4101bb375cd0",
               "name": "Logged out",
               "originalRequest": {
                 "url": {
@@ -545,7 +545,7 @@
       "event": []
     },
     {
-      "id": "e6f6c5dc-b9d6-45b2-aac9-9ecd504a82a7",
+      "id": "9e8d7b76-94dc-4018-8696-3acec2852443",
       "name": "Users",
       "description": {
         "content": "",
@@ -553,7 +553,7 @@
       },
       "item": [
         {
-          "id": "d4c2b592-6cde-4116-aafd-0bb9b632ef99",
+          "id": "d9926a3d-b5cb-4f38-bd2a-81c41f0d6620",
           "name": "Current user profile (Screen: My Profile)",
           "request": {
             "name": "Current user profile (Screen: My Profile)",
@@ -581,7 +581,7 @@
           },
           "response": [
             {
-              "id": "72e27a23-3cb5-4d11-b867-3e58fbf16092",
+              "id": "4d57b838-0c5b-4eaa-a816-a6aefbedf8e0",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -621,7 +621,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 5400,\n  \"email\": \"iuxg9ZFMi@MQpdsjHICMDXUuY.iq\",\n  \"username\": \"string\",\n  \"fullName\": \"string\",\n  \"avatarUrl\": \"string\",\n  \"bio\": \"string\",\n  \"phone\": \"string\",\n  \"lat\": 7994.689920479905,\n  \"lng\": 2379.6635631371287,\n  \"address\": \"string\",\n  \"planId\": 4492,\n  \"plan\": {\n    \"id\": 8949,\n    \"code\": \"GOLD\",\n    \"name\": \"string\",\n    \"priceCents\": 5506,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 1740\n  },\n  \"trialEndsAt\": \"1999-11-18T04:33:08.456Z\",\n  \"createdAt\": \"1969-07-16T22:23:05.947Z\"\n}",
+              "body": "{\n  \"id\": 2220,\n  \"email\": \"CgCMSxsyhSUjky@P.lwr\",\n  \"username\": \"string\",\n  \"fullName\": \"string\",\n  \"avatarUrl\": \"string\",\n  \"bio\": \"string\",\n  \"phone\": \"string\",\n  \"lat\": 4984.566476382002,\n  \"lng\": 6040.20948838387,\n  \"address\": \"string\",\n  \"planId\": 1616,\n  \"plan\": {\n    \"id\": 7177,\n    \"code\": \"GOLD\",\n    \"name\": \"string\",\n    \"priceCents\": 3354,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 6316\n  },\n  \"trialEndsAt\": \"1986-01-09T05:48:40.732Z\",\n  \"createdAt\": \"1953-01-21T12:34:06.623Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -632,7 +632,7 @@
           }
         },
         {
-          "id": "ad8ba55b-cb42-482e-91d8-5c098edbe961",
+          "id": "1206aa04-2a4e-47be-a07e-49a8a750ba03",
           "name": "Update profile (Screen: Edit Profile)",
           "request": {
             "name": "Update profile (Screen: Edit Profile)",
@@ -673,7 +673,7 @@
           },
           "response": [
             {
-              "id": "aaf36b96-7474-4c86-8322-5e5aae57ed43",
+              "id": "d09e4d9b-36f2-457c-b388-918cffa0d342",
               "name": "Updated user",
               "originalRequest": {
                 "url": {
@@ -721,7 +721,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 5400,\n  \"email\": \"iuxg9ZFMi@MQpdsjHICMDXUuY.iq\",\n  \"username\": \"string\",\n  \"fullName\": \"string\",\n  \"avatarUrl\": \"string\",\n  \"bio\": \"string\",\n  \"phone\": \"string\",\n  \"lat\": 7994.689920479905,\n  \"lng\": 2379.6635631371287,\n  \"address\": \"string\",\n  \"planId\": 4492,\n  \"plan\": {\n    \"id\": 8949,\n    \"code\": \"GOLD\",\n    \"name\": \"string\",\n    \"priceCents\": 5506,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 1740\n  },\n  \"trialEndsAt\": \"1999-11-18T04:33:08.456Z\",\n  \"createdAt\": \"1969-07-16T22:23:05.947Z\"\n}",
+              "body": "{\n  \"id\": 2220,\n  \"email\": \"CgCMSxsyhSUjky@P.lwr\",\n  \"username\": \"string\",\n  \"fullName\": \"string\",\n  \"avatarUrl\": \"string\",\n  \"bio\": \"string\",\n  \"phone\": \"string\",\n  \"lat\": 4984.566476382002,\n  \"lng\": 6040.20948838387,\n  \"address\": \"string\",\n  \"planId\": 1616,\n  \"plan\": {\n    \"id\": 7177,\n    \"code\": \"GOLD\",\n    \"name\": \"string\",\n    \"priceCents\": 3354,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 6316\n  },\n  \"trialEndsAt\": \"1986-01-09T05:48:40.732Z\",\n  \"createdAt\": \"1953-01-21T12:34:06.623Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -732,7 +732,7 @@
           }
         },
         {
-          "id": "9a4d2a99-9e1d-4b30-98f8-1a95daa0bd97",
+          "id": "d8ac6034-d299-450d-a651-8785683009bc",
           "name": "Public profile (Screens: Seller Profile - Tom, User Profile - Tom)",
           "request": {
             "name": "Public profile (Screens: Seller Profile - Tom, User Profile - Tom)",
@@ -768,7 +768,7 @@
           },
           "response": [
             {
-              "id": "df165a00-8a24-47ef-9571-a17c19960b74",
+              "id": "0f337605-5f60-4dce-93dc-e5fee1b7b49a",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -816,12 +816,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 3253,\n  \"username\": \"string\",\n  \"fullName\": \"string\",\n  \"avatarUrl\": \"string\",\n  \"bio\": \"string\",\n  \"createdAt\": \"2013-08-02T06:08:35.196Z\"\n}",
+              "body": "{\n  \"id\": 6575,\n  \"username\": \"string\",\n  \"fullName\": \"string\",\n  \"avatarUrl\": \"string\",\n  \"bio\": \"string\",\n  \"createdAt\": \"2003-01-26T23:17:16.353Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "ea1e7b6f-2a33-46ad-9026-92f1c3336863",
+              "id": "16dbd4a8-16c5-40eb-a50e-b2525389c949",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -876,7 +876,7 @@
           }
         },
         {
-          "id": "d1b0248e-cd1f-4c49-b318-a91fe79d41ce",
+          "id": "bee66a48-fdce-47f7-ac29-0fc5631436f4",
           "name": "Change password (Screens: Change Password -> Thank You - Password)",
           "request": {
             "name": "Change password (Screens: Change Password -> Thank You - Password)",
@@ -914,7 +914,7 @@
           },
           "response": [
             {
-              "id": "bb3d6627-3484-4eac-98b9-fea6d06452d5",
+              "id": "cbb2a469-f4da-46bb-baa5-cfedf44ecfd3",
               "name": "Password changed",
               "originalRequest": {
                 "url": {
@@ -964,7 +964,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "8a531db0-cb70-40f2-84b0-ad0be1d138db",
+              "id": "6efc6a13-4b45-4cf0-9341-d88bba0c5edb",
               "name": "Current password incorrect",
               "originalRequest": {
                 "url": {
@@ -1018,12 +1018,164 @@
           "protocolProfileBehavior": {
             "disableBodyPruning": true
           }
+        },
+        {
+          "id": "fb1b3416-d4f4-49a7-b558-aad8530905e7",
+          "name": "Delete my account (Settings -> Delete Account). Signs out everywhere; signing in within 14 days cancels it, otherwise it is removed.",
+          "request": {
+            "name": "Delete my account (Settings -> Delete Account). Signs out everywhere; signing in within 14 days cancels it, otherwise it is removed.",
+            "description": {},
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me",
+                "delete"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "auth": null,
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"<string>\",\n  \"confirm\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "d6277bb1-b1cc-4f8c-9b68-1dee5fd47b50",
+              "name": "{ deletionRequestedAt, deleteAfter, graceDays, storeSubscription }",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me",
+                    "delete"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"<string>\",\n  \"confirm\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "5c0bd447-187b-4da4-b610-8564bc1baea2",
+              "name": "Incorrect password",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "users",
+                    "me",
+                    "delete"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"<string>\",\n  \"confirm\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"string\",\n  \"details\": \"\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
         }
       ],
       "event": []
     },
     {
-      "id": "24b6ff1c-1f45-4fcd-a209-5a168a2e2feb",
+      "id": "b3c3fbbd-aae9-4cdc-af0e-fffab019a608",
       "name": "Plans",
       "description": {
         "content": "",
@@ -1031,7 +1183,7 @@
       },
       "item": [
         {
-          "id": "c9b964eb-4ccd-400e-ae62-69a7c450be5a",
+          "id": "2b211ce4-921e-4c9e-a8a3-1f15c048dc0b",
           "name": "List subscription tiers (Screen: Choose Your Plan)",
           "request": {
             "name": "List subscription tiers (Screen: Choose Your Plan)",
@@ -1058,7 +1210,7 @@
           },
           "response": [
             {
-              "id": "2bedc1f6-b301-486e-9be0-47c73e6374f6",
+              "id": "714d4ba9-4a76-4a08-bd8a-03ef637d824d",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1097,7 +1249,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 1512,\n    \"code\": \"FREE\",\n    \"name\": \"string\",\n    \"priceCents\": 7733,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 9650\n  },\n  {\n    \"id\": 3134,\n    \"code\": \"SILVER\",\n    \"name\": \"string\",\n    \"priceCents\": 6334,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 1393\n  }\n]",
+              "body": "[\n  {\n    \"id\": 9503,\n    \"code\": \"FREE\",\n    \"name\": \"string\",\n    \"priceCents\": 7826,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 9882\n  },\n  {\n    \"id\": 2589,\n    \"code\": \"GOLD\",\n    \"name\": \"string\",\n    \"priceCents\": 7724,\n    \"billingPeriod\": \"string\",\n    \"itemLimit\": 6697\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -1111,7 +1263,7 @@
       "event": []
     },
     {
-      "id": "15eccecf-c281-48be-bdb0-bbaa8e6a5c3a",
+      "id": "3a6633a4-4888-437c-96ec-8ff48fcb2581",
       "name": "Categories",
       "description": {
         "content": "",
@@ -1119,7 +1271,7 @@
       },
       "item": [
         {
-          "id": "0494d7c3-c888-42bc-b18c-cd08c417397b",
+          "id": "e77dc2cc-83fc-4f60-9431-41d0dd09cc99",
           "name": "List top-level categories with children (Screen: What Do You Collect)",
           "request": {
             "name": "List top-level categories with children (Screen: What Do You Collect)",
@@ -1146,7 +1298,7 @@
           },
           "response": [
             {
-              "id": "f630b33e-cd9d-4cab-ac03-8efc31cfe3a2",
+              "id": "26e006d7-07ee-4091-bb44-9b77d0916dc2",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1185,7 +1337,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 9135,\n    \"name\": \"string\",\n    \"slug\": \"string\",\n    \"icon\": \"string\",\n    \"parentId\": 9707,\n    \"children\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      }\n    ]\n  },\n  {\n    \"id\": 5771,\n    \"name\": \"string\",\n    \"slug\": \"string\",\n    \"icon\": \"string\",\n    \"parentId\": 7344,\n    \"children\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      }\n    ]\n  }\n]",
+              "body": "[\n  {\n    \"id\": 1497,\n    \"name\": \"string\",\n    \"slug\": \"string\",\n    \"icon\": \"string\",\n    \"parentId\": 4996,\n    \"children\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      }\n    ]\n  },\n  {\n    \"id\": 3744,\n    \"name\": \"string\",\n    \"slug\": \"string\",\n    \"icon\": \"string\",\n    \"parentId\": 271,\n    \"children\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Category detected>\"\n      }\n    ]\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -1196,7 +1348,7 @@
           }
         },
         {
-          "id": "c49407f6-4f6b-4e1a-a957-0849842d5106",
+          "id": "9077df95-d501-412f-964a-023fb1b7f8f2",
           "name": "Set the current user's collecting interests (Screens: What Do You Collect, What Do You Collect - Edit)",
           "request": {
             "name": "Set the current user's collecting interests (Screens: What Do You Collect, What Do You Collect - Edit)",
@@ -1234,7 +1386,7 @@
           },
           "response": [
             {
-              "id": "11062256-a19b-44d9-9800-905a92dd9be8",
+              "id": "6df9420d-71ee-4a7d-bf83-3d7e43d23035",
               "name": "Saved",
               "originalRequest": {
                 "url": {
@@ -1293,7 +1445,7 @@
       "event": []
     },
     {
-      "id": "0fba1d44-5ca9-45ea-8d9b-7010d391fc23",
+      "id": "4bc68ce0-4e30-497d-85ab-e962659a91ec",
       "name": "Collections",
       "description": {
         "content": "",
@@ -1301,7 +1453,7 @@
       },
       "item": [
         {
-          "id": "00fafc21-e16a-4a49-828a-7316834fe425",
+          "id": "deb74a36-88f0-4506-a1be-a29b639344a9",
           "name": "List my collections (Screens: Collections - Events)",
           "request": {
             "name": "List my collections (Screens: Collections - Events)",
@@ -1328,7 +1480,7 @@
           },
           "response": [
             {
-              "id": "19065227-0912-40dc-9045-4289028a7f7c",
+              "id": "df726692-0350-4573-90a2-d02888410319",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1367,7 +1519,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 7280,\n    \"ownerId\": 3617,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"coverImageUrl\": \"string\",\n    \"eventDate\": \"2007-10-03T21:52:54.153Z\",\n    \"createdAt\": \"1958-06-07T14:19:38.096Z\"\n  },\n  {\n    \"id\": 4513,\n    \"ownerId\": 500,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"coverImageUrl\": \"string\",\n    \"eventDate\": \"1986-06-15T00:14:45.644Z\",\n    \"createdAt\": \"1956-01-01T08:34:49.204Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 5147,\n    \"ownerId\": 5034,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"coverImageUrl\": \"string\",\n    \"eventDate\": \"1986-08-19T09:41:32.038Z\",\n    \"createdAt\": \"1991-07-21T01:23:07.372Z\"\n  },\n  {\n    \"id\": 6630,\n    \"ownerId\": 361,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"coverImageUrl\": \"string\",\n    \"eventDate\": \"1961-01-16T05:55:23.227Z\",\n    \"createdAt\": \"1987-11-27T13:39:43.803Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -1378,7 +1530,7 @@
           }
         },
         {
-          "id": "b3502ef5-2147-4cdd-88e3-0be5949b019d",
+          "id": "64562508-0531-4f3d-9bbb-437fe0a101b1",
           "name": "Create a collection",
           "request": {
             "name": "Create a collection",
@@ -1418,7 +1570,7 @@
           },
           "response": [
             {
-              "id": "d47aabcd-102e-4538-a650-1d03e8885842",
+              "id": "105e1733-cb83-4e04-ae5a-2e8b592f00bc",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -1465,7 +1617,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 4520,\n  \"ownerId\": 2395,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"coverImageUrl\": \"string\",\n  \"eventDate\": \"1971-09-28T20:59:51.658Z\",\n  \"createdAt\": \"1978-08-18T09:08:03.190Z\"\n}",
+              "body": "{\n  \"id\": 3212,\n  \"ownerId\": 6075,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"coverImageUrl\": \"string\",\n  \"eventDate\": \"1990-06-28T20:22:05.559Z\",\n  \"createdAt\": \"2006-06-22T12:01:37.393Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -1476,7 +1628,7 @@
           }
         },
         {
-          "id": "49521f17-4498-46c2-bf9e-295da292d02f",
+          "id": "2bd47d94-cca7-479d-a20c-4198225f6301",
           "name": "Collection detail with items (Screen: Collections - Event Detail)",
           "request": {
             "name": "Collection detail with items (Screen: Collections - Event Detail)",
@@ -1512,7 +1664,7 @@
           },
           "response": [
             {
-              "id": "88d9d5c6-16fa-47c3-8e97-f9bda0963935",
+              "id": "c0f5f7c0-a509-4937-8acc-e99e88ae40f5",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -1560,12 +1712,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 4520,\n  \"ownerId\": 2395,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"coverImageUrl\": \"string\",\n  \"eventDate\": \"1971-09-28T20:59:51.658Z\",\n  \"createdAt\": \"1978-08-18T09:08:03.190Z\"\n}",
+              "body": "{\n  \"id\": 3212,\n  \"ownerId\": 6075,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"coverImageUrl\": \"string\",\n  \"eventDate\": \"1990-06-28T20:22:05.559Z\",\n  \"createdAt\": \"2006-06-22T12:01:37.393Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "105699bb-342a-4dea-a66d-d70348f52a3d",
+              "id": "d28dfcd0-17e3-4a2a-89db-7949ed297226",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -1620,7 +1772,7 @@
           }
         },
         {
-          "id": "10f4b623-c62c-405d-b9aa-f490abc90e00",
+          "id": "2fe0698b-ad61-4382-8873-45b99c0dff94",
           "name": "/api/collections/:id",
           "request": {
             "name": "/api/collections/:id",
@@ -1665,7 +1817,7 @@
           },
           "response": [
             {
-              "id": "1aa4ac8b-7236-4a2f-b844-6b2f46bf75d6",
+              "id": "9c667bbf-d06c-4a81-8b4e-9245d71fa87b",
               "name": "Updated",
               "originalRequest": {
                 "url": {
@@ -1722,7 +1874,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "17d07345-fe4d-4f21-b6c4-06368a18b28c",
+              "id": "5750d776-322b-40a9-a591-9b02a82aff82",
               "name": "Not the owner",
               "originalRequest": {
                 "url": {
@@ -1785,7 +1937,7 @@
           }
         },
         {
-          "id": "2bcf885f-8867-4989-9d55-a2cf66c03f41",
+          "id": "fb376279-5a2f-4ebe-991a-74e2cdfc048d",
           "name": "/api/collections/:id",
           "request": {
             "name": "/api/collections/:id",
@@ -1815,7 +1967,7 @@
           },
           "response": [
             {
-              "id": "7237cf29-51ba-454e-97a0-2c03969a731d",
+              "id": "0dd1b207-74ae-47f8-82f9-823ccb88a438",
               "name": "Deleted",
               "originalRequest": {
                 "url": {
@@ -1864,7 +2016,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "7dc00933-821c-4da1-8650-925c495d6ea6",
+              "id": "85f3c43e-abe4-4e95-9ba7-7b950e1c7391",
               "name": "Not the owner",
               "originalRequest": {
                 "url": {
@@ -1922,7 +2074,7 @@
       "event": []
     },
     {
-      "id": "ffd60905-b94d-4edb-96e0-183bec9ee42d",
+      "id": "2bc90ea8-07bd-4027-a793-9d6f5a9da6e3",
       "name": "Items",
       "description": {
         "content": "",
@@ -1930,7 +2082,7 @@
       },
       "item": [
         {
-          "id": "0607921e-0f79-4855-90f7-25853c65535c",
+          "id": "a9551dd6-000d-4e2f-9b35-32c9447f324d",
           "name": "Browse items (Screens: Home, My Profile - Listings, My Profile - Wishlist)",
           "request": {
             "name": "Browse items (Screens: Home, My Profile - Listings, My Profile - Wishlist)",
@@ -1988,7 +2140,7 @@
           },
           "response": [
             {
-              "id": "166c8570-d46e-4197-adbf-9388c932a726",
+              "id": "b3c05907-09dd-44b9-9f94-8a951ed4f42d",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -2052,7 +2204,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": 8319,\n      \"ownerId\": 2246,\n      \"collectionId\": 8653,\n      \"categoryId\": 3513,\n      \"title\": \"string\",\n      \"description\": \"string\",\n      \"status\": \"WANT\",\n      \"condition\": \"string\",\n      \"brand\": \"string\",\n      \"year\": 820,\n      \"estimatedValueCents\": 7670,\n      \"images\": [\n        {\n          \"id\": 2572,\n          \"url\": \"string\",\n          \"position\": 4134\n        },\n        {\n          \"id\": 1784,\n          \"url\": \"string\",\n          \"position\": 462\n        }\n      ],\n      \"createdAt\": \"2005-12-27T17:44:28.175Z\"\n    },\n    {\n      \"id\": 3839,\n      \"ownerId\": 3930,\n      \"collectionId\": 3020,\n      \"categoryId\": 6997,\n      \"title\": \"string\",\n      \"description\": \"string\",\n      \"status\": \"SHOWCASE\",\n      \"condition\": \"string\",\n      \"brand\": \"string\",\n      \"year\": 8878,\n      \"estimatedValueCents\": 5869,\n      \"images\": [\n        {\n          \"id\": 6325,\n          \"url\": \"string\",\n          \"position\": 3990\n        },\n        {\n          \"id\": 4686,\n          \"url\": \"string\",\n          \"position\": 8103\n        }\n      ],\n      \"createdAt\": \"1980-05-28T14:37:10.921Z\"\n    }\n  ],\n  \"total\": 8642,\n  \"page\": 8753,\n  \"pageSize\": 4309\n}",
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 9279,\n      \"ownerId\": 9898,\n      \"collectionId\": 7706,\n      \"categoryId\": 9313,\n      \"title\": \"string\",\n      \"description\": \"string\",\n      \"status\": \"FOR_TRADE\",\n      \"condition\": \"string\",\n      \"brand\": \"string\",\n      \"year\": 7502,\n      \"estimatedValueCents\": 4374,\n      \"images\": [\n        {\n          \"id\": 8198,\n          \"url\": \"string\",\n          \"position\": 3385\n        },\n        {\n          \"id\": 1692,\n          \"url\": \"string\",\n          \"position\": 1590\n        }\n      ],\n      \"createdAt\": \"1963-12-02T17:32:38.126Z\"\n    },\n    {\n      \"id\": 1710,\n      \"ownerId\": 6797,\n      \"collectionId\": 9093,\n      \"categoryId\": 9953,\n      \"title\": \"string\",\n      \"description\": \"string\",\n      \"status\": \"SHOWCASE\",\n      \"condition\": \"string\",\n      \"brand\": \"string\",\n      \"year\": 8474,\n      \"estimatedValueCents\": 5626,\n      \"images\": [\n        {\n          \"id\": 7767,\n          \"url\": \"string\",\n          \"position\": 1867\n        },\n        {\n          \"id\": 8442,\n          \"url\": \"string\",\n          \"position\": 8119\n        }\n      ],\n      \"createdAt\": \"2020-05-05T13:14:35.185Z\"\n    }\n  ],\n  \"total\": 9692,\n  \"page\": 800,\n  \"pageSize\": 7947\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -2063,7 +2215,7 @@
           }
         },
         {
-          "id": "910b787e-0398-41fa-8ec0-1cfb4efb789f",
+          "id": "53f45289-d7a2-4c23-bbe9-cfb19c78e22f",
           "name": "Add an item (Screens: Add Item - Camera Scan -> Item Details Form -> Add to Collection). Enforces the plan's upload limit.",
           "request": {
             "name": "Add an item (Screens: Add Item - Camera Scan -> Item Details Form -> Add to Collection). Enforces the plan's upload limit.",
@@ -2103,7 +2255,7 @@
           },
           "response": [
             {
-              "id": "98944598-1bce-456f-a9ff-65ab01d36a5d",
+              "id": "cdb87661-4cc1-445e-a8ac-aebf84705c46",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -2150,12 +2302,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 9616,\n  \"ownerId\": 4513,\n  \"collectionId\": 9001,\n  \"categoryId\": 8437,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"status\": \"HAVE\",\n  \"condition\": \"string\",\n  \"brand\": \"string\",\n  \"year\": 9400,\n  \"estimatedValueCents\": 6102,\n  \"images\": [\n    {\n      \"id\": 8602,\n      \"url\": \"string\",\n      \"position\": 6416\n    },\n    {\n      \"id\": 8318,\n      \"url\": \"string\",\n      \"position\": 3051\n    }\n  ],\n  \"createdAt\": \"1996-02-07T16:19:18.363Z\"\n}",
+              "body": "{\n  \"id\": 8828,\n  \"ownerId\": 7000,\n  \"collectionId\": 3761,\n  \"categoryId\": 7735,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"status\": \"WANT\",\n  \"condition\": \"string\",\n  \"brand\": \"string\",\n  \"year\": 6603,\n  \"estimatedValueCents\": 5705,\n  \"images\": [\n    {\n      \"id\": 4938,\n      \"url\": \"string\",\n      \"position\": 2254\n    },\n    {\n      \"id\": 6112,\n      \"url\": \"string\",\n      \"position\": 355\n    }\n  ],\n  \"createdAt\": \"1954-04-22T15:09:49.006Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "da93adb3-4d13-4c28-bf62-f9ac98f8fdb6",
+              "id": "9de3937d-e12f-4029-9a95-41f7d00c48b4",
               "name": "Upload limit reached for current plan",
               "originalRequest": {
                 "url": {
@@ -2209,7 +2361,7 @@
           }
         },
         {
-          "id": "1426c8b8-8142-4ccb-a2fb-c533b579a5a7",
+          "id": "57814bcd-4f2d-4a1a-9f95-304550f64ee8",
           "name": "Item detail (Screens: Item Detail - *)",
           "request": {
             "name": "Item detail (Screens: Item Detail - *)",
@@ -2245,7 +2397,7 @@
           },
           "response": [
             {
-              "id": "1ad02ed8-2034-4184-8c9d-2073a3b5b112",
+              "id": "79de2bee-0683-42aa-817a-f38319d97bdb",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -2293,12 +2445,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 9616,\n  \"ownerId\": 4513,\n  \"collectionId\": 9001,\n  \"categoryId\": 8437,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"status\": \"HAVE\",\n  \"condition\": \"string\",\n  \"brand\": \"string\",\n  \"year\": 9400,\n  \"estimatedValueCents\": 6102,\n  \"images\": [\n    {\n      \"id\": 8602,\n      \"url\": \"string\",\n      \"position\": 6416\n    },\n    {\n      \"id\": 8318,\n      \"url\": \"string\",\n      \"position\": 3051\n    }\n  ],\n  \"createdAt\": \"1996-02-07T16:19:18.363Z\"\n}",
+              "body": "{\n  \"id\": 8828,\n  \"ownerId\": 7000,\n  \"collectionId\": 3761,\n  \"categoryId\": 7735,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"status\": \"WANT\",\n  \"condition\": \"string\",\n  \"brand\": \"string\",\n  \"year\": 6603,\n  \"estimatedValueCents\": 5705,\n  \"images\": [\n    {\n      \"id\": 4938,\n      \"url\": \"string\",\n      \"position\": 2254\n    },\n    {\n      \"id\": 6112,\n      \"url\": \"string\",\n      \"position\": 355\n    }\n  ],\n  \"createdAt\": \"1954-04-22T15:09:49.006Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "20cf18a9-5c8c-455b-99ee-49e7d30afd05",
+              "id": "99a45bda-b55e-4332-95c5-6e7fa6a91588",
               "name": "Not found",
               "originalRequest": {
                 "url": {
@@ -2353,7 +2505,7 @@
           }
         },
         {
-          "id": "b178f2f1-b089-40de-8285-5d3016037976",
+          "id": "a16fa28e-d784-4e74-9ffe-ee91618163c6",
           "name": "/api/items/:id",
           "request": {
             "name": "/api/items/:id",
@@ -2398,7 +2550,7 @@
           },
           "response": [
             {
-              "id": "07adf986-045b-431d-be54-dd1b159e5eb9",
+              "id": "a1b37e2f-a769-4e12-9460-93152b9eb6c5",
               "name": "Updated",
               "originalRequest": {
                 "url": {
@@ -2455,7 +2607,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "09b280a9-f8af-46ef-921a-68493be65aa9",
+              "id": "60f9ed1f-ecaf-49c6-931c-e67810b074d1",
               "name": "Not the owner",
               "originalRequest": {
                 "url": {
@@ -2518,7 +2670,7 @@
           }
         },
         {
-          "id": "3dabb0aa-e3fb-4ee6-9418-bc6448e82b8d",
+          "id": "c6d4fdea-eeab-478d-b7b8-b031069e1bcf",
           "name": "/api/items/:id",
           "request": {
             "name": "/api/items/:id",
@@ -2548,7 +2700,7 @@
           },
           "response": [
             {
-              "id": "3b33a883-807c-4c46-b7cc-a10bc16aa25f",
+              "id": "ab34fd3f-c6d8-40d2-83ca-cdabe44f802f",
               "name": "Deleted",
               "originalRequest": {
                 "url": {
@@ -2597,7 +2749,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "b4b16637-566f-43d5-b1ef-843f5bbf657a",
+              "id": "7c74823c-862a-417f-8ec8-b1469c68c2c9",
               "name": "Not the owner",
               "originalRequest": {
                 "url": {
@@ -2655,7 +2807,7 @@
       "event": []
     },
     {
-      "id": "8824ea19-3ee0-44a5-a162-a23661bc358b",
+      "id": "f55b6ace-056a-4bf3-bdfc-d4ecece8ff4c",
       "name": "Wishlist",
       "description": {
         "content": "",
@@ -2663,7 +2815,7 @@
       },
       "item": [
         {
-          "id": "0fe855fc-7cf8-49da-b1e0-4d8af20eb848",
+          "id": "a31f62bd-83f5-4269-b3e2-7878400d25f5",
           "name": "My wishlist (Screen: Wishlist)",
           "request": {
             "name": "My wishlist (Screen: Wishlist)",
@@ -2690,7 +2842,7 @@
           },
           "response": [
             {
-              "id": "4a20849a-b7c3-45af-bce1-726bdce3032f",
+              "id": "4b9cb32e-fa4a-4adc-bbe2-f6952e164162",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -2729,7 +2881,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 3882,\n    \"userId\": 6746,\n    \"categoryId\": 4484,\n    \"query\": \"string\",\n    \"matchedItemId\": 5573,\n    \"createdAt\": \"1981-09-06T05:36:14.844Z\"\n  },\n  {\n    \"id\": 3826,\n    \"userId\": 7641,\n    \"categoryId\": 9126,\n    \"query\": \"string\",\n    \"matchedItemId\": 7510,\n    \"createdAt\": \"2020-04-12T01:47:06.915Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 7130,\n    \"userId\": 4954,\n    \"categoryId\": 2803,\n    \"query\": \"string\",\n    \"matchedItemId\": 9702,\n    \"createdAt\": \"1973-03-11T06:57:54.229Z\"\n  },\n  {\n    \"id\": 8801,\n    \"userId\": 6745,\n    \"categoryId\": 3217,\n    \"query\": \"string\",\n    \"matchedItemId\": 341,\n    \"createdAt\": \"1979-10-16T04:09:59.636Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -2740,7 +2892,7 @@
           }
         },
         {
-          "id": "5d5f6db5-9cc6-4e28-879b-466104790bff",
+          "id": "0018aa13-cda4-4b19-abc7-1e9e6f4fe334",
           "name": "Add a wishlist entry (Screen: Wishlist - Item Added)",
           "request": {
             "name": "Add a wishlist entry (Screen: Wishlist - Item Added)",
@@ -2780,7 +2932,7 @@
           },
           "response": [
             {
-              "id": "fa02c4c9-b4a6-4e8d-b278-ca1b81973377",
+              "id": "2001c885-9607-462c-af7b-ad0d20f05e83",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -2827,7 +2979,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 190,\n  \"userId\": 780,\n  \"categoryId\": 2229,\n  \"query\": \"string\",\n  \"matchedItemId\": 6635,\n  \"createdAt\": \"1995-01-16T05:15:13.347Z\"\n}",
+              "body": "{\n  \"id\": 8611,\n  \"userId\": 7344,\n  \"categoryId\": 2225,\n  \"query\": \"string\",\n  \"matchedItemId\": 9320,\n  \"createdAt\": \"1960-07-08T17:52:45.469Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -2838,7 +2990,7 @@
           }
         },
         {
-          "id": "7af42aec-b087-495b-8cc2-e0d33b32416d",
+          "id": "120a5e65-17dd-4098-a35b-20cd03b90b87",
           "name": "/api/wishlist/:id",
           "request": {
             "name": "/api/wishlist/:id",
@@ -2868,7 +3020,7 @@
           },
           "response": [
             {
-              "id": "243adcba-f513-4b1d-80b8-3be2bf0f74a6",
+              "id": "db3da0ba-1c07-439c-ad20-07877f02ccfc",
               "name": "Deleted",
               "originalRequest": {
                 "url": {
@@ -2923,7 +3075,7 @@
           }
         },
         {
-          "id": "07722031-e3ec-4813-b365-3a2a1d0eb601",
+          "id": "766176e2-c041-498c-b944-5ee8f8a5f205",
           "name": "Smart Discovery: candidate matches for a wishlist entry",
           "request": {
             "name": "Smart Discovery: candidate matches for a wishlist entry",
@@ -2960,7 +3112,7 @@
           },
           "response": [
             {
-              "id": "cb049903-da50-494b-b5b1-67aeec0a5bdd",
+              "id": "dcac3e50-5522-4fc7-987e-0533e5c7a0cb",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3009,7 +3161,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 1880,\n    \"ownerId\": 4946,\n    \"collectionId\": 5397,\n    \"categoryId\": 620,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"SHOWCASE\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 1101,\n    \"estimatedValueCents\": 2345,\n    \"images\": [\n      {\n        \"id\": 2112,\n        \"url\": \"string\",\n        \"position\": 1992\n      },\n      {\n        \"id\": 147,\n        \"url\": \"string\",\n        \"position\": 6130\n      }\n    ],\n    \"createdAt\": \"2009-05-18T23:39:46.085Z\"\n  },\n  {\n    \"id\": 8358,\n    \"ownerId\": 6232,\n    \"collectionId\": 7968,\n    \"categoryId\": 1902,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"WANT\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 5615,\n    \"estimatedValueCents\": 4664,\n    \"images\": [\n      {\n        \"id\": 6934,\n        \"url\": \"string\",\n        \"position\": 9016\n      },\n      {\n        \"id\": 5037,\n        \"url\": \"string\",\n        \"position\": 1011\n      }\n    ],\n    \"createdAt\": \"2015-01-17T21:42:03.351Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 7462,\n    \"ownerId\": 6940,\n    \"collectionId\": 1076,\n    \"categoryId\": 5557,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"WANT\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 5681,\n    \"estimatedValueCents\": 6944,\n    \"images\": [\n      {\n        \"id\": 4223,\n        \"url\": \"string\",\n        \"position\": 5037\n      },\n      {\n        \"id\": 4013,\n        \"url\": \"string\",\n        \"position\": 4344\n      }\n    ],\n    \"createdAt\": \"1949-12-04T23:33:49.817Z\"\n  },\n  {\n    \"id\": 3462,\n    \"ownerId\": 3301,\n    \"collectionId\": 1596,\n    \"categoryId\": 4383,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"SHOWCASE\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 4779,\n    \"estimatedValueCents\": 8418,\n    \"images\": [\n      {\n        \"id\": 2921,\n        \"url\": \"string\",\n        \"position\": 504\n      },\n      {\n        \"id\": 6042,\n        \"url\": \"string\",\n        \"position\": 3296\n      }\n    ],\n    \"createdAt\": \"1960-03-14T05:08:55.157Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3023,7 +3175,7 @@
       "event": []
     },
     {
-      "id": "d5ce8ce5-8eeb-4357-8ee8-9305d88f95bb",
+      "id": "ba90c44f-b60d-4f8c-9592-e8520f4d4ccd",
       "name": "Marketplace",
       "description": {
         "content": "",
@@ -3031,7 +3183,7 @@
       },
       "item": [
         {
-          "id": "7288f90a-31bd-4dbd-a08d-6142f3e20aef",
+          "id": "6d24afb0-8bfc-4844-9f72-43e54bd5fd39",
           "name": "Browse marketplace listings (Screens: Marketplace, Filters)",
           "request": {
             "name": "Browse marketplace listings (Screens: Marketplace, Filters)",
@@ -3094,7 +3246,7 @@
           },
           "response": [
             {
-              "id": "e2152658-42f1-4080-aa8d-95c1e6325536",
+              "id": "79f61801-5bce-4630-ae3b-8c7172ed6b85",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3162,7 +3314,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"listings\": [\n    {\n      \"id\": 6899,\n      \"itemId\": 7064,\n      \"item\": {\n        \"id\": 7467,\n        \"ownerId\": 4362,\n        \"collectionId\": 3143,\n        \"categoryId\": 8900,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 811,\n        \"estimatedValueCents\": 2446,\n        \"images\": [\n          {\n            \"id\": 5648,\n            \"url\": \"string\",\n            \"position\": 9312\n          },\n          {\n            \"id\": 3243,\n            \"url\": \"string\",\n            \"position\": 3770\n          }\n        ],\n        \"createdAt\": \"1975-11-25T19:02:46.780Z\"\n      },\n      \"sellerId\": 8405,\n      \"listingType\": \"AUCTION\",\n      \"priceCents\": 3177,\n      \"status\": \"ACTIVE\",\n      \"auction\": {\n        \"id\": 6743,\n        \"listingId\": 7690,\n        \"startPriceCents\": 7929,\n        \"currentPriceCents\": 668,\n        \"bidIncrementCents\": 7621,\n        \"startsAt\": \"2004-10-02T09:03:17.346Z\",\n        \"endsAt\": \"2025-09-18T17:50:40.761Z\",\n        \"status\": \"LIVE\",\n        \"winnerId\": 895,\n        \"bids\": [\n          {\n            \"id\": 7978,\n            \"auctionId\": 6985,\n            \"bidderId\": 1760,\n            \"amountCents\": 2533,\n            \"createdAt\": \"2009-02-25T22:26:51.290Z\"\n          },\n          {\n            \"id\": 9463,\n            \"auctionId\": 2193,\n            \"bidderId\": 2756,\n            \"amountCents\": 6592,\n            \"createdAt\": \"2021-06-12T01:08:42.022Z\"\n          }\n        ]\n      },\n      \"createdAt\": \"1962-04-08T03:12:08.575Z\"\n    },\n    {\n      \"id\": 8431,\n      \"itemId\": 6303,\n      \"item\": {\n        \"id\": 1296,\n        \"ownerId\": 7612,\n        \"collectionId\": 9208,\n        \"categoryId\": 7835,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 5717,\n        \"estimatedValueCents\": 4937,\n        \"images\": [\n          {\n            \"id\": 5928,\n            \"url\": \"string\",\n            \"position\": 4103\n          },\n          {\n            \"id\": 462,\n            \"url\": \"string\",\n            \"position\": 6617\n          }\n        ],\n        \"createdAt\": \"2013-06-30T03:59:45.474Z\"\n      },\n      \"sellerId\": 9520,\n      \"listingType\": \"TRADE\",\n      \"priceCents\": 3756,\n      \"status\": \"EXPIRED\",\n      \"auction\": {\n        \"id\": 8304,\n        \"listingId\": 9436,\n        \"startPriceCents\": 8157,\n        \"currentPriceCents\": 6326,\n        \"bidIncrementCents\": 5002,\n        \"startsAt\": \"1961-03-14T02:43:03.974Z\",\n        \"endsAt\": \"1997-07-18T06:48:20.476Z\",\n        \"status\": \"ENDED\",\n        \"winnerId\": 4287,\n        \"bids\": [\n          {\n            \"id\": 3892,\n            \"auctionId\": 5181,\n            \"bidderId\": 1592,\n            \"amountCents\": 2241,\n            \"createdAt\": \"2012-03-03T23:40:03.651Z\"\n          },\n          {\n            \"id\": 4442,\n            \"auctionId\": 7917,\n            \"bidderId\": 5203,\n            \"amountCents\": 5915,\n            \"createdAt\": \"1992-09-14T23:53:27.257Z\"\n          }\n        ]\n      },\n      \"createdAt\": \"1973-10-27T01:04:12.030Z\"\n    }\n  ],\n  \"total\": 6470\n}",
+              "body": "{\n  \"listings\": [\n    {\n      \"id\": 2747,\n      \"itemId\": 2387,\n      \"item\": {\n        \"id\": 8414,\n        \"ownerId\": 5114,\n        \"collectionId\": 779,\n        \"categoryId\": 4269,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 2034,\n        \"estimatedValueCents\": 4113,\n        \"images\": [\n          {\n            \"id\": 3876,\n            \"url\": \"string\",\n            \"position\": 6486\n          },\n          {\n            \"id\": 353,\n            \"url\": \"string\",\n            \"position\": 137\n          }\n        ],\n        \"createdAt\": \"1947-09-28T20:02:27.451Z\"\n      },\n      \"sellerId\": 3233,\n      \"listingType\": \"AUCTION\",\n      \"priceCents\": 6987,\n      \"status\": \"CANCELLED\",\n      \"auction\": {\n        \"id\": 7582,\n        \"listingId\": 7537,\n        \"startPriceCents\": 6314,\n        \"currentPriceCents\": 538,\n        \"bidIncrementCents\": 7559,\n        \"startsAt\": \"1971-10-11T07:41:45.719Z\",\n        \"endsAt\": \"1988-06-23T20:53:07.151Z\",\n        \"status\": \"LIVE\",\n        \"winnerId\": 3136,\n        \"bids\": [\n          {\n            \"id\": 6251,\n            \"auctionId\": 8631,\n            \"bidderId\": 956,\n            \"amountCents\": 2568,\n            \"createdAt\": \"1956-10-29T09:56:05.823Z\"\n          },\n          {\n            \"id\": 8038,\n            \"auctionId\": 1582,\n            \"bidderId\": 2673,\n            \"amountCents\": 5600,\n            \"createdAt\": \"1957-03-20T09:38:40.707Z\"\n          }\n        ]\n      },\n      \"createdAt\": \"2015-05-17T14:32:57.147Z\"\n    },\n    {\n      \"id\": 3050,\n      \"itemId\": 9760,\n      \"item\": {\n        \"id\": 6183,\n        \"ownerId\": 2548,\n        \"collectionId\": 254,\n        \"categoryId\": 7394,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 1456,\n        \"estimatedValueCents\": 8945,\n        \"images\": [\n          {\n            \"id\": 8144,\n            \"url\": \"string\",\n            \"position\": 7454\n          },\n          {\n            \"id\": 5478,\n            \"url\": \"string\",\n            \"position\": 6006\n          }\n        ],\n        \"createdAt\": \"2020-12-08T14:00:12.489Z\"\n      },\n      \"sellerId\": 7425,\n      \"listingType\": \"SALE\",\n      \"priceCents\": 2363,\n      \"status\": \"ACTIVE\",\n      \"auction\": {\n        \"id\": 489,\n        \"listingId\": 6594,\n        \"startPriceCents\": 5405,\n        \"currentPriceCents\": 7467,\n        \"bidIncrementCents\": 8726,\n        \"startsAt\": \"1974-03-13T07:04:34.239Z\",\n        \"endsAt\": \"1948-01-01T10:35:18.432Z\",\n        \"status\": \"ENDED\",\n        \"winnerId\": 4807,\n        \"bids\": [\n          {\n            \"id\": 3052,\n            \"auctionId\": 7617,\n            \"bidderId\": 4508,\n            \"amountCents\": 757,\n            \"createdAt\": \"1955-06-12T00:29:50.154Z\"\n          },\n          {\n            \"id\": 7238,\n            \"auctionId\": 1784,\n            \"bidderId\": 2619,\n            \"amountCents\": 8007,\n            \"createdAt\": \"2019-12-26T01:10:10.803Z\"\n          }\n        ]\n      },\n      \"createdAt\": \"1988-09-20T22:24:32.902Z\"\n    }\n  ],\n  \"total\": 329\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3173,7 +3325,7 @@
           }
         },
         {
-          "id": "2c1889eb-f5c8-491a-a948-56bdb2ca41cd",
+          "id": "e917c41c-729c-49a5-b54e-405409dd9933",
           "name": "List an item for sale, trade, or auction",
           "request": {
             "name": "List an item for sale, trade, or auction",
@@ -3213,7 +3365,7 @@
           },
           "response": [
             {
-              "id": "488b2392-ddc5-4eb6-bc2f-e7d630fe7298",
+              "id": "086f69e9-b01b-4cba-b42d-e65cd862f79c",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -3260,7 +3412,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 6178,\n  \"itemId\": 1521,\n  \"item\": {\n    \"id\": 8423,\n    \"ownerId\": 4319,\n    \"collectionId\": 9432,\n    \"categoryId\": 3232,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"WANT\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 1804,\n    \"estimatedValueCents\": 7831,\n    \"images\": [\n      {\n        \"id\": 1077,\n        \"url\": \"string\",\n        \"position\": 2811\n      },\n      {\n        \"id\": 1285,\n        \"url\": \"string\",\n        \"position\": 2859\n      }\n    ],\n    \"createdAt\": \"1991-10-30T05:03:13.780Z\"\n  },\n  \"sellerId\": 1147,\n  \"listingType\": \"TRADE\",\n  \"priceCents\": 691,\n  \"status\": \"ACTIVE\",\n  \"auction\": {\n    \"id\": 1906,\n    \"listingId\": 8950,\n    \"startPriceCents\": 7984,\n    \"currentPriceCents\": 9,\n    \"bidIncrementCents\": 9516,\n    \"startsAt\": \"1980-09-25T14:55:41.165Z\",\n    \"endsAt\": \"1965-07-10T16:16:36.467Z\",\n    \"status\": \"ENDED\",\n    \"winnerId\": 6870,\n    \"bids\": [\n      {\n        \"id\": 5766,\n        \"auctionId\": 9487,\n        \"bidderId\": 2688,\n        \"amountCents\": 6842,\n        \"createdAt\": \"2008-01-18T03:00:51.439Z\"\n      },\n      {\n        \"id\": 6313,\n        \"auctionId\": 5480,\n        \"bidderId\": 5967,\n        \"amountCents\": 2099,\n        \"createdAt\": \"1980-10-04T22:56:58.707Z\"\n      }\n    ]\n  },\n  \"createdAt\": \"2008-08-23T15:04:39.827Z\"\n}",
+              "body": "{\n  \"id\": 2105,\n  \"itemId\": 7213,\n  \"item\": {\n    \"id\": 2146,\n    \"ownerId\": 4346,\n    \"collectionId\": 1881,\n    \"categoryId\": 3403,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"SHOWCASE\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 7569,\n    \"estimatedValueCents\": 6769,\n    \"images\": [\n      {\n        \"id\": 4749,\n        \"url\": \"string\",\n        \"position\": 7552\n      },\n      {\n        \"id\": 5536,\n        \"url\": \"string\",\n        \"position\": 8270\n      }\n    ],\n    \"createdAt\": \"1965-03-30T13:30:58.653Z\"\n  },\n  \"sellerId\": 4776,\n  \"listingType\": \"AUCTION\",\n  \"priceCents\": 8519,\n  \"status\": \"CANCELLED\",\n  \"auction\": {\n    \"id\": 1978,\n    \"listingId\": 8836,\n    \"startPriceCents\": 4954,\n    \"currentPriceCents\": 1356,\n    \"bidIncrementCents\": 9789,\n    \"startsAt\": \"1991-01-22T09:26:13.320Z\",\n    \"endsAt\": \"1981-10-31T05:10:45.899Z\",\n    \"status\": \"SCHEDULED\",\n    \"winnerId\": 9605,\n    \"bids\": [\n      {\n        \"id\": 5788,\n        \"auctionId\": 6517,\n        \"bidderId\": 9394,\n        \"amountCents\": 9249,\n        \"createdAt\": \"1979-02-23T20:40:25.087Z\"\n      },\n      {\n        \"id\": 4766,\n        \"auctionId\": 5178,\n        \"bidderId\": 4358,\n        \"amountCents\": 9096,\n        \"createdAt\": \"1964-12-08T22:14:05.723Z\"\n      }\n    ]\n  },\n  \"createdAt\": \"2010-01-22T15:56:39.529Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3271,7 +3423,7 @@
           }
         },
         {
-          "id": "9334a011-f9c3-4f17-a78a-78b93b94d5d5",
+          "id": "477f1b2e-6b78-4f05-b965-a058a1941b95",
           "name": "/api/marketplace/:id",
           "request": {
             "name": "/api/marketplace/:id",
@@ -3307,7 +3459,7 @@
           },
           "response": [
             {
-              "id": "205c8fb3-dc24-43ac-9414-cd55924a87ea",
+              "id": "978cff1e-5b81-4ffc-8ea1-9d9ef58ee5a7",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3355,7 +3507,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 6178,\n  \"itemId\": 1521,\n  \"item\": {\n    \"id\": 8423,\n    \"ownerId\": 4319,\n    \"collectionId\": 9432,\n    \"categoryId\": 3232,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"WANT\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 1804,\n    \"estimatedValueCents\": 7831,\n    \"images\": [\n      {\n        \"id\": 1077,\n        \"url\": \"string\",\n        \"position\": 2811\n      },\n      {\n        \"id\": 1285,\n        \"url\": \"string\",\n        \"position\": 2859\n      }\n    ],\n    \"createdAt\": \"1991-10-30T05:03:13.780Z\"\n  },\n  \"sellerId\": 1147,\n  \"listingType\": \"TRADE\",\n  \"priceCents\": 691,\n  \"status\": \"ACTIVE\",\n  \"auction\": {\n    \"id\": 1906,\n    \"listingId\": 8950,\n    \"startPriceCents\": 7984,\n    \"currentPriceCents\": 9,\n    \"bidIncrementCents\": 9516,\n    \"startsAt\": \"1980-09-25T14:55:41.165Z\",\n    \"endsAt\": \"1965-07-10T16:16:36.467Z\",\n    \"status\": \"ENDED\",\n    \"winnerId\": 6870,\n    \"bids\": [\n      {\n        \"id\": 5766,\n        \"auctionId\": 9487,\n        \"bidderId\": 2688,\n        \"amountCents\": 6842,\n        \"createdAt\": \"2008-01-18T03:00:51.439Z\"\n      },\n      {\n        \"id\": 6313,\n        \"auctionId\": 5480,\n        \"bidderId\": 5967,\n        \"amountCents\": 2099,\n        \"createdAt\": \"1980-10-04T22:56:58.707Z\"\n      }\n    ]\n  },\n  \"createdAt\": \"2008-08-23T15:04:39.827Z\"\n}",
+              "body": "{\n  \"id\": 2105,\n  \"itemId\": 7213,\n  \"item\": {\n    \"id\": 2146,\n    \"ownerId\": 4346,\n    \"collectionId\": 1881,\n    \"categoryId\": 3403,\n    \"title\": \"string\",\n    \"description\": \"string\",\n    \"status\": \"SHOWCASE\",\n    \"condition\": \"string\",\n    \"brand\": \"string\",\n    \"year\": 7569,\n    \"estimatedValueCents\": 6769,\n    \"images\": [\n      {\n        \"id\": 4749,\n        \"url\": \"string\",\n        \"position\": 7552\n      },\n      {\n        \"id\": 5536,\n        \"url\": \"string\",\n        \"position\": 8270\n      }\n    ],\n    \"createdAt\": \"1965-03-30T13:30:58.653Z\"\n  },\n  \"sellerId\": 4776,\n  \"listingType\": \"AUCTION\",\n  \"priceCents\": 8519,\n  \"status\": \"CANCELLED\",\n  \"auction\": {\n    \"id\": 1978,\n    \"listingId\": 8836,\n    \"startPriceCents\": 4954,\n    \"currentPriceCents\": 1356,\n    \"bidIncrementCents\": 9789,\n    \"startsAt\": \"1991-01-22T09:26:13.320Z\",\n    \"endsAt\": \"1981-10-31T05:10:45.899Z\",\n    \"status\": \"SCHEDULED\",\n    \"winnerId\": 9605,\n    \"bids\": [\n      {\n        \"id\": 5788,\n        \"auctionId\": 6517,\n        \"bidderId\": 9394,\n        \"amountCents\": 9249,\n        \"createdAt\": \"1979-02-23T20:40:25.087Z\"\n      },\n      {\n        \"id\": 4766,\n        \"auctionId\": 5178,\n        \"bidderId\": 4358,\n        \"amountCents\": 9096,\n        \"createdAt\": \"1964-12-08T22:14:05.723Z\"\n      }\n    ]\n  },\n  \"createdAt\": \"2010-01-22T15:56:39.529Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3366,7 +3518,7 @@
           }
         },
         {
-          "id": "a8c8d804-6f69-4b8d-8c23-40a3b17820dc",
+          "id": "48c9052a-bbf0-4428-be0d-74520d1d0331",
           "name": "/api/marketplace/:id/cancel",
           "request": {
             "name": "/api/marketplace/:id/cancel",
@@ -3397,7 +3549,7 @@
           },
           "response": [
             {
-              "id": "4b406a39-4dd4-4abc-8e5b-efaea8f0f1ca",
+              "id": "f1fd72b1-1f0c-4233-ab40-9a5a70832eb9",
               "name": "Cancelled",
               "originalRequest": {
                 "url": {
@@ -3447,7 +3599,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "4e447678-a909-4829-87c8-137cce7f50fc",
+              "id": "c3faaa4e-86eb-4310-acde-04639f8e7e40",
               "name": "Not the seller",
               "originalRequest": {
                 "url": {
@@ -3506,7 +3658,7 @@
       "event": []
     },
     {
-      "id": "095d826b-8cd4-4385-9548-ff6258de49bf",
+      "id": "02a38861-ec0c-4a48-9d22-12cf6b707c90",
       "name": "Auctions",
       "description": {
         "content": "",
@@ -3514,7 +3666,7 @@
       },
       "item": [
         {
-          "id": "bfa7efdf-d24d-4f9e-b2b7-dc19e1902a9f",
+          "id": "f2de1213-548e-4e0e-982b-d2eead335912",
           "name": "Auction detail with recent bids (Screen: Auction Detail)",
           "request": {
             "name": "Auction detail with recent bids (Screen: Auction Detail)",
@@ -3550,7 +3702,7 @@
           },
           "response": [
             {
-              "id": "f7ff8ea5-a50a-493f-a24e-b1cd49339729",
+              "id": "f9ef10ac-214d-4fb3-8f3a-f02cce274b4f",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3598,7 +3750,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 2628,\n  \"listingId\": 2882,\n  \"startPriceCents\": 5991,\n  \"currentPriceCents\": 6292,\n  \"bidIncrementCents\": 8508,\n  \"startsAt\": \"1962-07-16T12:35:29.885Z\",\n  \"endsAt\": \"1959-07-12T12:05:06.024Z\",\n  \"status\": \"ENDED\",\n  \"winnerId\": 3669,\n  \"bids\": [\n    {\n      \"id\": 5487,\n      \"auctionId\": 5962,\n      \"bidderId\": 6588,\n      \"amountCents\": 8599,\n      \"createdAt\": \"1997-11-07T19:35:37.640Z\"\n    },\n    {\n      \"id\": 6550,\n      \"auctionId\": 8637,\n      \"bidderId\": 7406,\n      \"amountCents\": 2076,\n      \"createdAt\": \"1951-07-29T01:50:33.612Z\"\n    }\n  ]\n}",
+              "body": "{\n  \"id\": 4456,\n  \"listingId\": 5455,\n  \"startPriceCents\": 3034,\n  \"currentPriceCents\": 8533,\n  \"bidIncrementCents\": 223,\n  \"startsAt\": \"2020-02-19T00:35:33.915Z\",\n  \"endsAt\": \"1984-06-29T08:46:38.268Z\",\n  \"status\": \"SCHEDULED\",\n  \"winnerId\": 6319,\n  \"bids\": [\n    {\n      \"id\": 6278,\n      \"auctionId\": 418,\n      \"bidderId\": 8910,\n      \"amountCents\": 6239,\n      \"createdAt\": \"1975-01-12T10:12:51.201Z\"\n    },\n    {\n      \"id\": 494,\n      \"auctionId\": 4277,\n      \"bidderId\": 6658,\n      \"amountCents\": 5680,\n      \"createdAt\": \"1965-06-24T19:20:04.559Z\"\n    }\n  ]\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3609,7 +3761,7 @@
           }
         },
         {
-          "id": "85c98670-a531-4e80-b9e3-2660741c4364",
+          "id": "2adef5af-16ed-4d5d-a02c-b41c31870c31",
           "name": "Place a bid (Screens: Place Your Bid, Bid Placed). Must be >= currentPrice + bidIncrement.",
           "request": {
             "name": "Place a bid (Screens: Place Your Bid, Bid Placed). Must be >= currentPrice + bidIncrement.",
@@ -3659,7 +3811,7 @@
           },
           "response": [
             {
-              "id": "5cb257c0-0e45-47a8-845f-3c1dd3c898cd",
+              "id": "a151f3ae-1f23-4619-b5bf-58fb7ddd20db",
               "name": "Bid placed",
               "originalRequest": {
                 "url": {
@@ -3716,12 +3868,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 421,\n  \"auctionId\": 8204,\n  \"bidderId\": 8445,\n  \"amountCents\": 2259,\n  \"createdAt\": \"1984-03-05T00:10:50.887Z\"\n}",
+              "body": "{\n  \"id\": 6677,\n  \"auctionId\": 6760,\n  \"bidderId\": 6301,\n  \"amountCents\": 6550,\n  \"createdAt\": \"1984-10-14T06:54:47.866Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "a0e2136e-f450-474f-88ac-d04a5f040cf8",
+              "id": "48cab619-7141-4997-8990-916eaf680ab7",
               "name": "Bid too low / auction not live",
               "originalRequest": {
                 "url": {
@@ -3785,7 +3937,7 @@
           }
         },
         {
-          "id": "f4cd47e3-0a40-494f-b21d-4c31f214143b",
+          "id": "90166f14-2c5f-4bc2-a614-eebaeb9cc588",
           "name": "Close an auction and settle the winner (Screens: Auction Winner, Auction Lost)",
           "request": {
             "name": "Close an auction and settle the winner (Screens: Auction Winner, Auction Lost)",
@@ -3822,7 +3974,7 @@
           },
           "response": [
             {
-              "id": "ca6187c0-dc90-415d-96ce-4c0ead0af763",
+              "id": "32494321-14b3-46e3-9518-64da01cc1465",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3871,7 +4023,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 273,\n  \"listingId\": 2411,\n  \"startPriceCents\": 570,\n  \"currentPriceCents\": 7399,\n  \"bidIncrementCents\": 5559,\n  \"startsAt\": \"1972-12-16T14:54:27.311Z\",\n  \"endsAt\": \"1960-04-22T09:21:11.576Z\",\n  \"status\": \"ENDED\",\n  \"winnerId\": 4297,\n  \"bids\": [\n    {\n      \"id\": 6831,\n      \"auctionId\": 9659,\n      \"bidderId\": 8283,\n      \"amountCents\": 5622,\n      \"createdAt\": \"1973-04-10T19:27:24.210Z\"\n    },\n    {\n      \"id\": 4407,\n      \"auctionId\": 1736,\n      \"bidderId\": 9381,\n      \"amountCents\": 8715,\n      \"createdAt\": \"1952-06-14T03:22:49.268Z\"\n    }\n  ]\n}",
+              "body": "{\n  \"id\": 8750,\n  \"listingId\": 9706,\n  \"startPriceCents\": 3479,\n  \"currentPriceCents\": 9191,\n  \"bidIncrementCents\": 7570,\n  \"startsAt\": \"2004-08-09T00:32:03.681Z\",\n  \"endsAt\": \"1986-07-08T23:21:35.749Z\",\n  \"status\": \"ENDED\",\n  \"winnerId\": 8572,\n  \"bids\": [\n    {\n      \"id\": 6418,\n      \"auctionId\": 5549,\n      \"bidderId\": 9857,\n      \"amountCents\": 3782,\n      \"createdAt\": \"1960-07-17T20:42:08.174Z\"\n    },\n    {\n      \"id\": 7682,\n      \"auctionId\": 5067,\n      \"bidderId\": 7549,\n      \"amountCents\": 5265,\n      \"createdAt\": \"1958-03-19T21:49:05.062Z\"\n    }\n  ]\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3885,7 +4037,7 @@
       "event": []
     },
     {
-      "id": "3907d610-d064-43ad-91f7-41827c894bf2",
+      "id": "119749a6-fe5f-4626-bbb3-7672e54b26fb",
       "name": "Trades",
       "description": {
         "content": "",
@@ -3893,7 +4045,7 @@
       },
       "item": [
         {
-          "id": "551ea26a-c08e-46ed-8b2f-4fb13c8599ff",
+          "id": "24c95ae3-9739-490e-bb2f-760239679e7f",
           "name": "My trade requests, sent or received (Screen: Trade Matches)",
           "request": {
             "name": "My trade requests, sent or received (Screen: Trade Matches)",
@@ -3920,7 +4072,7 @@
           },
           "response": [
             {
-              "id": "09a663ef-fa58-4a43-9b7f-faa7f4c193c9",
+              "id": "aee04781-8ebe-438e-ab72-e25f69520055",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -3959,7 +4111,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 710,\n    \"initiatorId\": 5524,\n    \"recipientId\": 3617,\n    \"status\": \"PENDING\",\n    \"message\": \"string\",\n    \"offerItems\": [\n      {\n        \"id\": 4026,\n        \"itemId\": 5470,\n        \"item\": {\n          \"id\": 7972,\n          \"ownerId\": 7212,\n          \"collectionId\": 5973,\n          \"categoryId\": 8887,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"FOR_TRADE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 6860,\n          \"estimatedValueCents\": 6692,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2010-08-23T10:27:04.268Z\"\n        },\n        \"side\": \"GET\",\n        \"ownerId\": 378\n      },\n      {\n        \"id\": 2867,\n        \"itemId\": 8466,\n        \"item\": {\n          \"id\": 5513,\n          \"ownerId\": 1391,\n          \"collectionId\": 4643,\n          \"categoryId\": 4092,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 720,\n          \"estimatedValueCents\": 5292,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1985-10-02T21:18:04.330Z\"\n        },\n        \"side\": \"GET\",\n        \"ownerId\": 4783\n      }\n    ],\n    \"createdAt\": \"1986-07-31T07:37:11.700Z\"\n  },\n  {\n    \"id\": 8104,\n    \"initiatorId\": 2087,\n    \"recipientId\": 2142,\n    \"status\": \"REJECTED\",\n    \"message\": \"string\",\n    \"offerItems\": [\n      {\n        \"id\": 7750,\n        \"itemId\": 1496,\n        \"item\": {\n          \"id\": 3432,\n          \"ownerId\": 4595,\n          \"collectionId\": 3629,\n          \"categoryId\": 5339,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 9447,\n          \"estimatedValueCents\": 5165,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1981-06-26T02:19:07.554Z\"\n        },\n        \"side\": \"GIVE\",\n        \"ownerId\": 8784\n      },\n      {\n        \"id\": 9482,\n        \"itemId\": 2198,\n        \"item\": {\n          \"id\": 8758,\n          \"ownerId\": 6586,\n          \"collectionId\": 8117,\n          \"categoryId\": 5495,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"FOR_TRADE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 2321,\n          \"estimatedValueCents\": 9705,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2025-04-20T11:41:05.342Z\"\n        },\n        \"side\": \"GET\",\n        \"ownerId\": 8637\n      }\n    ],\n    \"createdAt\": \"1951-07-01T04:06:09.153Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 4382,\n    \"initiatorId\": 9192,\n    \"recipientId\": 6331,\n    \"status\": \"ACCEPTED\",\n    \"message\": \"string\",\n    \"offerItems\": [\n      {\n        \"id\": 6228,\n        \"itemId\": 846,\n        \"item\": {\n          \"id\": 2224,\n          \"ownerId\": 2114,\n          \"collectionId\": 2818,\n          \"categoryId\": 9214,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"FOR_TRADE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 6919,\n          \"estimatedValueCents\": 425,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1976-04-29T01:54:49.365Z\"\n        },\n        \"side\": \"GIVE\",\n        \"ownerId\": 5622\n      },\n      {\n        \"id\": 7396,\n        \"itemId\": 1409,\n        \"item\": {\n          \"id\": 6280,\n          \"ownerId\": 5940,\n          \"collectionId\": 3318,\n          \"categoryId\": 6590,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 3344,\n          \"estimatedValueCents\": 7224,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2010-07-06T12:59:58.543Z\"\n        },\n        \"side\": \"GIVE\",\n        \"ownerId\": 7037\n      }\n    ],\n    \"createdAt\": \"1999-05-20T23:34:56.508Z\"\n  },\n  {\n    \"id\": 7398,\n    \"initiatorId\": 6136,\n    \"recipientId\": 4595,\n    \"status\": \"CANCELLED\",\n    \"message\": \"string\",\n    \"offerItems\": [\n      {\n        \"id\": 1683,\n        \"itemId\": 835,\n        \"item\": {\n          \"id\": 9728,\n          \"ownerId\": 9988,\n          \"collectionId\": 8189,\n          \"categoryId\": 1577,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"FOR_TRADE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 138,\n          \"estimatedValueCents\": 3089,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1987-07-24T06:53:52.839Z\"\n        },\n        \"side\": \"GET\",\n        \"ownerId\": 4664\n      },\n      {\n        \"id\": 6682,\n        \"itemId\": 5617,\n        \"item\": {\n          \"id\": 5234,\n          \"ownerId\": 517,\n          \"collectionId\": 4030,\n          \"categoryId\": 4432,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"SHOWCASE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 1027,\n          \"estimatedValueCents\": 1553,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2004-12-17T00:28:20.462Z\"\n        },\n        \"side\": \"GIVE\",\n        \"ownerId\": 1016\n      }\n    ],\n    \"createdAt\": \"1980-06-27T00:22:29.578Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -3970,7 +4122,7 @@
           }
         },
         {
-          "id": "c5f8fc14-f0a1-489b-a124-ad462232111b",
+          "id": "e446828a-9d37-472d-ad6a-539165e3cb75",
           "name": "Propose a You Give / You Get trade (Screens: Propose Trade -> Add to Trade -> Review & Confirm -> Trade Offer Sent)",
           "request": {
             "name": "Propose a You Give / You Get trade (Screens: Propose Trade -> Add to Trade -> Review & Confirm -> Trade Offer Sent)",
@@ -4010,7 +4162,7 @@
           },
           "response": [
             {
-              "id": "8691801f-c512-4e67-b39b-bf816933ccfa",
+              "id": "990c41fa-38fc-4cc7-91ea-1976f9f3195d",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -4057,7 +4209,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 4775,\n  \"initiatorId\": 7721,\n  \"recipientId\": 7274,\n  \"status\": \"ACCEPTED\",\n  \"message\": \"string\",\n  \"offerItems\": [\n    {\n      \"id\": 1608,\n      \"itemId\": 9879,\n      \"item\": {\n        \"id\": 2773,\n        \"ownerId\": 4291,\n        \"collectionId\": 4666,\n        \"categoryId\": 5549,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 9892,\n        \"estimatedValueCents\": 6443,\n        \"images\": [\n          {\n            \"id\": 2713,\n            \"url\": \"string\",\n            \"position\": 8910\n          },\n          {\n            \"id\": 6730,\n            \"url\": \"string\",\n            \"position\": 8182\n          }\n        ],\n        \"createdAt\": \"1966-10-22T11:48:01.154Z\"\n      },\n      \"side\": \"GIVE\",\n      \"ownerId\": 6116\n    },\n    {\n      \"id\": 8046,\n      \"itemId\": 6202,\n      \"item\": {\n        \"id\": 4530,\n        \"ownerId\": 8458,\n        \"collectionId\": 2857,\n        \"categoryId\": 7120,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"SHOWCASE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 1075,\n        \"estimatedValueCents\": 9138,\n        \"images\": [\n          {\n            \"id\": 2468,\n            \"url\": \"string\",\n            \"position\": 2539\n          },\n          {\n            \"id\": 853,\n            \"url\": \"string\",\n            \"position\": 5327\n          }\n        ],\n        \"createdAt\": \"2005-08-28T21:58:41.944Z\"\n      },\n      \"side\": \"GET\",\n      \"ownerId\": 2873\n    }\n  ],\n  \"createdAt\": \"2013-09-26T05:11:18.216Z\"\n}",
+              "body": "{\n  \"id\": 7391,\n  \"initiatorId\": 2391,\n  \"recipientId\": 4467,\n  \"status\": \"ACCEPTED\",\n  \"message\": \"string\",\n  \"offerItems\": [\n    {\n      \"id\": 8366,\n      \"itemId\": 8356,\n      \"item\": {\n        \"id\": 1155,\n        \"ownerId\": 9148,\n        \"collectionId\": 3104,\n        \"categoryId\": 2268,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 8356,\n        \"estimatedValueCents\": 3744,\n        \"images\": [\n          {\n            \"id\": 3911,\n            \"url\": \"string\",\n            \"position\": 1117\n          },\n          {\n            \"id\": 3465,\n            \"url\": \"string\",\n            \"position\": 5927\n          }\n        ],\n        \"createdAt\": \"2022-04-15T05:11:18.920Z\"\n      },\n      \"side\": \"GIVE\",\n      \"ownerId\": 7670\n    },\n    {\n      \"id\": 7926,\n      \"itemId\": 9533,\n      \"item\": {\n        \"id\": 8766,\n        \"ownerId\": 8043,\n        \"collectionId\": 8705,\n        \"categoryId\": 3307,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7953,\n        \"estimatedValueCents\": 4240,\n        \"images\": [\n          {\n            \"id\": 7292,\n            \"url\": \"string\",\n            \"position\": 7365\n          },\n          {\n            \"id\": 7682,\n            \"url\": \"string\",\n            \"position\": 9299\n          }\n        ],\n        \"createdAt\": \"1947-05-23T15:42:45.019Z\"\n      },\n      \"side\": \"GET\",\n      \"ownerId\": 8964\n    }\n  ],\n  \"createdAt\": \"1966-09-22T08:45:21.869Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4068,7 +4220,7 @@
           }
         },
         {
-          "id": "bbed2766-b309-46af-8245-7c2cb897d7e2",
+          "id": "eaa2c9aa-f2c8-4cdc-a00c-a2b27ea372e9",
           "name": "/api/trades/:id",
           "request": {
             "name": "/api/trades/:id",
@@ -4104,7 +4256,7 @@
           },
           "response": [
             {
-              "id": "db3b4312-afbe-4512-911e-02b0b8a3c2b0",
+              "id": "d255ec89-a523-4737-b0b8-8ad9c27f002e",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4152,7 +4304,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 4775,\n  \"initiatorId\": 7721,\n  \"recipientId\": 7274,\n  \"status\": \"ACCEPTED\",\n  \"message\": \"string\",\n  \"offerItems\": [\n    {\n      \"id\": 1608,\n      \"itemId\": 9879,\n      \"item\": {\n        \"id\": 2773,\n        \"ownerId\": 4291,\n        \"collectionId\": 4666,\n        \"categoryId\": 5549,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 9892,\n        \"estimatedValueCents\": 6443,\n        \"images\": [\n          {\n            \"id\": 2713,\n            \"url\": \"string\",\n            \"position\": 8910\n          },\n          {\n            \"id\": 6730,\n            \"url\": \"string\",\n            \"position\": 8182\n          }\n        ],\n        \"createdAt\": \"1966-10-22T11:48:01.154Z\"\n      },\n      \"side\": \"GIVE\",\n      \"ownerId\": 6116\n    },\n    {\n      \"id\": 8046,\n      \"itemId\": 6202,\n      \"item\": {\n        \"id\": 4530,\n        \"ownerId\": 8458,\n        \"collectionId\": 2857,\n        \"categoryId\": 7120,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"SHOWCASE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 1075,\n        \"estimatedValueCents\": 9138,\n        \"images\": [\n          {\n            \"id\": 2468,\n            \"url\": \"string\",\n            \"position\": 2539\n          },\n          {\n            \"id\": 853,\n            \"url\": \"string\",\n            \"position\": 5327\n          }\n        ],\n        \"createdAt\": \"2005-08-28T21:58:41.944Z\"\n      },\n      \"side\": \"GET\",\n      \"ownerId\": 2873\n    }\n  ],\n  \"createdAt\": \"2013-09-26T05:11:18.216Z\"\n}",
+              "body": "{\n  \"id\": 7391,\n  \"initiatorId\": 2391,\n  \"recipientId\": 4467,\n  \"status\": \"ACCEPTED\",\n  \"message\": \"string\",\n  \"offerItems\": [\n    {\n      \"id\": 8366,\n      \"itemId\": 8356,\n      \"item\": {\n        \"id\": 1155,\n        \"ownerId\": 9148,\n        \"collectionId\": 3104,\n        \"categoryId\": 2268,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 8356,\n        \"estimatedValueCents\": 3744,\n        \"images\": [\n          {\n            \"id\": 3911,\n            \"url\": \"string\",\n            \"position\": 1117\n          },\n          {\n            \"id\": 3465,\n            \"url\": \"string\",\n            \"position\": 5927\n          }\n        ],\n        \"createdAt\": \"2022-04-15T05:11:18.920Z\"\n      },\n      \"side\": \"GIVE\",\n      \"ownerId\": 7670\n    },\n    {\n      \"id\": 7926,\n      \"itemId\": 9533,\n      \"item\": {\n        \"id\": 8766,\n        \"ownerId\": 8043,\n        \"collectionId\": 8705,\n        \"categoryId\": 3307,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7953,\n        \"estimatedValueCents\": 4240,\n        \"images\": [\n          {\n            \"id\": 7292,\n            \"url\": \"string\",\n            \"position\": 7365\n          },\n          {\n            \"id\": 7682,\n            \"url\": \"string\",\n            \"position\": 9299\n          }\n        ],\n        \"createdAt\": \"1947-05-23T15:42:45.019Z\"\n      },\n      \"side\": \"GET\",\n      \"ownerId\": 8964\n    }\n  ],\n  \"createdAt\": \"1966-09-22T08:45:21.869Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4163,7 +4315,7 @@
           }
         },
         {
-          "id": "1780dd13-2f4f-4bcb-bede-15ffab91e28d",
+          "id": "9c6917cd-3059-4490-a8f0-0a10a800ce99",
           "name": "Accept or reject a trade (Screens: Trade Confirmed, Trade Rejected). Accepting atomically swaps item ownership.",
           "request": {
             "name": "Accept or reject a trade (Screens: Trade Confirmed, Trade Rejected). Accepting atomically swaps item ownership.",
@@ -4213,7 +4365,7 @@
           },
           "response": [
             {
-              "id": "33bd3b8c-7f6a-4eaa-ae29-09b498921627",
+              "id": "b4881c02-8296-4dad-9ba5-f94ca3601757",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4270,7 +4422,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 4775,\n  \"initiatorId\": 7721,\n  \"recipientId\": 7274,\n  \"status\": \"ACCEPTED\",\n  \"message\": \"string\",\n  \"offerItems\": [\n    {\n      \"id\": 1608,\n      \"itemId\": 9879,\n      \"item\": {\n        \"id\": 2773,\n        \"ownerId\": 4291,\n        \"collectionId\": 4666,\n        \"categoryId\": 5549,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 9892,\n        \"estimatedValueCents\": 6443,\n        \"images\": [\n          {\n            \"id\": 2713,\n            \"url\": \"string\",\n            \"position\": 8910\n          },\n          {\n            \"id\": 6730,\n            \"url\": \"string\",\n            \"position\": 8182\n          }\n        ],\n        \"createdAt\": \"1966-10-22T11:48:01.154Z\"\n      },\n      \"side\": \"GIVE\",\n      \"ownerId\": 6116\n    },\n    {\n      \"id\": 8046,\n      \"itemId\": 6202,\n      \"item\": {\n        \"id\": 4530,\n        \"ownerId\": 8458,\n        \"collectionId\": 2857,\n        \"categoryId\": 7120,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"SHOWCASE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 1075,\n        \"estimatedValueCents\": 9138,\n        \"images\": [\n          {\n            \"id\": 2468,\n            \"url\": \"string\",\n            \"position\": 2539\n          },\n          {\n            \"id\": 853,\n            \"url\": \"string\",\n            \"position\": 5327\n          }\n        ],\n        \"createdAt\": \"2005-08-28T21:58:41.944Z\"\n      },\n      \"side\": \"GET\",\n      \"ownerId\": 2873\n    }\n  ],\n  \"createdAt\": \"2013-09-26T05:11:18.216Z\"\n}",
+              "body": "{\n  \"id\": 7391,\n  \"initiatorId\": 2391,\n  \"recipientId\": 4467,\n  \"status\": \"ACCEPTED\",\n  \"message\": \"string\",\n  \"offerItems\": [\n    {\n      \"id\": 8366,\n      \"itemId\": 8356,\n      \"item\": {\n        \"id\": 1155,\n        \"ownerId\": 9148,\n        \"collectionId\": 3104,\n        \"categoryId\": 2268,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 8356,\n        \"estimatedValueCents\": 3744,\n        \"images\": [\n          {\n            \"id\": 3911,\n            \"url\": \"string\",\n            \"position\": 1117\n          },\n          {\n            \"id\": 3465,\n            \"url\": \"string\",\n            \"position\": 5927\n          }\n        ],\n        \"createdAt\": \"2022-04-15T05:11:18.920Z\"\n      },\n      \"side\": \"GIVE\",\n      \"ownerId\": 7670\n    },\n    {\n      \"id\": 7926,\n      \"itemId\": 9533,\n      \"item\": {\n        \"id\": 8766,\n        \"ownerId\": 8043,\n        \"collectionId\": 8705,\n        \"categoryId\": 3307,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7953,\n        \"estimatedValueCents\": 4240,\n        \"images\": [\n          {\n            \"id\": 7292,\n            \"url\": \"string\",\n            \"position\": 7365\n          },\n          {\n            \"id\": 7682,\n            \"url\": \"string\",\n            \"position\": 9299\n          }\n        ],\n        \"createdAt\": \"1947-05-23T15:42:45.019Z\"\n      },\n      \"side\": \"GET\",\n      \"ownerId\": 8964\n    }\n  ],\n  \"createdAt\": \"1966-09-22T08:45:21.869Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4281,7 +4433,7 @@
           }
         },
         {
-          "id": "e73fc7d1-bbe2-4169-97c5-6fa0548a3b34",
+          "id": "95cc3e7f-da69-45b9-9f91-585626846dc2",
           "name": "/api/trades/:id/cancel",
           "request": {
             "name": "/api/trades/:id/cancel",
@@ -4312,7 +4464,7 @@
           },
           "response": [
             {
-              "id": "18993610-0ba2-4fe8-8fe8-3ecb46b197b3",
+              "id": "b806888c-2658-43b1-8ebc-26b2a59e90d4",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4371,7 +4523,7 @@
       "event": []
     },
     {
-      "id": "5ae1ecf8-1311-4dcd-aed9-6dcdfdb9200d",
+      "id": "e8f3a718-fedf-4a16-a150-01590ddef434",
       "name": "Orders",
       "description": {
         "content": "",
@@ -4379,7 +4531,7 @@
       },
       "item": [
         {
-          "id": "27b89670-a849-4d63-b609-94a94a888404",
+          "id": "6e4f9ec8-4196-4085-8d9c-8b3a48afe76a",
           "name": "My orders as buyer or seller (Screens: Orders - Purchase, Orders - Trade)",
           "request": {
             "name": "My orders as buyer or seller (Screens: Orders - Purchase, Orders - Trade)",
@@ -4406,7 +4558,7 @@
           },
           "response": [
             {
-              "id": "7c4aa56a-4c05-4c86-95be-a6d26ab346c3",
+              "id": "11fa4bf5-d7f1-49be-acd1-96ec3dfb1447",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4445,7 +4597,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 576,\n    \"listingId\": 939,\n    \"buyerId\": 3367,\n    \"sellerId\": 8239,\n    \"status\": \"PAID\",\n    \"totalCents\": 2102,\n    \"trackingNumber\": \"string\",\n    \"items\": [\n      {\n        \"id\": 2973,\n        \"itemId\": 5415,\n        \"item\": {\n          \"id\": 5258,\n          \"ownerId\": 8059,\n          \"collectionId\": 6399,\n          \"categoryId\": 198,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"WANT\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 4421,\n          \"estimatedValueCents\": 666,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2015-09-27T20:28:37.541Z\"\n        },\n        \"priceCents\": 4382\n      },\n      {\n        \"id\": 5788,\n        \"itemId\": 5445,\n        \"item\": {\n          \"id\": 4782,\n          \"ownerId\": 8888,\n          \"collectionId\": 719,\n          \"categoryId\": 9617,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"FOR_TRADE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 9725,\n          \"estimatedValueCents\": 7572,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1970-03-13T06:17:32.415Z\"\n        },\n        \"priceCents\": 5843\n      }\n    ],\n    \"createdAt\": \"1956-10-16T18:11:11.914Z\"\n  },\n  {\n    \"id\": 4917,\n    \"listingId\": 220,\n    \"buyerId\": 5519,\n    \"sellerId\": 1603,\n    \"status\": \"PENDING\",\n    \"totalCents\": 1518,\n    \"trackingNumber\": \"string\",\n    \"items\": [\n      {\n        \"id\": 9258,\n        \"itemId\": 6391,\n        \"item\": {\n          \"id\": 289,\n          \"ownerId\": 8155,\n          \"collectionId\": 2649,\n          \"categoryId\": 2978,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"WANT\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 5427,\n          \"estimatedValueCents\": 8655,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1969-04-08T00:31:22.903Z\"\n        },\n        \"priceCents\": 3058\n      },\n      {\n        \"id\": 4374,\n        \"itemId\": 3484,\n        \"item\": {\n          \"id\": 2682,\n          \"ownerId\": 6514,\n          \"collectionId\": 7408,\n          \"categoryId\": 2684,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 5151,\n          \"estimatedValueCents\": 716,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2020-12-21T23:54:20.444Z\"\n        },\n        \"priceCents\": 2927\n      }\n    ],\n    \"createdAt\": \"1955-01-24T17:31:07.304Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 8819,\n    \"listingId\": 6527,\n    \"buyerId\": 6616,\n    \"sellerId\": 2286,\n    \"status\": \"PENDING\",\n    \"totalCents\": 6683,\n    \"trackingNumber\": \"string\",\n    \"items\": [\n      {\n        \"id\": 671,\n        \"itemId\": 9120,\n        \"item\": {\n          \"id\": 6075,\n          \"ownerId\": 3090,\n          \"collectionId\": 7805,\n          \"categoryId\": 5130,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 1001,\n          \"estimatedValueCents\": 2730,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2008-04-12T13:13:11.920Z\"\n        },\n        \"priceCents\": 7766\n      },\n      {\n        \"id\": 8474,\n        \"itemId\": 2639,\n        \"item\": {\n          \"id\": 9228,\n          \"ownerId\": 8658,\n          \"collectionId\": 7956,\n          \"categoryId\": 243,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 8882,\n          \"estimatedValueCents\": 6754,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2003-08-01T17:15:33.611Z\"\n        },\n        \"priceCents\": 4277\n      }\n    ],\n    \"createdAt\": \"1960-08-26T08:33:34.250Z\"\n  },\n  {\n    \"id\": 6642,\n    \"listingId\": 5657,\n    \"buyerId\": 7552,\n    \"sellerId\": 8204,\n    \"status\": \"SHIPPED\",\n    \"totalCents\": 2408,\n    \"trackingNumber\": \"string\",\n    \"items\": [\n      {\n        \"id\": 3711,\n        \"itemId\": 6882,\n        \"item\": {\n          \"id\": 4048,\n          \"ownerId\": 7997,\n          \"collectionId\": 1961,\n          \"categoryId\": 4484,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"HAVE\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 6998,\n          \"estimatedValueCents\": 7672,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"1997-02-10T01:03:51.255Z\"\n        },\n        \"priceCents\": 3488\n      },\n      {\n        \"id\": 6143,\n        \"itemId\": 8130,\n        \"item\": {\n          \"id\": 793,\n          \"ownerId\": 230,\n          \"collectionId\": 8490,\n          \"categoryId\": 5358,\n          \"title\": \"string\",\n          \"description\": \"string\",\n          \"status\": \"WANT\",\n          \"condition\": \"string\",\n          \"brand\": \"string\",\n          \"year\": 2104,\n          \"estimatedValueCents\": 4440,\n          \"images\": [\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          ],\n          \"createdAt\": \"2002-12-05T14:12:13.848Z\"\n        },\n        \"priceCents\": 3065\n      }\n    ],\n    \"createdAt\": \"2021-12-12T10:35:53.525Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4456,7 +4608,7 @@
           }
         },
         {
-          "id": "890fb4b6-3868-4f72-8c68-9bd9c9cd0674",
+          "id": "a255224d-17c7-4990-8f82-0cadf7aa70ed",
           "name": "/api/orders/:id",
           "request": {
             "name": "/api/orders/:id",
@@ -4492,7 +4644,7 @@
           },
           "response": [
             {
-              "id": "110ee440-8422-4af8-b59c-8019e248f5f4",
+              "id": "a34a636e-9085-43ed-bd70-7f00d70e2928",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4540,7 +4692,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 3159,\n  \"listingId\": 1643,\n  \"buyerId\": 7880,\n  \"sellerId\": 9875,\n  \"status\": \"PAID\",\n  \"totalCents\": 2630,\n  \"trackingNumber\": \"string\",\n  \"items\": [\n    {\n      \"id\": 6016,\n      \"itemId\": 484,\n      \"item\": {\n        \"id\": 8613,\n        \"ownerId\": 3797,\n        \"collectionId\": 9143,\n        \"categoryId\": 8293,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 406,\n        \"estimatedValueCents\": 427,\n        \"images\": [\n          {\n            \"id\": 4735,\n            \"url\": \"string\",\n            \"position\": 6463\n          },\n          {\n            \"id\": 4443,\n            \"url\": \"string\",\n            \"position\": 4339\n          }\n        ],\n        \"createdAt\": \"2006-06-14T00:59:11.279Z\"\n      },\n      \"priceCents\": 4305\n    },\n    {\n      \"id\": 7211,\n      \"itemId\": 2141,\n      \"item\": {\n        \"id\": 2751,\n        \"ownerId\": 3878,\n        \"collectionId\": 22,\n        \"categoryId\": 6387,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7582,\n        \"estimatedValueCents\": 5143,\n        \"images\": [\n          {\n            \"id\": 4075,\n            \"url\": \"string\",\n            \"position\": 9294\n          },\n          {\n            \"id\": 7851,\n            \"url\": \"string\",\n            \"position\": 5395\n          }\n        ],\n        \"createdAt\": \"1963-06-13T12:44:32.781Z\"\n      },\n      \"priceCents\": 5175\n    }\n  ],\n  \"createdAt\": \"1957-08-13T13:36:48.750Z\"\n}",
+              "body": "{\n  \"id\": 5304,\n  \"listingId\": 2889,\n  \"buyerId\": 5861,\n  \"sellerId\": 1586,\n  \"status\": \"SHIPPED\",\n  \"totalCents\": 5383,\n  \"trackingNumber\": \"string\",\n  \"items\": [\n    {\n      \"id\": 7803,\n      \"itemId\": 9753,\n      \"item\": {\n        \"id\": 305,\n        \"ownerId\": 8825,\n        \"collectionId\": 8490,\n        \"categoryId\": 4264,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 5202,\n        \"estimatedValueCents\": 8836,\n        \"images\": [\n          {\n            \"id\": 4388,\n            \"url\": \"string\",\n            \"position\": 4986\n          },\n          {\n            \"id\": 9882,\n            \"url\": \"string\",\n            \"position\": 2273\n          }\n        ],\n        \"createdAt\": \"2002-04-26T17:51:17.737Z\"\n      },\n      \"priceCents\": 1188\n    },\n    {\n      \"id\": 7935,\n      \"itemId\": 316,\n      \"item\": {\n        \"id\": 8949,\n        \"ownerId\": 4680,\n        \"collectionId\": 6835,\n        \"categoryId\": 9083,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7902,\n        \"estimatedValueCents\": 3395,\n        \"images\": [\n          {\n            \"id\": 4505,\n            \"url\": \"string\",\n            \"position\": 3152\n          },\n          {\n            \"id\": 6451,\n            \"url\": \"string\",\n            \"position\": 2863\n          }\n        ],\n        \"createdAt\": \"1977-12-08T09:52:20.683Z\"\n      },\n      \"priceCents\": 803\n    }\n  ],\n  \"createdAt\": \"1947-08-04T21:12:12.310Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4551,7 +4703,7 @@
           }
         },
         {
-          "id": "516e13f9-c04e-4822-9909-227b954867f6",
+          "id": "d712207e-757e-42ef-aa2f-9a7e8e33745f",
           "name": "Checkout a SALE listing (Screens: Shipping -> Payment - Checkout -> Order Placed). Payment capture is stubbed (see backend README).",
           "request": {
             "name": "Checkout a SALE listing (Screens: Shipping -> Payment - Checkout -> Order Placed). Payment capture is stubbed (see backend README).",
@@ -4592,7 +4744,7 @@
           },
           "response": [
             {
-              "id": "9e5c1951-1e1e-49ae-a28f-27bef4208348",
+              "id": "d0becfa0-e329-4ef9-a373-81948e9f6529",
               "name": "Order created",
               "originalRequest": {
                 "url": {
@@ -4640,7 +4792,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 3159,\n  \"listingId\": 1643,\n  \"buyerId\": 7880,\n  \"sellerId\": 9875,\n  \"status\": \"PAID\",\n  \"totalCents\": 2630,\n  \"trackingNumber\": \"string\",\n  \"items\": [\n    {\n      \"id\": 6016,\n      \"itemId\": 484,\n      \"item\": {\n        \"id\": 8613,\n        \"ownerId\": 3797,\n        \"collectionId\": 9143,\n        \"categoryId\": 8293,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 406,\n        \"estimatedValueCents\": 427,\n        \"images\": [\n          {\n            \"id\": 4735,\n            \"url\": \"string\",\n            \"position\": 6463\n          },\n          {\n            \"id\": 4443,\n            \"url\": \"string\",\n            \"position\": 4339\n          }\n        ],\n        \"createdAt\": \"2006-06-14T00:59:11.279Z\"\n      },\n      \"priceCents\": 4305\n    },\n    {\n      \"id\": 7211,\n      \"itemId\": 2141,\n      \"item\": {\n        \"id\": 2751,\n        \"ownerId\": 3878,\n        \"collectionId\": 22,\n        \"categoryId\": 6387,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7582,\n        \"estimatedValueCents\": 5143,\n        \"images\": [\n          {\n            \"id\": 4075,\n            \"url\": \"string\",\n            \"position\": 9294\n          },\n          {\n            \"id\": 7851,\n            \"url\": \"string\",\n            \"position\": 5395\n          }\n        ],\n        \"createdAt\": \"1963-06-13T12:44:32.781Z\"\n      },\n      \"priceCents\": 5175\n    }\n  ],\n  \"createdAt\": \"1957-08-13T13:36:48.750Z\"\n}",
+              "body": "{\n  \"id\": 5304,\n  \"listingId\": 2889,\n  \"buyerId\": 5861,\n  \"sellerId\": 1586,\n  \"status\": \"SHIPPED\",\n  \"totalCents\": 5383,\n  \"trackingNumber\": \"string\",\n  \"items\": [\n    {\n      \"id\": 7803,\n      \"itemId\": 9753,\n      \"item\": {\n        \"id\": 305,\n        \"ownerId\": 8825,\n        \"collectionId\": 8490,\n        \"categoryId\": 4264,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 5202,\n        \"estimatedValueCents\": 8836,\n        \"images\": [\n          {\n            \"id\": 4388,\n            \"url\": \"string\",\n            \"position\": 4986\n          },\n          {\n            \"id\": 9882,\n            \"url\": \"string\",\n            \"position\": 2273\n          }\n        ],\n        \"createdAt\": \"2002-04-26T17:51:17.737Z\"\n      },\n      \"priceCents\": 1188\n    },\n    {\n      \"id\": 7935,\n      \"itemId\": 316,\n      \"item\": {\n        \"id\": 8949,\n        \"ownerId\": 4680,\n        \"collectionId\": 6835,\n        \"categoryId\": 9083,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7902,\n        \"estimatedValueCents\": 3395,\n        \"images\": [\n          {\n            \"id\": 4505,\n            \"url\": \"string\",\n            \"position\": 3152\n          },\n          {\n            \"id\": 6451,\n            \"url\": \"string\",\n            \"position\": 2863\n          }\n        ],\n        \"createdAt\": \"1977-12-08T09:52:20.683Z\"\n      },\n      \"priceCents\": 803\n    }\n  ],\n  \"createdAt\": \"1947-08-04T21:12:12.310Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4651,7 +4803,7 @@
           }
         },
         {
-          "id": "e085a992-a187-45d9-bd03-8d9adae6ba70",
+          "id": "f10d6b9a-9b3b-4cb9-b208-4688ffd650a6",
           "name": "Seller advances order status (Screen: Track Order). Valid transitions: PAID->SHIPPED|CANCELLED, SHIPPED->DELIVERED.",
           "request": {
             "name": "Seller advances order status (Screen: Track Order). Valid transitions: PAID->SHIPPED|CANCELLED, SHIPPED->DELIVERED.",
@@ -4701,7 +4853,7 @@
           },
           "response": [
             {
-              "id": "7888286c-4014-41fb-9da6-3aa6bce1807f",
+              "id": "4cae7393-de55-4299-853b-490984462bc5",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4758,7 +4910,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 3159,\n  \"listingId\": 1643,\n  \"buyerId\": 7880,\n  \"sellerId\": 9875,\n  \"status\": \"PAID\",\n  \"totalCents\": 2630,\n  \"trackingNumber\": \"string\",\n  \"items\": [\n    {\n      \"id\": 6016,\n      \"itemId\": 484,\n      \"item\": {\n        \"id\": 8613,\n        \"ownerId\": 3797,\n        \"collectionId\": 9143,\n        \"categoryId\": 8293,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 406,\n        \"estimatedValueCents\": 427,\n        \"images\": [\n          {\n            \"id\": 4735,\n            \"url\": \"string\",\n            \"position\": 6463\n          },\n          {\n            \"id\": 4443,\n            \"url\": \"string\",\n            \"position\": 4339\n          }\n        ],\n        \"createdAt\": \"2006-06-14T00:59:11.279Z\"\n      },\n      \"priceCents\": 4305\n    },\n    {\n      \"id\": 7211,\n      \"itemId\": 2141,\n      \"item\": {\n        \"id\": 2751,\n        \"ownerId\": 3878,\n        \"collectionId\": 22,\n        \"categoryId\": 6387,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7582,\n        \"estimatedValueCents\": 5143,\n        \"images\": [\n          {\n            \"id\": 4075,\n            \"url\": \"string\",\n            \"position\": 9294\n          },\n          {\n            \"id\": 7851,\n            \"url\": \"string\",\n            \"position\": 5395\n          }\n        ],\n        \"createdAt\": \"1963-06-13T12:44:32.781Z\"\n      },\n      \"priceCents\": 5175\n    }\n  ],\n  \"createdAt\": \"1957-08-13T13:36:48.750Z\"\n}",
+              "body": "{\n  \"id\": 5304,\n  \"listingId\": 2889,\n  \"buyerId\": 5861,\n  \"sellerId\": 1586,\n  \"status\": \"SHIPPED\",\n  \"totalCents\": 5383,\n  \"trackingNumber\": \"string\",\n  \"items\": [\n    {\n      \"id\": 7803,\n      \"itemId\": 9753,\n      \"item\": {\n        \"id\": 305,\n        \"ownerId\": 8825,\n        \"collectionId\": 8490,\n        \"categoryId\": 4264,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"FOR_TRADE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 5202,\n        \"estimatedValueCents\": 8836,\n        \"images\": [\n          {\n            \"id\": 4388,\n            \"url\": \"string\",\n            \"position\": 4986\n          },\n          {\n            \"id\": 9882,\n            \"url\": \"string\",\n            \"position\": 2273\n          }\n        ],\n        \"createdAt\": \"2002-04-26T17:51:17.737Z\"\n      },\n      \"priceCents\": 1188\n    },\n    {\n      \"id\": 7935,\n      \"itemId\": 316,\n      \"item\": {\n        \"id\": 8949,\n        \"ownerId\": 4680,\n        \"collectionId\": 6835,\n        \"categoryId\": 9083,\n        \"title\": \"string\",\n        \"description\": \"string\",\n        \"status\": \"HAVE\",\n        \"condition\": \"string\",\n        \"brand\": \"string\",\n        \"year\": 7902,\n        \"estimatedValueCents\": 3395,\n        \"images\": [\n          {\n            \"id\": 4505,\n            \"url\": \"string\",\n            \"position\": 3152\n          },\n          {\n            \"id\": 6451,\n            \"url\": \"string\",\n            \"position\": 2863\n          }\n        ],\n        \"createdAt\": \"1977-12-08T09:52:20.683Z\"\n      },\n      \"priceCents\": 803\n    }\n  ],\n  \"createdAt\": \"1947-08-04T21:12:12.310Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4769,7 +4921,7 @@
           }
         },
         {
-          "id": "4b7a5e8d-aa3d-47b3-aaf0-572e34070578",
+          "id": "eb99d11c-f640-41e0-b4c9-48af4cad9ce9",
           "name": "Propose a price on a SALE listing (Screens: Order Request - Sent, Order Request - Received)",
           "request": {
             "name": "Propose a price on a SALE listing (Screens: Order Request - Sent, Order Request - Received)",
@@ -4810,7 +4962,7 @@
           },
           "response": [
             {
-              "id": "08eae3c2-e91a-4409-bef4-175911461d3d",
+              "id": "8cd09633-bc42-40f2-82d7-535328bbd6b3",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -4858,7 +5010,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 5293,\n  \"listingId\": 6107,\n  \"buyerId\": 754,\n  \"sellerId\": 4203,\n  \"offerAmountCents\": 755,\n  \"status\": \"REJECTED\",\n  \"createdAt\": \"1951-02-05T18:56:03.907Z\"\n}",
+              "body": "{\n  \"id\": 5427,\n  \"listingId\": 2058,\n  \"buyerId\": 9249,\n  \"sellerId\": 7731,\n  \"offerAmountCents\": 6987,\n  \"status\": \"ACCEPTED\",\n  \"createdAt\": \"1992-06-26T00:48:11.776Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4869,7 +5021,7 @@
           }
         },
         {
-          "id": "7562ef49-664a-4178-92d4-128a87d0eec4",
+          "id": "10e2f939-fa0b-443f-861b-4f59370fe9e8",
           "name": "My order requests, sent or received",
           "request": {
             "name": "My order requests, sent or received",
@@ -4898,7 +5050,7 @@
           },
           "response": [
             {
-              "id": "9f66e52b-c61a-48fe-a595-44dd09f2f28c",
+              "id": "ca86b7f5-92c0-437b-bb82-2299d80c2405",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -4939,7 +5091,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 269,\n    \"listingId\": 2978,\n    \"buyerId\": 9258,\n    \"sellerId\": 621,\n    \"offerAmountCents\": 3121,\n    \"status\": \"REJECTED\",\n    \"createdAt\": \"2022-03-21T09:12:14.095Z\"\n  },\n  {\n    \"id\": 8374,\n    \"listingId\": 956,\n    \"buyerId\": 8194,\n    \"sellerId\": 2920,\n    \"offerAmountCents\": 7999,\n    \"status\": \"PENDING\",\n    \"createdAt\": \"1985-08-08T17:20:36.155Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 9420,\n    \"listingId\": 2784,\n    \"buyerId\": 9041,\n    \"sellerId\": 6597,\n    \"offerAmountCents\": 2028,\n    \"status\": \"ACCEPTED\",\n    \"createdAt\": \"1971-08-28T14:23:59.485Z\"\n  },\n  {\n    \"id\": 1803,\n    \"listingId\": 5261,\n    \"buyerId\": 860,\n    \"sellerId\": 6186,\n    \"offerAmountCents\": 7636,\n    \"status\": \"ACCEPTED\",\n    \"createdAt\": \"2009-12-09T17:39:50.980Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -4950,7 +5102,7 @@
           }
         },
         {
-          "id": "ec41dede-d265-4678-a5e7-868222cd4c8b",
+          "id": "da1e95a3-ad80-40e8-a254-4a6eac95b16f",
           "name": "Seller accepts/rejects an order request (Screens: Confirm Request -> Request Sent, Order Rejected)",
           "request": {
             "name": "Seller accepts/rejects an order request (Screens: Confirm Request -> Request Sent, Order Rejected)",
@@ -5001,7 +5153,7 @@
           },
           "response": [
             {
-              "id": "eec5bcd8-c45e-4ebf-aa50-74c27aec77c2",
+              "id": "54928671-a16c-491c-a54b-65cfdb997581",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5059,7 +5211,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 5293,\n  \"listingId\": 6107,\n  \"buyerId\": 754,\n  \"sellerId\": 4203,\n  \"offerAmountCents\": 755,\n  \"status\": \"REJECTED\",\n  \"createdAt\": \"1951-02-05T18:56:03.907Z\"\n}",
+              "body": "{\n  \"id\": 5427,\n  \"listingId\": 2058,\n  \"buyerId\": 9249,\n  \"sellerId\": 7731,\n  \"offerAmountCents\": 6987,\n  \"status\": \"ACCEPTED\",\n  \"createdAt\": \"1992-06-26T00:48:11.776Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5073,7 +5225,7 @@
       "event": []
     },
     {
-      "id": "c0a7c3dc-8fb8-4157-b05c-59e219df273c",
+      "id": "960a9b75-a7d3-4e34-8931-041471aed5ce",
       "name": "Checkout Profile",
       "description": {
         "content": "",
@@ -5081,7 +5233,7 @@
       },
       "item": [
         {
-          "id": "d833bdf1-9147-4952-b36f-b47939aadf40",
+          "id": "d917ff41-39d0-4fa7-a250-159e46d4223b",
           "name": "My shipping addresses",
           "request": {
             "name": "My shipping addresses",
@@ -5108,7 +5260,7 @@
           },
           "response": [
             {
-              "id": "a8774ab7-20aa-4fe0-854e-8611735baf27",
+              "id": "d455c7ae-4ec1-47ed-9892-7b2c497840f5",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5147,7 +5299,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 8459,\n    \"userId\": 1682,\n    \"fullName\": \"string\",\n    \"line1\": \"string\",\n    \"line2\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zip\": \"string\",\n    \"country\": \"string\",\n    \"phone\": \"string\",\n    \"isDefault\": false\n  },\n  {\n    \"id\": 834,\n    \"userId\": 2699,\n    \"fullName\": \"string\",\n    \"line1\": \"string\",\n    \"line2\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zip\": \"string\",\n    \"country\": \"string\",\n    \"phone\": \"string\",\n    \"isDefault\": true\n  }\n]",
+              "body": "[\n  {\n    \"id\": 5450,\n    \"userId\": 2862,\n    \"fullName\": \"string\",\n    \"line1\": \"string\",\n    \"line2\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zip\": \"string\",\n    \"country\": \"string\",\n    \"phone\": \"string\",\n    \"isDefault\": true\n  },\n  {\n    \"id\": 7816,\n    \"userId\": 9368,\n    \"fullName\": \"string\",\n    \"line1\": \"string\",\n    \"line2\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zip\": \"string\",\n    \"country\": \"string\",\n    \"phone\": \"string\",\n    \"isDefault\": true\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5158,7 +5310,7 @@
           }
         },
         {
-          "id": "3c84e104-b143-4303-906f-cd27a3b4fdc6",
+          "id": "d5a15700-a360-4cb9-81b5-81fc6277ee1b",
           "name": "/api/shipping-addresses",
           "request": {
             "name": "/api/shipping-addresses",
@@ -5198,7 +5350,7 @@
           },
           "response": [
             {
-              "id": "6cd1eb19-310c-4ef4-8e90-952b20a7ba26",
+              "id": "7784310e-0cfa-4529-9abd-69979ffb57c4",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -5245,7 +5397,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 1464,\n  \"userId\": 3511,\n  \"fullName\": \"string\",\n  \"line1\": \"string\",\n  \"line2\": \"string\",\n  \"city\": \"string\",\n  \"state\": \"string\",\n  \"zip\": \"string\",\n  \"country\": \"string\",\n  \"phone\": \"string\",\n  \"isDefault\": false\n}",
+              "body": "{\n  \"id\": 7804,\n  \"userId\": 8227,\n  \"fullName\": \"string\",\n  \"line1\": \"string\",\n  \"line2\": \"string\",\n  \"city\": \"string\",\n  \"state\": \"string\",\n  \"zip\": \"string\",\n  \"country\": \"string\",\n  \"phone\": \"string\",\n  \"isDefault\": false\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5256,7 +5408,7 @@
           }
         },
         {
-          "id": "82aec4c6-2a04-4636-a30f-89bf28773c60",
+          "id": "b0c97f8a-c913-4dc6-88f0-502806534bd0",
           "name": "/api/shipping-addresses/:id",
           "request": {
             "name": "/api/shipping-addresses/:id",
@@ -5286,7 +5438,7 @@
           },
           "response": [
             {
-              "id": "22115978-8646-461c-ba89-759092982440",
+              "id": "8f73046e-f2cf-4a30-a845-461e724a61d2",
               "name": "Deleted",
               "originalRequest": {
                 "url": {
@@ -5341,7 +5493,7 @@
           }
         },
         {
-          "id": "15584f4c-698c-4961-be4e-7e077f15bc79",
+          "id": "69f74303-fc2d-4614-9d27-d458b306c428",
           "name": "My saved cards (Screen: Payment Methods)",
           "request": {
             "name": "My saved cards (Screen: Payment Methods)",
@@ -5368,7 +5520,7 @@
           },
           "response": [
             {
-              "id": "cbd888ad-684b-4867-8cce-47446edf247f",
+              "id": "f8d28f0b-be27-4d2b-8485-cda5d5f476a1",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5407,7 +5559,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 8217,\n    \"userId\": 2478,\n    \"brand\": \"string\",\n    \"last4\": \"string\",\n    \"expMonth\": 944,\n    \"expYear\": 2381,\n    \"isDefault\": true\n  },\n  {\n    \"id\": 5386,\n    \"userId\": 8005,\n    \"brand\": \"string\",\n    \"last4\": \"string\",\n    \"expMonth\": 1528,\n    \"expYear\": 9516,\n    \"isDefault\": true\n  }\n]",
+              "body": "[\n  {\n    \"id\": 222,\n    \"userId\": 7071,\n    \"brand\": \"string\",\n    \"last4\": \"string\",\n    \"expMonth\": 6396,\n    \"expYear\": 3997,\n    \"isDefault\": false\n  },\n  {\n    \"id\": 7000,\n    \"userId\": 1514,\n    \"brand\": \"string\",\n    \"last4\": \"string\",\n    \"expMonth\": 8905,\n    \"expYear\": 7246,\n    \"isDefault\": true\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5418,7 +5570,7 @@
           }
         },
         {
-          "id": "c9cf4c50-428a-4716-86d0-191cbeea0aac",
+          "id": "22e74e64-aa68-412a-8c41-5f7d0f4f8a22",
           "name": "Add a card (Screens: Add Card -> Card Added). Tokenize with Stripe client-side first -- raw PANs must never hit this API.",
           "request": {
             "name": "Add a card (Screens: Add Card -> Card Added). Tokenize with Stripe client-side first -- raw PANs must never hit this API.",
@@ -5458,7 +5610,7 @@
           },
           "response": [
             {
-              "id": "3211ca43-c67c-47ba-8be0-eb94d2094169",
+              "id": "4eb6b83e-9f31-4e23-9341-5f1ebf7554c3",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -5505,7 +5657,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 3841,\n  \"userId\": 7068,\n  \"brand\": \"string\",\n  \"last4\": \"string\",\n  \"expMonth\": 7248,\n  \"expYear\": 1013,\n  \"isDefault\": true\n}",
+              "body": "{\n  \"id\": 1082,\n  \"userId\": 2869,\n  \"brand\": \"string\",\n  \"last4\": \"string\",\n  \"expMonth\": 1597,\n  \"expYear\": 976,\n  \"isDefault\": true\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5516,7 +5668,7 @@
           }
         },
         {
-          "id": "16428c07-de5b-4368-a1ed-c243c63680f6",
+          "id": "d940cb4e-5548-4901-ace1-b425f30e5f4a",
           "name": "Remove a card (Screen: Manage Card)",
           "request": {
             "name": "Remove a card (Screen: Manage Card)",
@@ -5546,7 +5698,7 @@
           },
           "response": [
             {
-              "id": "1fb6b625-8ef4-4ecd-8ae7-02d91452a74b",
+              "id": "92e87e00-878d-47fe-99f4-c729a4930c9b",
               "name": "Deleted",
               "originalRequest": {
                 "url": {
@@ -5604,7 +5756,7 @@
       "event": []
     },
     {
-      "id": "c9a875c4-f5dc-4a8e-a1ba-cf74131ce5e8",
+      "id": "1af26b88-ff6b-4e16-a224-cf89616a674c",
       "name": "Messages",
       "description": {
         "content": "",
@@ -5612,7 +5764,7 @@
       },
       "item": [
         {
-          "id": "23ec1704-f206-4518-8265-ac2f10e2f78d",
+          "id": "3725c9d9-2a9e-4b96-a63b-be79b4416a5d",
           "name": "My conversations (Screens: Messages, Messages 2)",
           "request": {
             "name": "My conversations (Screens: Messages, Messages 2)",
@@ -5640,7 +5792,7 @@
           },
           "response": [
             {
-              "id": "6f7f8024-2703-425d-92b9-5dc85de0fb80",
+              "id": "44c86570-9653-4c13-8d6a-79a44c75e4cb",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5680,7 +5832,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 474,\n    \"participants\": [\n      {\n        \"userId\": 1498,\n        \"user\": {\n          \"id\": 3818,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"1988-09-15T23:53:45.712Z\"\n        }\n      },\n      {\n        \"userId\": 6307,\n        \"user\": {\n          \"id\": 6725,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"2014-09-09T01:36:42.050Z\"\n        }\n      }\n    ],\n    \"messages\": [\n      {\n        \"id\": 9104,\n        \"conversationId\": 3507,\n        \"senderId\": 9708,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"1960-03-07T17:29:19.514Z\"\n      },\n      {\n        \"id\": 6940,\n        \"conversationId\": 5141,\n        \"senderId\": 1907,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"1958-10-23T21:28:02.421Z\"\n      }\n    ]\n  },\n  {\n    \"id\": 8284,\n    \"participants\": [\n      {\n        \"userId\": 1129,\n        \"user\": {\n          \"id\": 812,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"1948-02-14T23:20:18.925Z\"\n        }\n      },\n      {\n        \"userId\": 9375,\n        \"user\": {\n          \"id\": 3664,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"1947-03-12T20:07:54.701Z\"\n        }\n      }\n    ],\n    \"messages\": [\n      {\n        \"id\": 9523,\n        \"conversationId\": 5523,\n        \"senderId\": 4479,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"2017-08-22T15:02:44.345Z\"\n      },\n      {\n        \"id\": 1593,\n        \"conversationId\": 4610,\n        \"senderId\": 8896,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"1989-01-05T06:37:32.333Z\"\n      }\n    ]\n  }\n]",
+              "body": "[\n  {\n    \"id\": 219,\n    \"participants\": [\n      {\n        \"userId\": 9400,\n        \"user\": {\n          \"id\": 2886,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"1947-02-01T02:26:13.385Z\"\n        }\n      },\n      {\n        \"userId\": 6454,\n        \"user\": {\n          \"id\": 6393,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"1962-07-02T01:16:42.839Z\"\n        }\n      }\n    ],\n    \"messages\": [\n      {\n        \"id\": 3362,\n        \"conversationId\": 971,\n        \"senderId\": 1957,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"1957-09-17T19:41:01.361Z\"\n      },\n      {\n        \"id\": 189,\n        \"conversationId\": 373,\n        \"senderId\": 2392,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"1990-07-13T15:39:32.579Z\"\n      }\n    ]\n  },\n  {\n    \"id\": 4118,\n    \"participants\": [\n      {\n        \"userId\": 7308,\n        \"user\": {\n          \"id\": 4207,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"2008-12-24T16:21:38.374Z\"\n        }\n      },\n      {\n        \"userId\": 780,\n        \"user\": {\n          \"id\": 2986,\n          \"username\": \"string\",\n          \"fullName\": \"string\",\n          \"avatarUrl\": \"string\",\n          \"bio\": \"string\",\n          \"createdAt\": \"1990-02-05T05:58:32.867Z\"\n        }\n      }\n    ],\n    \"messages\": [\n      {\n        \"id\": 7542,\n        \"conversationId\": 3743,\n        \"senderId\": 8431,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"2004-08-21T08:50:50.424Z\"\n      },\n      {\n        \"id\": 7069,\n        \"conversationId\": 3466,\n        \"senderId\": 3124,\n        \"body\": \"string\",\n        \"attachmentUrl\": \"string\",\n        \"createdAt\": \"1965-12-05T04:27:41.985Z\"\n      }\n    ]\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5691,7 +5843,7 @@
           }
         },
         {
-          "id": "1602fdd5-34de-4a48-a566-7faab00ebdf5",
+          "id": "5b11fa48-9526-4cc2-ab5d-05da6aab98e3",
           "name": "Start (or reuse) a 1:1 conversation and send the first message (Screens: Chat - Tom, Chat - ChipKing92)",
           "request": {
             "name": "Start (or reuse) a 1:1 conversation and send the first message (Screens: Chat - Tom, Chat - ChipKing92)",
@@ -5732,7 +5884,7 @@
           },
           "response": [
             {
-              "id": "a6072f96-65a0-4eb7-9967-5ec9d0c8995b",
+              "id": "c411472e-fd75-4f2b-8b88-9cfe58f4a55f",
               "name": "Created",
               "originalRequest": {
                 "url": {
@@ -5780,7 +5932,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"conversationId\": 9139,\n  \"message\": {\n    \"id\": 1882,\n    \"conversationId\": 5812,\n    \"senderId\": 1403,\n    \"body\": \"string\",\n    \"attachmentUrl\": \"string\",\n    \"createdAt\": \"1957-07-09T09:18:44.879Z\"\n  }\n}",
+              "body": "{\n  \"conversationId\": 6857,\n  \"message\": {\n    \"id\": 4647,\n    \"conversationId\": 475,\n    \"senderId\": 990,\n    \"body\": \"string\",\n    \"attachmentUrl\": \"string\",\n    \"createdAt\": \"1983-06-19T10:08:33.316Z\"\n  }\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5791,7 +5943,7 @@
           }
         },
         {
-          "id": "198d7f22-f904-4127-8472-b7bd6cf32263",
+          "id": "8ebcc006-65d4-4c3f-b32c-05c712790875",
           "name": "/api/messages/conversations/:id/messages",
           "request": {
             "name": "/api/messages/conversations/:id/messages",
@@ -5829,7 +5981,7 @@
           },
           "response": [
             {
-              "id": "ba07adb9-ff3c-4370-a4d6-d33086992fd7",
+              "id": "1e6ceba6-2897-4686-b711-c052b840c674",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -5879,7 +6031,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 6879,\n    \"conversationId\": 6023,\n    \"senderId\": 4928,\n    \"body\": \"string\",\n    \"attachmentUrl\": \"string\",\n    \"createdAt\": \"2022-10-17T22:28:46.450Z\"\n  },\n  {\n    \"id\": 4499,\n    \"conversationId\": 116,\n    \"senderId\": 1675,\n    \"body\": \"string\",\n    \"attachmentUrl\": \"string\",\n    \"createdAt\": \"1953-11-08T03:35:47.909Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 6582,\n    \"conversationId\": 6020,\n    \"senderId\": 2442,\n    \"body\": \"string\",\n    \"attachmentUrl\": \"string\",\n    \"createdAt\": \"1979-05-10T16:32:16.652Z\"\n  },\n  {\n    \"id\": 5996,\n    \"conversationId\": 3721,\n    \"senderId\": 7223,\n    \"body\": \"string\",\n    \"attachmentUrl\": \"string\",\n    \"createdAt\": \"1991-07-15T08:13:23.325Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -5890,7 +6042,7 @@
           }
         },
         {
-          "id": "4484847c-cbe7-455f-9561-f0b6c021f1fe",
+          "id": "d1a5d559-7fef-408b-b5c3-d2601aff1e0e",
           "name": "/api/messages/conversations/:id/messages",
           "request": {
             "name": "/api/messages/conversations/:id/messages",
@@ -5941,7 +6093,7 @@
           },
           "response": [
             {
-              "id": "8b05319c-1680-462b-beb0-fc988877f4b1",
+              "id": "3f4f6a8e-1738-40b5-b3c0-77f7753c499b",
               "name": "Sent",
               "originalRequest": {
                 "url": {
@@ -5999,7 +6151,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 9241,\n  \"conversationId\": 6163,\n  \"senderId\": 1341,\n  \"body\": \"string\",\n  \"attachmentUrl\": \"string\",\n  \"createdAt\": \"2009-07-03T05:55:55.722Z\"\n}",
+              "body": "{\n  \"id\": 676,\n  \"conversationId\": 8104,\n  \"senderId\": 7689,\n  \"body\": \"string\",\n  \"attachmentUrl\": \"string\",\n  \"createdAt\": \"1965-03-05T12:53:10.930Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -6010,7 +6162,7 @@
           }
         },
         {
-          "id": "0c8252ff-e981-465a-82d2-2b3b4f533ec3",
+          "id": "28fbf17c-f2ff-41cf-bb8f-a73cdfcc47f3",
           "name": "/api/messages/conversations/:id/read",
           "request": {
             "name": "/api/messages/conversations/:id/read",
@@ -6042,7 +6194,7 @@
           },
           "response": [
             {
-              "id": "3e5b1798-36f6-4350-b9cd-4469b58809ef",
+              "id": "922ac060-435c-4b6c-98ad-b4e5529ea60a",
               "name": "Marked read",
               "originalRequest": {
                 "url": {
@@ -6102,7 +6254,7 @@
       "event": []
     },
     {
-      "id": "0b0c0ba6-d7d9-48e1-8958-a1ba8650e9ec",
+      "id": "87212dae-9129-4983-8403-a7b637530d36",
       "name": "Notifications",
       "description": {
         "content": "",
@@ -6110,7 +6262,7 @@
       },
       "item": [
         {
-          "id": "81b2a25a-a24d-41fa-abc6-92f153d29c5d",
+          "id": "d6a9cb15-f1e0-4445-8500-51e092e37fc7",
           "name": "My notifications (Screen: Notifications)",
           "request": {
             "name": "My notifications (Screen: Notifications)",
@@ -6137,7 +6289,7 @@
           },
           "response": [
             {
-              "id": "6803ff66-c344-43a4-85d5-1f8dcf902d48",
+              "id": "d54ef41c-8119-48ce-b269-cb8891952129",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -6176,7 +6328,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 5204,\n    \"userId\": 7616,\n    \"type\": \"string\",\n    \"title\": \"string\",\n    \"body\": \"string\",\n    \"data\": {},\n    \"readAt\": \"1985-05-12T21:28:06.787Z\",\n    \"createdAt\": \"1984-05-19T07:13:06.874Z\"\n  },\n  {\n    \"id\": 4951,\n    \"userId\": 6005,\n    \"type\": \"string\",\n    \"title\": \"string\",\n    \"body\": \"string\",\n    \"data\": {},\n    \"readAt\": \"1981-06-06T12:35:56.706Z\",\n    \"createdAt\": \"1981-08-15T11:55:33.323Z\"\n  }\n]",
+              "body": "[\n  {\n    \"id\": 1716,\n    \"userId\": 9408,\n    \"type\": \"string\",\n    \"title\": \"string\",\n    \"body\": \"string\",\n    \"data\": {},\n    \"readAt\": \"2016-08-17T10:33:08.970Z\",\n    \"createdAt\": \"2010-06-07T10:29:24.173Z\"\n  },\n  {\n    \"id\": 552,\n    \"userId\": 9200,\n    \"type\": \"string\",\n    \"title\": \"string\",\n    \"body\": \"string\",\n    \"data\": {},\n    \"readAt\": \"1973-07-25T01:08:50.214Z\",\n    \"createdAt\": \"1958-11-28T23:56:05.168Z\"\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -6187,7 +6339,7 @@
           }
         },
         {
-          "id": "4ecd21bf-6f20-4439-9c0a-6484c5fe9eea",
+          "id": "f610c4bf-d4e4-4cfd-b561-fd00c79e486e",
           "name": "/api/notifications/:id/read",
           "request": {
             "name": "/api/notifications/:id/read",
@@ -6224,7 +6376,7 @@
           },
           "response": [
             {
-              "id": "d89a3823-9da1-4951-87cc-a3ec7eb643d6",
+              "id": "5b100e0d-1d6f-423f-b41a-9cc7134bb3d9",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -6273,7 +6425,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 6307,\n  \"userId\": 2223,\n  \"type\": \"string\",\n  \"title\": \"string\",\n  \"body\": \"string\",\n  \"data\": {},\n  \"readAt\": \"2023-07-16T17:44:08.406Z\",\n  \"createdAt\": \"2003-06-27T02:10:46.859Z\"\n}",
+              "body": "{\n  \"id\": 8741,\n  \"userId\": 8941,\n  \"type\": \"string\",\n  \"title\": \"string\",\n  \"body\": \"string\",\n  \"data\": {},\n  \"readAt\": \"1978-07-22T14:22:32.233Z\",\n  \"createdAt\": \"1947-06-27T22:17:17.459Z\"\n}",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -6284,7 +6436,7 @@
           }
         },
         {
-          "id": "d2c10d1a-6996-4518-83f5-6cc409df0ace",
+          "id": "f434a18a-977c-4f8b-88f7-808b325b20e2",
           "name": "/api/notifications/read-all",
           "request": {
             "name": "/api/notifications/read-all",
@@ -6306,7 +6458,7 @@
           },
           "response": [
             {
-              "id": "3028f7e3-11b4-4246-853d-ce00c1c786d1",
+              "id": "1fd83e05-abc5-4ba6-8073-968e12bac103",
               "name": "All marked read",
               "originalRequest": {
                 "url": {
@@ -6356,7 +6508,7 @@
       "event": []
     },
     {
-      "id": "6a27415f-dc79-4909-afe8-828b43e098d4",
+      "id": "b01b9209-e870-4533-9d9c-af1eb4b8c198",
       "name": "Dealers",
       "description": {
         "content": "",
@@ -6364,7 +6516,7 @@
       },
       "item": [
         {
-          "id": "84fabdb4-f76c-47a8-8603-c7e5667b20a1",
+          "id": "77e750b5-1a26-435f-9052-c1f0f79a2691",
           "name": "Dealer locator (Screens: Map, Map - Dealers List)",
           "request": {
             "name": "Dealer locator (Screens: Map, Map - Dealers List)",
@@ -6410,7 +6562,7 @@
           },
           "response": [
             {
-              "id": "990b8dbd-f51c-4784-9ee8-ad911dbc2459",
+              "id": "06a54059-f7a8-42c3-a243-fec736642f39",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -6463,7 +6615,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 969,\n    \"name\": \"string\",\n    \"address\": \"string\",\n    \"lat\": 8969.544085606016,\n    \"lng\": 1854.342930971795,\n    \"phone\": \"string\",\n    \"website\": \"string\",\n    \"distanceKm\": 8142.07873062536\n  },\n  {\n    \"id\": 5166,\n    \"name\": \"string\",\n    \"address\": \"string\",\n    \"lat\": 6404.425332781479,\n    \"lng\": 4188.942026479907,\n    \"phone\": \"string\",\n    \"website\": \"string\",\n    \"distanceKm\": 4391.143785720217\n  }\n]",
+              "body": "[\n  {\n    \"id\": 4785,\n    \"name\": \"string\",\n    \"address\": \"string\",\n    \"lat\": 4101.654445113088,\n    \"lng\": 4257.245542318062,\n    \"phone\": \"string\",\n    \"website\": \"string\",\n    \"distanceKm\": 6281.320952622645\n  },\n  {\n    \"id\": 3614,\n    \"name\": \"string\",\n    \"address\": \"string\",\n    \"lat\": 2397.207247960278,\n    \"lng\": 4157.769003914549,\n    \"phone\": \"string\",\n    \"website\": \"string\",\n    \"distanceKm\": 5529.064774678256\n  }\n]",
               "cookie": [],
               "_postman_previewlanguage": "json"
             }
@@ -6477,7 +6629,7 @@
       "event": []
     },
     {
-      "id": "d571ec35-7b3a-4e0c-8cc0-f5dd660faacf",
+      "id": "dc7411a1-aa00-4701-84a8-8b66167324ed",
       "name": "Safety",
       "description": {
         "content": "",
@@ -6485,7 +6637,7 @@
       },
       "item": [
         {
-          "id": "2e38bf4e-f0a6-4e16-8d93-68a6aa2f0cd6",
+          "id": "39accb18-920d-48dd-9331-ca7854152141",
           "name": "Users I've blocked (Screen: Settings -> Blocked Users)",
           "request": {
             "name": "Users I've blocked (Screen: Settings -> Blocked Users)",
@@ -6506,7 +6658,7 @@
           },
           "response": [
             {
-              "id": "55a71661-c738-479b-afc2-64e5488035eb",
+              "id": "cbf7b125-491b-4714-9748-7e8bdd25f80a",
               "name": "Array of { user: { id, username, fullName, avatarUrl }, blockedAt }",
               "originalRequest": {
                 "url": {
@@ -6552,7 +6704,7 @@
           }
         },
         {
-          "id": "3630e92c-301e-4c8d-b58f-f1df111880b1",
+          "id": "8e53ff83-7a73-437d-9396-aa55f783ac93",
           "name": "Block a user. Works both ways: no messages, trades, offers or bids between you, and you stop seeing each other's profile, items and listings. Cancels pending trade requests and rejects pending offers between you. Admin accounts can't be blocked.",
           "request": {
             "name": "Block a user. Works both ways: no messages, trades, offers or bids between you, and you stop seeing each other's profile, items and listings. Cancels pending trade requests and rejects pending offers between you. Admin accounts can't be blocked.",
@@ -6588,7 +6740,7 @@
           },
           "response": [
             {
-              "id": "5dfffe5e-3e9d-4fdc-8076-db7d7d446459",
+              "id": "870bd3a0-4aa4-4241-9523-54fbb354ff25",
               "name": "{ blocked: true, userId }",
               "originalRequest": {
                 "url": {
@@ -6637,7 +6789,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "a013ac1e-aeaf-4954-9191-7c545e5d3a76",
+              "id": "2d26f15f-64f1-4bc9-aa2e-97cf73cb437e",
               "name": "Blocking yourself",
               "originalRequest": {
                 "url": {
@@ -6690,7 +6842,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f9e8811b-bf28-4105-97fa-936b020a9dc0",
+              "id": "f60ebd0d-ddec-451f-8cc4-71bb8cea933e",
               "name": "The account is an admin",
               "originalRequest": {
                 "url": {
@@ -6749,7 +6901,7 @@
           }
         },
         {
-          "id": "a2b0b9f9-8232-422f-a65a-2efa6e5173d6",
+          "id": "0c78b3d4-420d-4a13-867f-935fc6d4d3be",
           "name": "Unblock a user",
           "request": {
             "name": "Unblock a user",
@@ -6779,7 +6931,7 @@
           },
           "response": [
             {
-              "id": "8eb1ede8-e89b-4aa5-ae9c-2b63c6087e06",
+              "id": "8f9551ea-6ee6-4e26-a563-2b027a2f5044",
               "name": "Unblocked",
               "originalRequest": {
                 "url": {
@@ -6834,7 +6986,7 @@
           }
         },
         {
-          "id": "5c5788ce-3445-4da1-8c2e-8cc055c13c33",
+          "id": "d3e020e3-23a2-4073-92e2-dd2fb34ec302",
           "name": "Report a user, item, listing or chat message. Reporting the same thing again while it is still open returns the existing report (200).",
           "request": {
             "name": "Report a user, item, listing or chat message. Reporting the same thing again while it is still open returns the existing report (200).",
@@ -6874,7 +7026,7 @@
           },
           "response": [
             {
-              "id": "df2ee309-ef02-4ee6-82fc-678d76620caa",
+              "id": "7ed3298b-eddf-480c-8ee5-2be13e47c735",
               "name": "An open report from you on this already exists",
               "originalRequest": {
                 "url": {
@@ -6922,7 +7074,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "cde69a98-ebb5-4e63-98b3-07f01d7a9a31",
+              "id": "10aa22c8-0af6-43fe-8364-d589efaa5f8d",
               "name": "Report created",
               "originalRequest": {
                 "url": {
@@ -6970,7 +7122,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "db108b8e-0504-4280-b011-38be4f2e151e",
+              "id": "927a9309-45a7-41a0-8acb-1b36dbfe581a",
               "name": "Reporting your own content",
               "originalRequest": {
                 "url": {
@@ -7022,7 +7174,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "e6aaef7e-93aa-4e12-b22f-95f8b7dbd665",
+              "id": "2b89ddd4-bcb5-4c03-ac6e-3e2c12d34986",
               "name": "Target not found",
               "originalRequest": {
                 "url": {
@@ -7083,7 +7235,7 @@
       "event": []
     },
     {
-      "id": "4a926c17-0655-43b2-98fe-c9ebda9d91ae",
+      "id": "f6ca993c-99ee-4700-b6a1-83824e80a419",
       "name": "Admin",
       "description": {
         "content": "",
@@ -7091,7 +7243,7 @@
       },
       "item": [
         {
-          "id": "7a75a41c-d2cc-4859-bae1-65125191a0cb",
+          "id": "2d1f98c7-8ea5-4cc9-abd7-c38998a2e17f",
           "name": "Reports queue. status=OPEN lists oldest first.",
           "request": {
             "name": "Reports queue. status=OPEN lists oldest first.",
@@ -7139,7 +7291,7 @@
           },
           "response": [
             {
-              "id": "a49be487-4774-4215-ad94-cdd2d1b96e54",
+              "id": "d48605ab-9cda-423e-a90d-489a2ede5d6d",
               "name": "{ items, total, open, page, pageSize }",
               "originalRequest": {
                 "url": {
@@ -7207,7 +7359,7 @@
           }
         },
         {
-          "id": "a9c44b87-9243-42e2-9c3f-48885e3485cf",
+          "id": "52501887-6f4c-4f7c-88e5-e55eefb5cde2",
           "name": "One report with the reported content, how many other reports the user has, and their moderation history",
           "request": {
             "name": "One report with the reported content, how many other reports the user has, and their moderation history",
@@ -7238,7 +7390,7 @@
           },
           "response": [
             {
-              "id": "ba779480-3796-489f-958c-36dd0fc06630",
+              "id": "91ce86b7-fdbf-43a6-be93-ea2b2ae89a12",
               "name": "OK",
               "originalRequest": {
                 "url": {
@@ -7294,7 +7446,7 @@
           }
         },
         {
-          "id": "1f3fe925-6e1a-4f56-8d08-326418ff8a2a",
+          "id": "0bbfd9a5-bee4-48a0-a6ae-e738e02a1f2d",
           "name": "Close a report as ACTIONED or DISMISSED, optionally taking the item, listing or message down. Also closes other open reports on the same thing. Act on the user with /api/admin/users/{id}/warn|suspend|ban.",
           "request": {
             "name": "Close a report as ACTIONED or DISMISSED, optionally taking the item, listing or message down. Also closes other open reports on the same thing. Act on the user with /api/admin/users/{id}/warn|suspend|ban.",
@@ -7340,7 +7492,7 @@
           },
           "response": [
             {
-              "id": "8ed597f9-b7c0-4642-8ae2-6e5459493c8b",
+              "id": "bb6c5f01-dc55-481d-866d-6892c0efd058",
               "name": "Updated report",
               "originalRequest": {
                 "url": {
@@ -7407,7 +7559,7 @@
       "event": []
     },
     {
-      "id": "aadd3548-aec8-4a8b-bea2-f1de5dbca307",
+      "id": "facc00b3-5416-4723-87af-c3bb20657385",
       "name": "Subscriptions",
       "description": {
         "content": "",
@@ -7415,7 +7567,7 @@
       },
       "item": [
         {
-          "id": "2eddb323-b20c-4be3-93a0-16e0dd5c5015",
+          "id": "c26ebb76-cddb-4a5d-a3b7-3b0aa4018e02",
           "name": "Which stores the server can verify, and the store product ID of each plan",
           "request": {
             "name": "Which stores the server can verify, and the store product ID of each plan",
@@ -7438,7 +7590,7 @@
           },
           "response": [
             {
-              "id": "a5f84008-7ff3-4dcc-9e3b-e886896851f8",
+              "id": "afb7368c-7e2e-466e-8bb1-d1b8288d5d13",
               "name": "{ apple, google, plans: [{ id, code, name, storeProductId }] }",
               "originalRequest": {
                 "url": {
@@ -7486,7 +7638,7 @@
           }
         },
         {
-          "id": "f3edbb74-3ada-474d-97e9-3236482ffa01",
+          "id": "6a0a66f9-2c0c-4815-821e-27b5b13913ad",
           "name": "Verify an App Store / Google Play subscription purchase with the store and give the plan",
           "request": {
             "name": "Verify an App Store / Google Play subscription purchase with the store and give the plan",
@@ -7528,7 +7680,7 @@
           },
           "response": [
             {
-              "id": "0cb1b466-06e3-491a-a4eb-7fb4a8842820",
+              "id": "386aa2e0-d062-438e-8337-b1dbcc9a0246",
               "name": "{ entitled, expiresAt, subscription }",
               "originalRequest": {
                 "url": {
@@ -7578,7 +7730,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "b8964ecd-12a3-4c0b-b408-10da1ad24435",
+              "id": "3f1dfcdf-a640-4a0b-8c58-49e45ff38534",
               "name": "IAP_NOT_FOUND",
               "originalRequest": {
                 "url": {
@@ -7632,7 +7784,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "dd0f5214-20c2-4ff2-b726-17d53a69562c",
+              "id": "0be09ed2-8c92-4720-972f-dbb7828bc958",
               "name": "IAP_OTHER_ACCOUNT",
               "originalRequest": {
                 "url": {
@@ -7686,7 +7838,7 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "f4fc96f4-7c00-4da4-afc5-aa43bf57efc4",
+              "id": "2a85e86d-58c2-447d-a5d3-fc03abbdc990",
               "name": "IAP_NOT_CONFIGURED",
               "originalRequest": {
                 "url": {
@@ -7749,7 +7901,7 @@
       "event": []
     },
     {
-      "id": "1cc0c88f-6f0a-4924-9e17-ad72e9b4577a",
+      "id": "4f61e3d3-cb3f-4df7-961a-234ab36d6fb3",
       "name": "Liveness check",
       "request": {
         "name": "Liveness check",
@@ -7769,7 +7921,7 @@
       },
       "response": [
         {
-          "id": "88d1eefe-9ee3-4e70-af25-e28ec8779609",
+          "id": "09904c34-6a34-48c4-ae48-7dd879ce50de",
           "name": "OK",
           "originalRequest": {
             "url": {
@@ -7837,7 +7989,7 @@
     ]
   },
   "info": {
-    "_postman_id": "7ce48f16-6bfe-490c-8b3e-a2aef4b2e096",
+    "_postman_id": "964a7e75-3c75-4d8d-8374-e68c62e5d875",
     "name": "DAN D Collection API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {

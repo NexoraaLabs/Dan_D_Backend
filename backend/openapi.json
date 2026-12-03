@@ -812,6 +812,23 @@
           "503": { "description": "IAP_NOT_CONFIGURED", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
         }
       }
+    },
+    "/api/users/me/delete": {
+      "post": {
+        "tags": ["Users"],
+        "summary": "Delete my account (Settings -> Delete Account). Signs out everywhere; signing in within 14 days cancels it, otherwise it is removed.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["password", "confirm"], "properties": {
+            "password": { "type": "string" },
+            "confirm": { "type": "string", "enum": ["DELETE"] }
+          } } } }
+        },
+        "responses": {
+          "200": { "description": "{ deletionRequestedAt, deleteAfter, graceDays, storeSubscription }" },
+          "401": { "description": "Incorrect password", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
     }
   }
 }

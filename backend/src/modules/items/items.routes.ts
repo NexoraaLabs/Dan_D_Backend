@@ -73,6 +73,7 @@ itemsRouter.get(
       return;
     }
     const where: Prisma.ItemWhereInput = {
+      owner: { deletedAt: null },
       ...(hidden.length && q.ownerId === undefined ? { NOT: { ownerId: { in: hidden } } } : {}),
       // Chips in someone else's private collection are left out.
       ...(q.ownerId !== undefined && q.ownerId === viewer ? {} : { OR: [{ collectionId: null }, { collection: { isPrivate: false } }] }),
