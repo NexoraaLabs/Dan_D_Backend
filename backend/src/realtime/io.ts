@@ -27,6 +27,13 @@ export function emitToConversation(conversationId: number, event: string, payloa
   io.to(conversationRoom(conversationId)).emit(event, payload);
 }
 
+/** True while [userId] has a chat open on [conversationId] (joined its room), so a push would be noise. */
+export async function isViewingConversation(userId: number, conversationId: number) {
+  if (!io) return false;
+  const sockets = await io.in(conversationRoom(conversationId)).fetchSockets();
+  return sockets.some((s) => (s.data as { userId?: number }).userId === userId);
+}
+
 export function emitToUser(userId: number, event: string, payload: unknown) {
   if (!io) return;
   io.to(userRoom(userId)).emit(event, payload);

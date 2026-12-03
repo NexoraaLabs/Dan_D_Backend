@@ -828,3 +828,23 @@ trades and payments still add up; the email is freed, so they can sign up again 
 | `POST /api/admin/users/{id}/cancel-deletion` | Undo a pending deletion. |
 
 `GET /api/admin/users` leaves out deleted accounts; each user row includes `deletionRequestedAt`.
+
+---
+
+## Added 2026-12-04 — push notifications (Firebase Cloud Messaging)
+
+Every in-app notification (outbid, auction won, trade request/accepted/rejected, offers, order
+updates, new messages, warnings, reports for admins, …) is now also sent as a push to each
+device and browser the user is signed in on, once `FIREBASE_SERVICE_ACCOUNT_JSON` is set.
+
+- **Register a device:** `POST /api/users/me/device-tokens` `{ token, platform: "ios" | "android" | "web" }`
+  with the FCM token after sign-in and whenever it refreshes. On logout:
+  `DELETE /api/users/me/device-tokens` `{ token }`. Account deletion removes all of a user's tokens.
+- **Payload:** `notification.title` / `body` as in the app's list; `data` holds strings:
+  `type` (e.g. `new_message`, `bid_outbid`, `trade_request`), `notificationId`, and the ids from the
+  notification's `data` (`conversationId`, `auctionId`, `tradeRequestId`, `orderId`, …) for opening
+  the right screen. Android uses channel `dand_default`.
+- **Settings:** "Auction alerts" off stops `bid_outbid` and `auction_won` pushes. Messages, trades,
+  orders and account notices always push.
+- **New messages** aren't pushed while the recipient has that chat open (joined over the socket).
+- Tokens Firebase reports as unregistered are deleted automatically.
