@@ -6,6 +6,7 @@ import { prisma } from "../../config/prisma";
 import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import { createNotification } from "../notifications/notifications.service";
 import { adminUserSelect, pageArgs, pageQuerySchema, recordAudit } from "./admin.shared";
+import { requestAccountDeletion } from "../users/account-deletion";
 
 export const adminUsersRouter = Router();
 
@@ -36,6 +37,8 @@ adminUsersRouter.get(
   asyncHandler(async (req, res) => {
     const q = listQuerySchema.parse(req.query);
     const where: Prisma.UserWhereInput = {
+      // Deleted accounts are anonymous rows kept for order/trade history; they aren't users any more.
+      deletedAt: null,
       ...filterWhere[q.filter],
       ...(q.search
         ? { AND: [{ OR: [{ fullName: { contains: q.search } }, { username: { contains: q.search } }, { email: { contains: q.search } }] }] }
@@ -188,6 +191,36 @@ adminUsersRouter.post(
         data: { userId: target.id, adminId: req.userId!, action: "BAN", reason: reason || "No reason given" },
       });
       return tx.user.update({ where: { id: target.id }, data: { status: "BANNED", suspendedUntil: null }, select: adminUserSelect });
+    });
+    res.json(user);
+  })
+);
+
+// Admin: act on an emailed deletion request (dandcollection.com/delete-account -> info@dandcollection.com).
+// Same as the user doing it in Settings: signed out now, removed after 14 days unless they sign back in.
+adminUsersRouter.post(
+  "/:id/delete",
+  asyncHandler(async (req, res) => {
+    const { reason } = reasonSchema.parse(req.body ?? {});
+    const target = await loadActionTarget(req.userId!, Number(req.params.id));
+    if (target.deletedAt) throw badRequest("This account is already deleted");
+    const result = await prisma.$transaction(async (tx) => {
+      await recordAudit(tx, { actorId: req.userId!, action: "user.delete_request", targetType: "user", targetId: target.id, reason });
+      return requestAccountDeletion(target.id, tx);
+    });
+    res.json(result);
+  })
+);
+
+// Admin: undo a pending deletion (the user asked to keep their account).
+adminUsersRouter.post(
+  "/:id/cancel-deletion",
+  asyncHandler(async (req, res) => {
+    const target = await loadActionTarget(req.userId!, Number(req.params.id));
+    if (!target.deletionRequestedAt || target.deletedAt) throw badRequest("No deletion is pending for this account");
+    const user = await prisma.$transaction(async (tx) => {
+      await recordAudit(tx, { actorId: req.userId!, action: "user.cancel_deletion", targetType: "user", targetId: target.id });
+      return tx.user.update({ where: { id: target.id }, data: { deletionRequestedAt: null }, select: adminUserSelect });
     });
     res.json(user);
   })

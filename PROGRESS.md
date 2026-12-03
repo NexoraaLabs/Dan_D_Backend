@@ -47,6 +47,7 @@ Postgres), Socket.IO for realtime.
 | Camera-scan item entry | Stubbed | No OCR vendor chosen |
 | Push notifications | Tokens stored only | `POST /api/users/me/device-tokens` stores tokens; nothing sends to FCM/APNs yet |
 | Report & block | Built | `POST /api/reports`, `/api/blocks`; blocks enforced both ways across chat, trades, offers, bids and browsing; admin queue at `/api/admin/reports`; `termsAcceptedAt` on sign-up. App screens still to build (mobile dev) — required for App Store 1.2 / Play UGC approval |
+| Account deletion | Built | `POST /api/users/me/delete` (password + DELETE), 14-day grace (sign in to cancel), scheduler anonymizes and removes content after; admin can act on emailed requests. Matches dandcollection.com/delete-account |
 
 ## Docs & handoff (for the frontend/mobile dev)
 

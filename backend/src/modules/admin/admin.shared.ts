@@ -21,6 +21,7 @@ export const adminUserSelect = {
   isAdmin: true,
   createdAt: true,
   lastActiveAt: true,
+  deletionRequestedAt: true,
 } satisfies Prisma.UserSelect;
 
 type Db = typeof prisma | Prisma.TransactionClient;
