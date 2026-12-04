@@ -7,6 +7,7 @@ import { badRequest, forbidden, notFound } from "../../utils/httpError";
 import { createNotification } from "../notifications/notifications.service";
 import { adminUserSelect, pageArgs, pageQuerySchema, recordAudit } from "./admin.shared";
 import { requestAccountDeletion } from "../users/account-deletion";
+import { grantPlan } from "../subscriptions/subscriptions.routes";
 
 export const adminUsersRouter = Router();
 
@@ -109,6 +110,34 @@ const suspendSchema = noteSchema.extend({
   // Null or left out = until an admin restores the account.
   days: z.number().int().min(1).max(365).nullish(),
 });
+
+const grantSchema = z.object({
+  planId: z.number().int(),
+  // Left out = the plan's normal length (a year for the paid tiers).
+  months: z.number().int().min(1).max(60).optional(),
+  reason: z.string().trim().max(500).optional(),
+});
+
+// Admin: "Grant plan" -- a free Silver/Gold/Platinum for testers, dealers or partners.
+adminUsersRouter.post(
+  "/:id/grant-plan",
+  asyncHandler(async (req, res) => {
+    const { planId, months, reason } = grantSchema.parse(req.body ?? {});
+    const target = await prisma.user.findUnique({ where: { id: Number(req.params.id) } });
+    if (!target) throw notFound("User not found");
+    if (target.status === "BANNED" || target.deletedAt) throw badRequest("This account is closed");
+    const subscription = await grantPlan({ userId: target.id, planId, months });
+    await recordAudit(prisma, {
+      actorId: req.userId!,
+      action: "user.grant_plan",
+      targetType: "user",
+      targetId: target.id,
+      reason,
+      data: { planId, months: months ?? null, subscriptionId: subscription.id },
+    });
+    res.status(201).json(subscription);
+  })
+);
 
 // Admin: "Warn" -- a note in the user's notifications, kept in their history. No loss of access.
 adminUsersRouter.post(
