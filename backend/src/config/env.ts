@@ -22,9 +22,13 @@ export const env = {
   // Public origin used to build upload URLs, e.g. https://api.example.com.
   // Falls back to the request's own host when unset.
   publicBaseUrl: process.env.PUBLIC_BASE_URL?.replace(/\/$/, ""),
-  // No email provider is chosen yet, so codes are only logged. With this on,
-  // they're also returned in the API response so the apps can be tested end
-  // to end. Never enable it once real users sign up.
+  // Email (OTP codes) goes through Resend. RESEND_FROM must be an address on a
+  // domain verified in Resend, e.g. "DAN D Collection <no-reply@dandcollection.com>".
+  // Without both, codes are only written to the server log.
+  resendApiKey: process.env.RESEND_API_KEY,
+  resendFrom: process.env.RESEND_FROM,
+  // With this on, codes are also returned in the API response so the apps can be
+  // tested end to end. Never enable it once real users sign up.
   exposeDevCodes: process.env.EXPOSE_DEV_CODES === "true",
 
   // In-app subscriptions. Apple: App Store Server API key (App Store Connect -> Users and Access ->
