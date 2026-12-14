@@ -108,7 +108,7 @@ async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
       data: { paymentIntentId: intent.id },
       include: { items: true },
     });
-    return { ...saved, payment: { provider: "stripe", clientSecret: intent.client_secret } };
+    return { ...saved, payment: { provider: "stripe", clientSecret: intent.client_secret, publishableKey: env.stripePublishableKey } };
   } catch (err) {
     await releaseOrder(order.id);
     throw err;

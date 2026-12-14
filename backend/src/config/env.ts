@@ -50,6 +50,8 @@ export const env = {
   // Card payments for chips bought from other users (physical goods, so Stripe is
   // allowed inside the iOS/Android apps). Without the key, checkout is a stub.
   stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+  // pk_test_… / pk_live_…, handed to the apps with each checkout so they need no rebuild.
+  stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
   // Signing secret of the webhook endpoint pointed at /api/webhooks/stripe.
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
   // Signing secret of the second endpoint, for Connect (seller account) events.
