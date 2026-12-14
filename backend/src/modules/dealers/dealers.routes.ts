@@ -66,12 +66,13 @@ dealersRouter.get(
       .slice(0, 6);
     const dealers = await prisma.dealer.findMany({
       where: {
-        active: true,
-        ...(q.openOnly ? { closedAt: null } : {}),
+        // The map search shows dealers on the map; the chip picker finds every dealer,
+        // switched off or closed, because chips from them still count.
+        ...(q.openOnly ? { active: true, closedAt: null } : {}),
         AND: words.map((w) => ({ OR: [{ name: { contains: w } }, { address: { contains: w } }] })),
       },
       // Closed dealers stay pickable: a chip from one is still a chip from that dealer.
-      select: { id: true, name: true, address: true, lat: true, lng: true, closedAt: true },
+      select: { id: true, name: true, address: true, lat: true, lng: true, closedAt: true, boutique: true },
       orderBy: { name: "asc" },
       take: q.limit,
     });

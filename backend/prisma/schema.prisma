@@ -605,12 +605,14 @@ model Dealer {
   phone      String?
   website    String?
   tags       String? // comma-separated category tags
-  // Archived dealers drop off the map and rankings but keep their check-in history.
+  // Admin "Active" switch. Off: off the map and the least-visited ranking, no check-ins.
+  // Still in the chip picker, and chips from it still count (client, Dec 2026).
   active     Boolean   @default(true)
-  // Closed for good (or renamed by a new owner, who gets a new dealer). Unlike archived, a closed dealer
-  // stays on the map and in the chip picker, since collectors still want its chips, but gives no
-  // check-in points and leaves the least-visited ranking.
+  // Admin "Open" switch, stored as the closing date. Closed: off the map, no check-in points,
+  // still in the chip picker so collectors can add its chips.
   closedAt   DateTime?
+  // Retail store, boutique or outpost rather than a full dealership. Shown with a bag on the map.
+  boutique   Boolean   @default(false)
   createdAt  DateTime  @default(now())
 
   checkIns DealerCheckIn[]
