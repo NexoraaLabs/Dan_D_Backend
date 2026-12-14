@@ -50,7 +50,8 @@ export function createPaymentIntent(input: { amountCents: number; orderId: numbe
     {
       amount: input.amountCents,
       currency: "usd",
-      "automatic_payment_methods[enabled]": "true",
+      // Cards only: bank debits take days to clear and would outlive the 30-minute hold on the chip.
+      "payment_method_types[0]": "card",
       metadata: { orderId: input.orderId, buyerId: input.buyerId },
     },
     // Retrying the same checkout must not create a second charge.
