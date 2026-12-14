@@ -949,7 +949,7 @@
   {
     "externalId": "8103",
     "name": "Fisherman's Wharf",
-    "address": "System.Xml.XmlElement, San Francisco, CA 94133, USA",
+    "address": "Fisherman's Wharf, San Francisco, CA 94133, USA",
     "lat": 37.8062085,
     "lng": -122.415655,
     "phone": "415-776-7781"
@@ -1960,7 +1960,7 @@
   {
     "externalId": "833",
     "name": "Cycle City, Ltd.",
-    "address": "System.Xml.XmlElement, Honolulu, HI 96819-2003, USA",
+    "address": "600 Pu'uloa Road, Honolulu, HI 96819-2003, USA",
     "lat": 21.335278,
     "lng": -157.901436,
     "phone": "808-831-2600",
@@ -2522,7 +2522,7 @@
   {
     "externalId": "1307",
     "name": "Frieze Harley-Davidson O'Fallon",
-    "address": "1607 West Highway 50, System.Xml.XmlElement, IL 62269, USA",
+    "address": "1607 West Highway 50, O'Fallon, IL 62269, USA",
     "lat": 38.5924635,
     "lng": -89.95482,
     "phone": "618-622-0045",
@@ -3455,7 +3455,7 @@
   {
     "externalId": "2194",
     "name": "Town & Country Sports Center Harley-Davidson",
-    "address": "System.Xml.XmlElement, Cement City, MI 49233, USA",
+    "address": "US 12 & US 127, Cement City, MI 49233, USA",
     "lat": 42.048144,
     "lng": -84.35704,
     "phone": "517-547-3333",
@@ -3608,7 +3608,7 @@
   {
     "externalId": "2002",
     "name": "Twin Cities Harley-Davidson",
-    "address": "System.Xml.XmlElement, St. Paul, MN 55111, USA",
+    "address": "Int'l Airport, St. Paul, MN 55111, USA",
     "lat": 44.884561,
     "lng": -93.194803,
     "phone": "612-727-2563"
@@ -4184,7 +4184,7 @@
   {
     "externalId": "3492",
     "name": "J & E Harley-Davidson",
-    "address": "System.Xml.XmlElement, Winterville, NC 28590, USA",
+    "address": "2300 Elaines' Way, Winterville, NC 28590, USA",
     "lat": 35.53572,
     "lng": -77.408371,
     "phone": "252-439-1345",
@@ -4964,7 +4964,7 @@
   {
     "externalId": "3210",
     "name": "Geneva Harley-Davidson Sales & Service, Inc.",
-    "address": "System.Xml.XmlElement, Geneva, NY 14456, USA",
+    "address": "1103 Route 5 & 20, Geneva, NY 14456, USA",
     "lat": 42.858954,
     "lng": -77.031898,
     "phone": "315-789-7976",
@@ -5126,7 +5126,7 @@
   {
     "externalId": "3434",
     "name": "Wyoming County Harley-Davidson, Inc.",
-    "address": "System.Xml.XmlElement, Varysburg, NY 14167, USA",
+    "address": "Route 20A & 98, Varysburg, NY 14167, USA",
     "lat": 42.762729,
     "lng": -78.31317,
     "phone": "585-535-7900"
