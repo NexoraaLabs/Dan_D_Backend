@@ -30,6 +30,20 @@ function coverFile(kind: string) {
   return null;
 }
 
+/**
+ * The user's default folder of [kind] (oldest wins), created if missing. New items
+ * saved without a folder go to Dealer Chips, so they never end up outside every folder.
+ */
+export async function defaultCollectionId(ownerId: number, kind = "dealer-chips") {
+  await ensureDefaultCollections(ownerId);
+  const folder = await prisma.collection.findFirst({
+    where: { ownerId, kind },
+    select: { id: true },
+    orderBy: { createdAt: "asc" },
+  });
+  return folder?.id;
+}
+
 /** Creates any of the default folders (and sub-folders) the user doesn't have yet. */
 export async function ensureDefaultCollections(ownerId: number) {
   const existing = await prisma.collection.findMany({

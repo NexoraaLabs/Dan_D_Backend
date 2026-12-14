@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { defaultCollectionId } from "../collections/default-collections";
 import { z } from "zod";
 import { ItemStatus, Prisma, Rarity } from "@prisma/client";
 import { asyncHandler } from "../../utils/asyncHandler";
@@ -151,7 +152,7 @@ itemsRouter.post(
         status: input.status,
         rarity: input.rarity,
         categoryId: input.categoryId,
-        collectionId: input.collectionId,
+        collectionId: input.collectionId ?? (await defaultCollectionId(req.userId!)),
         dealerId: input.dealerId ?? undefined,
         condition: input.condition,
         brand: input.brand,
