@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/prisma";
 import { env } from "../../config/env";
 import { HttpError, badRequest, forbidden, notFound } from "../../utils/httpError";
@@ -36,6 +37,7 @@ export async function checkout(input: {
     if (listing.sellerId === input.buyerId) throw badRequest("Can't buy your own listing");
     if (!listing.priceCents) throw badRequest("Listing has no price");
     await assertNotBlocked(input.buyerId, listing.sellerId, tx);
+    await assertBuyerAddress(tx, input.buyerId, input.shippingAddressId);
 
     const order = await tx.order.create({
       data: {
@@ -65,6 +67,13 @@ export async function checkout(input: {
   });
 }
 
+/** A physical chip has to be posted somewhere: the address must be the buyer's own. */
+async function assertBuyerAddress(tx: Prisma.TransactionClient, buyerId: number, shippingAddressId?: number) {
+  if (!shippingAddressId) throw badRequest("Choose a shipping address");
+  const address = await tx.shippingAddress.findUnique({ where: { id: shippingAddressId } });
+  if (!address || address.userId !== buyerId) throw badRequest("Choose a shipping address");
+}
+
 async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
   const order = await prisma.$transaction(async (tx) => {
     const listing = await tx.marketplaceListing.findUnique({ where: { id: input.listingId } });
@@ -74,10 +83,7 @@ async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
     if (!listing.priceCents) throw badRequest("Listing has no price");
     await assertNotBlocked(input.buyerId, listing.sellerId, tx);
 
-    // A physical chip has to be posted somewhere.
-    if (!input.shippingAddressId) throw badRequest("Choose a shipping address");
-    const address = await tx.shippingAddress.findUnique({ where: { id: input.shippingAddressId } });
-    if (!address || address.userId !== input.buyerId) throw badRequest("Choose a shipping address");
+    await assertBuyerAddress(tx, input.buyerId, input.shippingAddressId);
 
     // Conditional update so two buyers can't reserve the same listing.
     const reserved = await tx.marketplaceListing.updateMany({
