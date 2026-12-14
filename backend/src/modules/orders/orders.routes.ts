@@ -55,6 +55,16 @@ ordersRouter.post(
   })
 );
 
+// Buyer closed the card form without paying.
+ordersRouter.post(
+  "/:id/abandon",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    await ordersService.abandonCheckout(Number(req.params.id), req.userId!);
+    res.status(204).end();
+  })
+);
+
 const advanceSchema = z.object({
   status: z.enum(["SHIPPED", "DELIVERED", "CANCELLED"]),
   trackingNumber: z.string().optional(),

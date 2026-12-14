@@ -115,6 +115,17 @@ async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
   }
 }
 
+/** Buyer closed the payment sheet: cancel the unpaid order now rather than in 30 minutes. */
+export async function abandonCheckout(orderId: number, buyerId: number) {
+  const order = await prisma.order.findUnique({ where: { id: orderId } });
+  if (!order) throw notFound("Order not found");
+  if (order.buyerId !== buyerId) throw forbidden();
+  if (order.status !== "PENDING") return;
+  // Cancel the intent first so a payment that is still going through can't land on a released listing.
+  if (order.paymentIntentId) await cancelPaymentIntent(order.paymentIntentId);
+  await releaseOrder(order.id);
+}
+
 /** Cancels an unpaid order and puts its listing back on sale. */
 export async function releaseOrder(orderId: number) {
   await prisma.$transaction(async (tx) => {
