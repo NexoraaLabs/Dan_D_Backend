@@ -28,10 +28,12 @@ function takeScanSlot(userId: number) {
 
 const DEALER_FIELDS = { id: true, name: true, address: true, closedAt: true } as const;
 
-async function assertDealerExists(dealerId: number | null | undefined) {
-  if (dealerId == null) return;
-  const dealer = await prisma.dealer.findUnique({ where: { id: dealerId }, select: { id: true } });
+/** The dealership's name, which is also the chip's title (client, Dec 2026). */
+async function dealerName(dealerId: number | null | undefined) {
+  if (dealerId == null) return undefined;
+  const dealer = await prisma.dealer.findUnique({ where: { id: dealerId }, select: { name: true } });
   if (!dealer) throw badRequest("That dealership doesn't exist");
+  return dealer.name;
 }
 
 const scanSchema = z.object({ imageUrl: z.string().url() });
@@ -120,7 +122,8 @@ itemsRouter.get(
 );
 
 const createSchema = z.object({
-  title: z.string().min(1),
+  // Optional: a chip with a dealer is titled with the dealer's name.
+  title: z.string().trim().min(1).optional(),
   description: z.string().optional(),
   status: z.nativeEnum(ItemStatus).default("HAVE"),
   rarity: z.nativeEnum(Rarity).optional(),
@@ -142,12 +145,12 @@ itemsRouter.post(
   asyncHandler(async (req, res) => {
     const input = createSchema.parse(req.body);
     await assertCanAddItem(req.userId!);
-    await assertDealerExists(input.dealerId);
+    const dealer = await dealerName(input.dealerId);
 
     const item = await prisma.item.create({
       data: {
         ownerId: req.userId!,
-        title: input.title,
+        title: dealer ?? input.title ?? input.brand ?? "Chip",
         description: input.description,
         status: input.status,
         rarity: input.rarity,
@@ -176,10 +179,10 @@ itemsRouter.patch(
     const existing = await prisma.item.findUnique({ where: { id: Number(req.params.id) } });
     if (!existing) throw notFound("Item not found");
     if (existing.ownerId !== req.userId) throw forbidden();
-    await assertDealerExists(input.dealerId);
+    const dealer = await dealerName(input.dealerId);
     const item = await prisma.item.update({
       where: { id: existing.id },
-      data: input,
+      data: { ...input, ...(dealer ? { title: dealer } : {}) },
       include: { images: true, dealer: { select: DEALER_FIELDS } },
     });
     res.json(item);
