@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/prisma";
 import { env } from "../../config/env";
 import { HttpError, badRequest, forbidden, notFound } from "../../utils/httpError";
-import { cancelPaymentIntent, createPaymentIntent, refundPayment, stripeEnabled, transferToSeller } from "../../utils/stripe";
+import { cancelPaymentIntent, createPaymentIntent, getPaymentIntent, refundPayment, stripeEnabled, transferToSeller } from "../../utils/stripe";
 import { recordAudit } from "../admin/admin.shared";
 import { syncPayoutAccount } from "../payouts/payouts.service";
 import { createNotification } from "../notifications/notifications.service";
@@ -158,6 +158,23 @@ export async function markOrderPaid(paymentIntentId: string, chargeId?: string |
   });
 }
 
+/**
+ * An unpaid order the buyer may have paid for already: ask Stripe instead of waiting for the
+ * webhook (late, failed, or unreachable in local testing). Safe to call on every read.
+ */
+export async function syncOrderPayment(order: { status: string; paymentIntentId: string | null }) {
+  if (order.status !== "PENDING" || !order.paymentIntentId || !stripeEnabled()) return false;
+  try {
+    const intent = await getPaymentIntent(order.paymentIntentId);
+    if (intent.status !== "succeeded") return false;
+    await markOrderPaid(intent.id, intent.latest_charge);
+    return true;
+  } catch (err) {
+    console.error("[orders] payment sync failed", err);
+    return false;
+  }
+}
+
 export async function failOrderPayment(paymentIntentId: string) {
   const order = await prisma.order.findUnique({ where: { paymentIntentId } });
   if (order) await releaseOrder(order.id);
@@ -167,10 +184,12 @@ export async function failOrderPayment(paymentIntentId: string) {
 export async function expireUnpaidOrders(now = new Date()) {
   const stale = await prisma.order.findMany({
     where: { status: "PENDING", paymentIntentId: { not: null }, createdAt: { lte: new Date(now.getTime() - PAYMENT_WINDOW_MS) } },
-    select: { id: true, paymentIntentId: true },
+    select: { id: true, status: true, paymentIntentId: true },
   });
   for (const order of stale) {
     try {
+      // Paid but the webhook never came: keep the order.
+      if (await syncOrderPayment(order)) continue;
       // Cancel first so a late payment can't land on a released listing.
       await cancelPaymentIntent(order.paymentIntentId!);
       await releaseOrder(order.id);

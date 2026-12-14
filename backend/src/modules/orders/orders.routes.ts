@@ -34,6 +34,10 @@ ordersRouter.get(
     });
     if (!order) throw notFound("Order not found");
     if (order.buyerId !== req.userId && order.sellerId !== req.userId) throw forbidden();
+    if (await ordersService.syncOrderPayment(order)) {
+      const paid = await prisma.order.findUniqueOrThrow({ where: { id: order.id } });
+      return res.json({ ...order, status: paid.status, payoutStatus: paid.payoutStatus, chargeId: paid.chargeId });
+    }
     res.json(order);
   })
 );

@@ -58,6 +58,10 @@ export function createPaymentIntent(input: { amountCents: number; orderId: numbe
   );
 }
 
+export function getPaymentIntent(id: string) {
+  return call<PaymentIntent>("GET", `/payment_intents/${id}`);
+}
+
 export function cancelPaymentIntent(id: string) {
   return call<PaymentIntent>("POST", `/payment_intents/${id}/cancel`);
 }
