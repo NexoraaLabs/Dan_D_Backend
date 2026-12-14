@@ -1,0 +1,157 @@
+import crypto from "crypto";
+import { env } from "../config/env";
+import { HttpError } from "./httpError";
+
+export const stripeEnabled = () => Boolean(env.stripeSecretKey);
+
+type PaymentIntent = {
+  id: string;
+  client_secret: string;
+  status: string;
+  latest_charge: string | null;
+  metadata: Record<string, string>;
+};
+
+// Stripe's REST API takes form-encoded bodies with bracketed keys for nested
+// objects, e.g. metadata[orderId]=12.
+function form(params: Record<string, string | number | Record<string, string | number>>) {
+  const body = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === "object") {
+      for (const [k, v] of Object.entries(value)) body.append(`${key}[${k}]`, String(v));
+    } else {
+      body.append(key, String(value));
+    }
+  }
+  return body;
+}
+
+async function call<T>(method: "GET" | "POST", path: string, params?: Parameters<typeof form>[0], idempotencyKey?: string): Promise<T> {
+  const headers: Record<string, string> = { Authorization: `Bearer ${env.stripeSecretKey}` };
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  const res = await fetch(`https://api.stripe.com/v1${path}`, {
+    method,
+    headers,
+    body: params ? form(params) : undefined,
+    signal: AbortSignal.timeout(15_000),
+  });
+  const data = (await res.json()) as T & { error?: { message?: string } };
+  if (!res.ok) {
+    console.error(`[stripe] ${method} ${path} -> ${res.status}`, data.error);
+    throw new HttpError(502, "Payment provider error. Try again.");
+  }
+  return data;
+}
+
+export function createPaymentIntent(input: { amountCents: number; orderId: number; buyerId: number }) {
+  return call<PaymentIntent>(
+    "POST",
+    "/payment_intents",
+    {
+      amount: input.amountCents,
+      currency: "usd",
+      "automatic_payment_methods[enabled]": "true",
+      metadata: { orderId: input.orderId, buyerId: input.buyerId },
+    },
+    // Retrying the same checkout must not create a second charge.
+    `order-${input.orderId}`
+  );
+}
+
+export function cancelPaymentIntent(id: string) {
+  return call<PaymentIntent>("POST", `/payment_intents/${id}/cancel`);
+}
+
+export function refundPayment(input: { paymentIntentId: string; orderId: number }) {
+  return call<{ id: string; status: string }>(
+    "POST",
+    "/refunds",
+    { payment_intent: input.paymentIntentId, metadata: { orderId: input.orderId } },
+    `refund-order-${input.orderId}`
+  );
+}
+
+// --- Connect: sellers get paid through Express accounts ---------------------
+
+export type ConnectAccount = { id: string; payouts_enabled: boolean; details_submitted: boolean };
+
+export function createConnectAccount(input: { userId: number; email: string; country: "US" | "CA" }) {
+  return call<ConnectAccount>(
+    "POST",
+    "/accounts",
+    {
+      type: "express",
+      country: input.country,
+      email: input.email,
+      "capabilities[transfers][requested]": "true",
+      // A Canadian seller is paid by a US platform, which Stripe only allows
+      // under the recipient agreement (no card payments on their account).
+      ...(input.country === "CA" ? { "tos_acceptance[service_agreement]": "recipient" } : {}),
+      metadata: { userId: input.userId },
+    },
+    `connect-account-${input.userId}`
+  );
+}
+
+export function getConnectAccount(id: string) {
+  return call<ConnectAccount>("GET", `/accounts/${id}`);
+}
+
+/** One-time URL to Stripe's hosted payout setup. Expires after a few minutes. */
+export async function createOnboardingLink(accountId: string, returnUrl: string, refreshUrl: string) {
+  const link = await call<{ url: string }>("POST", "/account_links", {
+    account: accountId,
+    type: "account_onboarding",
+    return_url: returnUrl,
+    refresh_url: refreshUrl,
+  });
+  return link.url;
+}
+
+/** Express dashboard link where a seller sees their payouts and bank details. */
+export async function createDashboardLink(accountId: string) {
+  const link = await call<{ url: string }>("POST", `/accounts/${accountId}/login_links`);
+  return link.url;
+}
+
+/** Sends an order's money from DanD's balance to the seller's Stripe account. */
+export function transferToSeller(input: { orderId: number; amountCents: number; accountId: string; chargeId?: string | null }) {
+  return call<{ id: string }>(
+    "POST",
+    "/transfers",
+    {
+      amount: input.amountCents,
+      currency: "usd",
+      destination: input.accountId,
+      transfer_group: `order-${input.orderId}`,
+      ...(input.chargeId ? { source_transaction: input.chargeId } : {}),
+      metadata: { orderId: input.orderId },
+    },
+    // A double click or a retry must never pay the seller twice.
+    `transfer-order-${input.orderId}`
+  );
+}
+
+export type StripeEvent = { id: string; type: string; data: { object: PaymentIntent } };
+
+/** Checks the Stripe-Signature header against the raw body (5 minute tolerance). */
+export function verifyWebhook(rawBody: Buffer, header: string | undefined): StripeEvent {
+  const secrets = [env.stripeWebhookSecret, env.stripeConnectWebhookSecret].filter((s): s is string => Boolean(s));
+  if (secrets.length === 0 || !header) throw new HttpError(400, "Missing webhook signature");
+
+  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=") as [string, string]));
+  const signatures = header
+    .split(",")
+    .filter((p) => p.startsWith("v1="))
+    .map((p) => p.slice(3));
+  const timestamp = Number(parts.t);
+  if (!timestamp || Math.abs(Date.now() / 1000 - timestamp) > 300) throw new HttpError(400, "Stale webhook");
+
+  const payload = `${parts.t}.${rawBody.toString("utf8")}`;
+  const ok = secrets.some((secret) => {
+    const expected = crypto.createHmac("sha256", secret).update(payload).digest("hex");
+    return signatures.some((sig) => sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected)));
+  });
+  if (!ok) throw new HttpError(400, "Bad webhook signature");
+  return JSON.parse(rawBody.toString("utf8")) as StripeEvent;
+}

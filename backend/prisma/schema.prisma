@@ -73,6 +73,11 @@ model User {
   // defaults live in users/preferences.ts so new keys don't need a migration.
   preferences     Json?
 
+  // Stripe Connect Express account that receives this user's sales. Payouts
+  // stay off until Stripe has the seller's bank and ID details.
+  stripeAccountId      String?  @unique
+  stripePayoutsEnabled Boolean  @default(false)
+
   isAdmin             Boolean       @default(false)
   status              AccountStatus @default(ACTIVE)
   // End of a timed suspension; the account reopens on its own after this. Null = until an admin restores it.
@@ -489,6 +494,17 @@ model PaymentMethod {
   @@map("payment_methods")
 }
 
+// Where the seller's money is. HELD: paid, waiting for delivery. READY: the
+// buyer confirmed (or the confirm window ran out), an admin may release it.
+// RELEASED: transferred to the seller's Stripe account. REFUNDED: given back.
+enum PayoutStatus {
+  NONE
+  HELD
+  READY
+  RELEASED
+  REFUNDED
+}
+
 enum OrderStatus {
   PENDING
   PAID
@@ -512,11 +528,23 @@ model Order {
   paymentMethodId   Int?
   paymentMethod     PaymentMethod?     @relation(fields: [paymentMethodId], references: [id])
   trackingNumber    String?
+  // Stripe PaymentIntent; null for orders paid through the dev stub.
+  paymentIntentId   String?            @unique
+  // The charge behind the PaymentIntent. Transfers are tied to it, so a release
+  // works before the funds have settled.
+  chargeId          String?
+  payoutStatus      PayoutStatus       @default(NONE)
+  transferId        String?            @unique
+  shippedAt         DateTime?
+  deliveredAt       DateTime?
+  releasedAt        DateTime?
+  releasedById      Int?
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
 
   items OrderItem[]
 
+  @@index([payoutStatus])
   @@map("orders")
 }
 

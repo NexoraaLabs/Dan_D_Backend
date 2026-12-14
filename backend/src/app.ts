@@ -38,6 +38,9 @@ import { adminPromotionsRouter } from "./modules/admin/admin.promotions.routes";
 import { adminCheckInsRouter, adminDealersRouter, adminOfficialChipsRouter, adminPointsRouter } from "./modules/admin/admin.rewards.routes";
 import { adminCollectionsRouter } from "./modules/admin/admin.collections.routes";
 import { leaderboardRouter, officialChipsRouter, walletRouter } from "./modules/rewards/rewards.routes";
+import { stripeWebhookRouter } from "./modules/orders/stripe-webhook.routes";
+import { payoutsRouter } from "./modules/payouts/payouts.routes";
+import { adminPayoutsRouter } from "./modules/admin/admin.payouts.routes";
 import { requireAdmin } from "./middleware/auth";
 import { errorHandler, notFoundHandler } from "./middleware/error";
 
@@ -48,6 +51,7 @@ export function createApp() {
   app.set("trust proxy", 1);
   app.use(helmet());
   app.use(cors());
+  app.use("/api/webhooks/stripe", stripeWebhookRouter);
   app.use(express.json());
   app.use(cookieParser());
   if (process.env.NODE_ENV !== "test") {
@@ -103,6 +107,7 @@ export function createApp() {
   app.use("/api/blocks", blocksRouter);
   app.use("/api/reports", reportsRouter);
   app.use("/api/wallet", walletRouter);
+  app.use("/api/payouts", payoutsRouter);
   app.use("/api/leaderboard", leaderboardRouter);
   app.use("/api/official-chips", officialChipsRouter);
 
@@ -120,6 +125,7 @@ export function createApp() {
   app.use("/api/admin/official-chips", adminOfficialChipsRouter);
   app.use("/api/admin/check-ins", adminCheckInsRouter);
   app.use("/api/admin/points", adminPointsRouter);
+  app.use("/api/admin/payouts", adminPayoutsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

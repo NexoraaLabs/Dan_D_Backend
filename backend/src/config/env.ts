@@ -46,4 +46,17 @@ export const env = {
   // Push notifications (Firebase Cloud Messaging, Android + iOS + web): the Firebase service
   // account key JSON (Project settings -> Service accounts -> Generate new private key), on one line.
   firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON,
+
+  // Card payments for chips bought from other users (physical goods, so Stripe is
+  // allowed inside the iOS/Android apps). Without the key, checkout is a stub.
+  stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+  // Signing secret of the webhook endpoint pointed at /api/webhooks/stripe.
+  stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
+  // Signing secret of the second endpoint, for Connect (seller account) events.
+  stripeConnectWebhookSecret: process.env.STRIPE_CONNECT_WEBHOOK_SECRET,
+  // Website origin Stripe sends sellers back to after payout setup,
+  // e.g. https://dandcollection.com (pages /payouts/return and /payouts/refresh).
+  webAppUrl: (process.env.WEB_APP_URL ?? "https://dan-d-collection-webaap-and-admin-3.vercel.app").replace(/\/$/, ""),
+  // Days after shipping before an order counts as received if the buyer never confirms.
+  autoConfirmDays: Number(process.env.ORDER_AUTO_CONFIRM_DAYS ?? 14),
 };

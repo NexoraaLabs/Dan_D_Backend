@@ -1,19 +1,33 @@
 import { prisma } from "../../config/prisma";
-import { badRequest, forbidden, notFound } from "../../utils/httpError";
+import { env } from "../../config/env";
+import { HttpError, badRequest, forbidden, notFound } from "../../utils/httpError";
+import { cancelPaymentIntent, createPaymentIntent, refundPayment, stripeEnabled, transferToSeller } from "../../utils/stripe";
+import { recordAudit } from "../admin/admin.shared";
+import { syncPayoutAccount } from "../payouts/payouts.service";
 import { createNotification } from "../notifications/notifications.service";
 import { assertNotBlocked } from "../blocks/blocks";
 
+// Unpaid Stripe orders hold the listing this long before it goes back on sale.
+export const PAYMENT_WINDOW_MS = 30 * 60 * 1000;
+
 // Screens: Shipping -> Payment - Checkout -> Order Placed -> Track Order
-// NOTE: payment capture is stubbed. Wiring a real charge means picking a
-// processor (Stripe for card-on-file marketplace purchases; Apple/Google IAP
-// only applies to the subscription plans, not marketplace goods) and calling
-// out to it here before marking the order PAID.
+//
+// With STRIPE_SECRET_KEY set, checkout creates a PENDING order, reserves the
+// listing and returns a PaymentIntent client secret for the app's payment
+// sheet. The Stripe webhook then marks the order PAID (or releases the
+// listing). Without it, checkout is stubbed and the order is PAID at once.
 export async function checkout(input: {
   buyerId: number;
   listingId: number;
   shippingAddressId?: number;
   paymentMethodId?: number;
 }) {
+  if (stripeEnabled()) return checkoutWithStripe(input);
+  // The stub hands out chips for free, so it only runs outside production.
+  if (process.env.NODE_ENV === "production") {
+    throw new HttpError(503, "Card payments aren't available yet.", { code: "PAYMENTS_UNAVAILABLE" });
+  }
+
   return prisma.$transaction(async (tx) => {
     const listing = await tx.marketplaceListing.findUnique({ where: { id: input.listingId }, include: { item: true } });
     if (!listing) throw notFound("Listing not found");
@@ -32,6 +46,7 @@ export async function checkout(input: {
         shippingAddressId: input.shippingAddressId,
         paymentMethodId: input.paymentMethodId,
         status: "PAID", // stubbed: treat checkout as immediately paid in dev
+        payoutStatus: "HELD",
         items: { create: [{ itemId: listing.itemId, priceCents: listing.priceCents }] },
       },
       include: { items: true },
@@ -50,33 +65,264 @@ export async function checkout(input: {
   });
 }
 
-const ORDER_STATUS_FLOW: Record<string, string[]> = {
-  PAID: ["SHIPPED", "CANCELLED"],
-  SHIPPED: ["DELIVERED"],
-};
+async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
+  const order = await prisma.$transaction(async (tx) => {
+    const listing = await tx.marketplaceListing.findUnique({ where: { id: input.listingId } });
+    if (!listing) throw notFound("Listing not found");
+    if (listing.listingType === "AUCTION") throw badRequest("Auction items are settled via the auction winner flow, not direct checkout");
+    if (listing.sellerId === input.buyerId) throw badRequest("Can't buy your own listing");
+    if (!listing.priceCents) throw badRequest("Listing has no price");
+    await assertNotBlocked(input.buyerId, listing.sellerId, tx);
 
-// Screen: Track Order (2/3/4)
-export async function advanceOrderStatus(orderId: number, sellerId: number, nextStatus: "SHIPPED" | "DELIVERED" | "CANCELLED", trackingNumber?: string) {
-  const order = await prisma.order.findUnique({ where: { id: orderId } });
-  if (!order) throw notFound("Order not found");
-  if (order.sellerId !== sellerId) throw forbidden("Only the seller can update order status");
+    // A physical chip has to be posted somewhere.
+    if (!input.shippingAddressId) throw badRequest("Choose a shipping address");
+    const address = await tx.shippingAddress.findUnique({ where: { id: input.shippingAddressId } });
+    if (!address || address.userId !== input.buyerId) throw badRequest("Choose a shipping address");
 
-  const allowedNext = ORDER_STATUS_FLOW[order.status] ?? [];
-  if (!allowedNext.includes(nextStatus)) {
-    throw badRequest(`Can't move order from ${order.status} to ${nextStatus}`);
-  }
+    // Conditional update so two buyers can't reserve the same listing.
+    const reserved = await tx.marketplaceListing.updateMany({
+      where: { id: listing.id, status: "ACTIVE" },
+      data: { status: "SOLD" },
+    });
+    if (reserved.count === 0) throw badRequest("Listing is not available for purchase");
 
-  const updated = await prisma.order.update({
-    where: { id: orderId },
-    data: { status: nextStatus, trackingNumber: trackingNumber ?? order.trackingNumber },
+    return tx.order.create({
+      data: {
+        listingId: listing.id,
+        buyerId: input.buyerId,
+        sellerId: listing.sellerId,
+        totalCents: listing.priceCents,
+        shippingAddressId: input.shippingAddressId,
+        paymentMethodId: input.paymentMethodId,
+        status: "PENDING",
+        items: { create: [{ itemId: listing.itemId, priceCents: listing.priceCents }] },
+      },
+      include: { items: true },
+    });
   });
 
+  try {
+    const intent = await createPaymentIntent({ amountCents: order.totalCents, orderId: order.id, buyerId: input.buyerId });
+    const saved = await prisma.order.update({
+      where: { id: order.id },
+      data: { paymentIntentId: intent.id },
+      include: { items: true },
+    });
+    return { ...saved, payment: { provider: "stripe", clientSecret: intent.client_secret } };
+  } catch (err) {
+    await releaseOrder(order.id);
+    throw err;
+  }
+}
+
+/** Cancels an unpaid order and puts its listing back on sale. */
+export async function releaseOrder(orderId: number) {
+  await prisma.$transaction(async (tx) => {
+    const cancelled = await tx.order.updateMany({ where: { id: orderId, status: "PENDING" }, data: { status: "CANCELLED" } });
+    if (cancelled.count === 0) return;
+    const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
+    await tx.marketplaceListing.updateMany({ where: { id: order.listingId, status: "SOLD" }, data: { status: "ACTIVE" } });
+  });
+}
+
+// Stripe webhook outcomes. Both are idempotent: Stripe retries deliveries.
+export async function markOrderPaid(paymentIntentId: string, chargeId?: string | null) {
+  const order = await prisma.order.findUnique({ where: { paymentIntentId } });
+  if (!order || order.status !== "PENDING") return;
+  await prisma.order.update({
+    where: { id: order.id },
+    data: { status: "PAID", payoutStatus: "HELD", chargeId: chargeId ?? undefined },
+  });
+  await createNotification(prisma, {
+    userId: order.sellerId,
+    type: "order_placed",
+    title: "Your item sold!",
+    data: { orderId: order.id },
+  });
+}
+
+export async function failOrderPayment(paymentIntentId: string) {
+  const order = await prisma.order.findUnique({ where: { paymentIntentId } });
+  if (order) await releaseOrder(order.id);
+}
+
+/** Scheduler: give up on orders the buyer never paid for. */
+export async function expireUnpaidOrders(now = new Date()) {
+  const stale = await prisma.order.findMany({
+    where: { status: "PENDING", paymentIntentId: { not: null }, createdAt: { lte: new Date(now.getTime() - PAYMENT_WINDOW_MS) } },
+    select: { id: true, paymentIntentId: true },
+  });
+  for (const order of stale) {
+    try {
+      // Cancel first so a late payment can't land on a released listing.
+      await cancelPaymentIntent(order.paymentIntentId!);
+      await releaseOrder(order.id);
+    } catch (err) {
+      console.error(`[scheduler] failed to expire order ${order.id}`, err);
+    }
+  }
+}
+
+// Screen: Track Order (2/3/4).
+// Seller: PAID -> SHIPPED (with tracking), or PAID -> CANCELLED (buyer refunded).
+// Buyer:  SHIPPED -> DELIVERED ("I received it"), which lets an admin release the money.
+export async function advanceOrderStatus(
+  orderId: number,
+  userId: number,
+  nextStatus: "SHIPPED" | "DELIVERED" | "CANCELLED",
+  trackingNumber?: string
+) {
+  const order = await prisma.order.findUnique({ where: { id: orderId } });
+  if (!order) throw notFound("Order not found");
+
+  if (nextStatus === "DELIVERED") {
+    if (order.buyerId !== userId) throw forbidden("Only the buyer can confirm the chip arrived");
+    if (order.status !== "SHIPPED") throw badRequest(`Can't move order from ${order.status} to DELIVERED`);
+    await confirmDelivered(orderId);
+    return prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+  }
+
+  if (order.sellerId !== userId) throw forbidden("Only the seller can update order status");
+  if (order.status !== "PAID") throw badRequest(`Can't move order from ${order.status} to ${nextStatus}`);
+
+  if (nextStatus === "CANCELLED") return cancelPaidOrder(order);
+
+  const shipped = await prisma.order.updateMany({
+    where: { id: orderId, status: "PAID" },
+    data: { status: "SHIPPED", shippedAt: new Date(), trackingNumber: trackingNumber ?? order.trackingNumber },
+  });
+  if (shipped.count === 0) throw badRequest("Order was updated by someone else. Refresh and try again.");
   await createNotification(prisma, {
     userId: order.buyerId,
     type: "order_status",
-    title: `Order ${nextStatus.toLowerCase()}`,
+    title: "Your chip is on its way",
+    body: trackingNumber ? `Tracking number: ${trackingNumber}` : undefined,
     data: { orderId },
   });
+  return prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+}
 
-  return updated;
+async function cancelPaidOrder(order: { id: number; buyerId: number; paymentIntentId: string | null }) {
+  // Refund before touching the order: if Stripe fails, nothing changes and the seller can retry.
+  if (order.paymentIntentId) await refundPayment({ paymentIntentId: order.paymentIntentId, orderId: order.id });
+  await prisma.order.updateMany({
+    where: { id: order.id, status: "PAID" },
+    data: { status: "CANCELLED", payoutStatus: order.paymentIntentId ? "REFUNDED" : "NONE" },
+  });
+  await createNotification(prisma, {
+    userId: order.buyerId,
+    type: "order_status",
+    title: "Order cancelled",
+    body: order.paymentIntentId ? "The seller cancelled. Your payment has been refunded." : "The seller cancelled the order.",
+    data: { orderId: order.id },
+  });
+  return prisma.order.findUniqueOrThrow({ where: { id: order.id } });
+}
+
+/** Buyer has the chip (or the confirm window ran out): the seller's money may now be released. */
+export async function confirmDelivered(orderId: number, auto = false) {
+  const done = await prisma.order.updateMany({
+    where: { id: orderId, status: "SHIPPED" },
+    data: { status: "DELIVERED", deliveredAt: new Date() },
+  });
+  if (done.count === 0) return;
+  await prisma.order.updateMany({ where: { id: orderId, payoutStatus: "HELD" }, data: { payoutStatus: "READY" } });
+
+  const order = await prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+  await createNotification(prisma, {
+    userId: order.sellerId,
+    type: "order_status",
+    title: auto ? "Order completed" : "The buyer received your chip",
+    body: "Your payment will be released to your payout account shortly.",
+    data: { orderId },
+  });
+}
+
+/** Scheduler: buyers who never tap "Received" don't hold the seller's money forever. */
+export async function autoConfirmShippedOrders(now = new Date()) {
+  const cutoff = new Date(now.getTime() - env.autoConfirmDays * 24 * 60 * 60 * 1000);
+  const due = await prisma.order.findMany({
+    where: { status: "SHIPPED", shippedAt: { lte: cutoff } },
+    select: { id: true },
+  });
+  for (const order of due) await confirmDelivered(order.id, true);
+}
+
+// --- Seller payouts (admin releases the money) ------------------------------
+
+/** Admin: send a confirmed order's money to the seller's Stripe account. */
+export async function releasePayout(orderId: number, adminId: number) {
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: { seller: { select: { id: true, stripeAccountId: true, stripePayoutsEnabled: true } } },
+  });
+  if (!order) throw notFound("Order not found");
+  if (order.payoutStatus !== "READY") throw badRequest(`This order's payout is ${order.payoutStatus}, not ready to release`);
+  if (!stripeEnabled()) throw new HttpError(503, "Stripe isn't configured");
+
+  const accountId = order.seller.stripeAccountId;
+  if (!accountId) throw badRequest("The seller hasn't set up payouts yet. They can do it from Wallet -> Get paid.");
+  if (!order.seller.stripePayoutsEnabled) {
+    const fresh = await syncPayoutAccount(order.sellerId);
+    if (!fresh.payoutsEnabled) throw badRequest("The seller's payout setup isn't finished in Stripe yet.");
+  }
+
+  const transfer = await transferToSeller({ orderId, amountCents: order.totalCents, accountId, chargeId: order.chargeId });
+  await prisma.$transaction(async (tx) => {
+    await tx.order.updateMany({
+      where: { id: orderId, payoutStatus: "READY" },
+      data: { payoutStatus: "RELEASED", transferId: transfer.id, releasedAt: new Date(), releasedById: adminId },
+    });
+    await recordAudit(tx, { actorId: adminId, action: "payout.release", targetType: "order", targetId: orderId, data: { transferId: transfer.id } });
+  });
+  await notifyPaid(order.sellerId, orderId, order.totalCents);
+  return prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+}
+
+/** Admin: the transfer was made by hand in the Stripe dashboard; record it here. */
+export async function markPayoutReleased(orderId: number, adminId: number, transferId: string) {
+  const order = await prisma.order.findUnique({ where: { id: orderId } });
+  if (!order) throw notFound("Order not found");
+  if (order.payoutStatus !== "READY" && order.payoutStatus !== "HELD") {
+    throw badRequest(`This order's payout is ${order.payoutStatus}`);
+  }
+  await prisma.$transaction(async (tx) => {
+    await tx.order.update({
+      where: { id: orderId },
+      data: { payoutStatus: "RELEASED", transferId, releasedAt: new Date(), releasedById: adminId },
+    });
+    await recordAudit(tx, { actorId: adminId, action: "payout.mark_released", targetType: "order", targetId: orderId, data: { transferId } });
+  });
+  await notifyPaid(order.sellerId, orderId, order.totalCents);
+  return prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+}
+
+function notifyPaid(sellerId: number, orderId: number, cents: number) {
+  return createNotification(prisma, {
+    userId: sellerId,
+    type: "payout_released",
+    title: "You've been paid",
+    body: `$${(cents / 100).toFixed(2)} was sent to your payout account. Your bank usually shows it in 2-7 days.`,
+    data: { orderId },
+  });
+}
+
+/** Wallet: a seller's sales money, separate from points. */
+export async function sellerBalance(userId: number) {
+  const groups = await prisma.order.groupBy({
+    by: ["payoutStatus"],
+    where: { sellerId: userId, payoutStatus: { in: ["HELD", "READY", "RELEASED"] } },
+    _sum: { totalCents: true },
+  });
+  const sum = (s: string) => groups.find((g) => g.payoutStatus === s)?._sum.totalCents ?? 0;
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { stripeAccountId: true, stripePayoutsEnabled: true } });
+  return {
+    currency: "usd",
+    // Paid by the buyer, chip not received yet.
+    pendingCents: sum("HELD"),
+    // Received; waiting for DanD to release it.
+    readyCents: sum("READY"),
+    paidOutCents: sum("RELEASED"),
+    payoutAccount: { connected: Boolean(user?.stripeAccountId), payoutsEnabled: Boolean(user?.stripePayoutsEnabled) },
+  };
 }

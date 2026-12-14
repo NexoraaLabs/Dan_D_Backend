@@ -2,6 +2,7 @@ import { prisma } from "../config/prisma";
 import { closeAuction } from "../modules/auctions/auctions.service";
 import { refreshStoreSubscription } from "../modules/subscriptions/iap/iap.service";
 import { purgeDueAccounts } from "../modules/users/account-deletion";
+import { autoConfirmShippedOrders, expireUnpaidOrders } from "../modules/orders/orders.service";
 
 const TICK_MS = 60 * 1000;
 
@@ -25,6 +26,9 @@ export async function runScheduledJobs(now = new Date()) {
       console.error(`[scheduler] failed to close auction ${id}`, err);
     }
   }
+
+  await expireUnpaidOrders(now);
+  await autoConfirmShippedOrders(now);
 
   await prisma.promotion.updateMany({
     where: { status: { in: ["ACTIVE", "PAUSED"] }, endsAt: { lte: now } },
