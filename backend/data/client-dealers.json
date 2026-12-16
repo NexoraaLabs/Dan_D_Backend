@@ -26,7 +26,7 @@
   },
   {
     "externalId": "20040",
-    "name": "System.Xml.XmlElement",
+    "name": "Kane's Motor Cycle Shop",
     "address": "914 - 11th Street, S.E., Calgary, AB T2G 3E8, Canada",
     "lat": 51.04205489,
     "lng": -114.0367496,
@@ -266,7 +266,7 @@
   },
   {
     "externalId": "24",
-    "name": "System.Xml.XmlElement",
+    "name": "Chester's Harley-Davidson",
     "address": "922 S. Country Club Drive, Mesa, AZ 85210, USA",
     "lat": 33.39846,
     "lng": -111.840112,
@@ -320,7 +320,7 @@
   },
   {
     "externalId": "104",
-    "name": "System.Xml.XmlElement",
+    "name": "Bobby's Territorial Harley-Davidson",
     "address": "2550 E. Gila Ridge Road, Yuma, AZ 85365, USA",
     "lat": 32.673556,
     "lng": -114.598487,
@@ -461,7 +461,7 @@
   },
   {
     "externalId": "13011",
-    "name": "System.Xml.XmlElement",
+    "name": "Kane's Harley-Davidson",
     "address": "1075 McCurdy Road, Kelowna, BC V1X 2P9, Canada",
     "lat": 49.901164,
     "lng": -119.4078806,
@@ -513,7 +513,7 @@
   },
   {
     "externalId": "203",
-    "name": "System.Xml.XmlElement",
+    "name": "Hall's Harley-Davidson",
     "address": "1501 Mangrove Avenue, Chico, CA 95926, USA",
     "lat": 39.745875,
     "lng": -121.841254,
@@ -603,7 +603,7 @@
   },
   {
     "externalId": "257",
-    "name": "System.Xml.XmlElement",
+    "name": "Mitchell's Modesto Harley-Davidson",
     "address": "500 North Carpenter Road, Modesto, CA 95351, USA",
     "lat": 37.645533,
     "lng": -121.03363,
@@ -693,7 +693,7 @@
   },
   {
     "externalId": "292",
-    "name": "System.Xml.XmlElement",
+    "name": "Laidlaw's Harley-Davidson Sales, Inc.",
     "address": "1919 Puente Avenue, Baldwin Park, CA 91706, USA",
     "lat": 34.069358,
     "lng": -117.963303,
@@ -791,7 +791,7 @@
   },
   {
     "externalId": "339",
-    "name": "System.Xml.XmlElement",
+    "name": "Michael's Harley-Davidson, Inc.",
     "address": "7601 Redwood Drive, Cotati, CA 94931, USA",
     "lat": 38.334583,
     "lng": -122.713594,
@@ -872,7 +872,7 @@
   },
   {
     "externalId": "388",
-    "name": "System.Xml.XmlElement",
+    "name": "Guidera's Harley-Davidson, Inc.",
     "address": "720 W Onstott Rd, Yuba City, CA 95991-3511, USA",
     "lat": 39.133143,
     "lng": -121.635396,
@@ -889,7 +889,7 @@
   },
   {
     "externalId": "389",
-    "name": "System.Xml.XmlElement",
+    "name": "Hutchins' Harley-Davidson",
     "address": "55405 29 Palms Highway, Yucca Valley, CA 92284, USA",
     "lat": 34.117246,
     "lng": -116.453308,
@@ -923,7 +923,7 @@
   },
   {
     "externalId": "2200",
-    "name": "System.Xml.XmlElement",
+    "name": "Warren's Harley-Davidson",
     "address": "333 N. Main Street, Salinas, CA 93901, USA",
     "lat": 36.6827,
     "lng": -121.6536,
@@ -948,8 +948,8 @@
   },
   {
     "externalId": "8103",
-    "name": "System.Xml.XmlElement",
-    "address": "System.Xml.XmlElement, San Francisco, CA 94133, USA",
+    "name": "Fisherman's Wharf",
+    "address": "Fisherman's Wharf, San Francisco, CA 94133, USA",
     "lat": 37.8062085,
     "lng": -122.415655,
     "phone": "415-776-7781"
@@ -1274,7 +1274,7 @@
   },
   {
     "externalId": "525",
-    "name": "System.Xml.XmlElement",
+    "name": "Brothers' Harley-Davidson, Inc.",
     "address": "557 West Main Street, Branford, CT 6405, USA",
     "lat": 41.278982,
     "lng": -72.84218,
@@ -1301,7 +1301,7 @@
   },
   {
     "externalId": "570",
-    "name": "System.Xml.XmlElement",
+    "name": "Fritz's Harley-Davidson",
     "address": "575-579 Pacific Street, Stamford, CT 6902, USA",
     "lat": 41.045361,
     "lng": -73.537426,
@@ -1328,7 +1328,7 @@
   },
   {
     "externalId": "1729",
-    "name": "System.Xml.XmlElement",
+    "name": "Mike's Famous Harley-Davidson, Groton, CT",
     "address": "1416 Gold Star Hwy., Groton, CT 6340, USA",
     "lat": 41.383525,
     "lng": -72.0245,
@@ -1355,7 +1355,7 @@
   },
   {
     "externalId": "622",
-    "name": "System.Xml.XmlElement",
+    "name": "Mike's Famous Harley-Davidson, Inc.",
     "address": "2160 New Castle Avenue, New Castle, DE 19720, USA",
     "lat": 39.694592,
     "lng": -75.555875,
@@ -1364,7 +1364,7 @@
   },
   {
     "externalId": "1628",
-    "name": "System.Xml.XmlElement",
+    "name": "Mike's Famous H-D Shop of Smyrna",
     "address": "450 Stadium Street, Smyrna, DE 19977, USA",
     "lat": 39.280072,
     "lng": -75.590545,
@@ -1372,7 +1372,7 @@
   },
   {
     "externalId": "652",
-    "name": "System.Xml.XmlElement",
+    "name": "Bruce Rossmeyer's Daytona Harley-Davidson",
     "address": "1637 N US Hwy 1, Ormond Beach, FL 32174, USA",
     "lat": 29.215801,
     "lng": -81.020951,
@@ -1381,7 +1381,7 @@
   },
   {
     "externalId": "662",
-    "name": "System.Xml.XmlElement",
+    "name": "Bruce Rossmeyer's Ft. Lauderdale H-D",
     "address": "2871 N Federal Highway, Ft. Lauderdale, FL 33306, USA",
     "lat": 26.1639,
     "lng": -80.115952,
@@ -1408,7 +1408,7 @@
   },
   {
     "externalId": "675",
-    "name": "System.Xml.XmlElement",
+    "name": "Gainesville Harley-Davidson & Buell, Inc.",
     "address": "4125 NW 97 Blvd., Gainesville, FL 32606, USA",
     "lat": 29.690353,
     "lng": -82.450357,
@@ -1444,7 +1444,7 @@
   },
   {
     "externalId": "689",
-    "name": "System.Xml.XmlElement",
+    "name": "Fletcher's Harley-Davidson Sales",
     "address": "17129 U.S. Highway 19 North, Clearwater, FL 33764, USA",
     "lat": 27.927995,
     "lng": -82.730154,
@@ -1453,7 +1453,7 @@
   },
   {
     "externalId": "694",
-    "name": "System.Xml.XmlElement",
+    "name": "Peterson's Harley-Davidson of Miami, L.C.",
     "address": "19400 NW Second Avenue, Miami, FL 33169, USA",
     "lat": 25.952046,
     "lng": -80.205667,
@@ -1507,7 +1507,7 @@
   },
   {
     "externalId": "717",
-    "name": "System.Xml.XmlElement",
+    "name": "Peterson's Harley-Davidson South, L.C.",
     "address": "19825 S. Dixie Hwy., Miami, FL 33157, USA",
     "lat": 25.583664,
     "lng": -80.364682,
@@ -1525,7 +1525,7 @@
   },
   {
     "externalId": "721",
-    "name": "System.Xml.XmlElement",
+    "name": "Jim's Harley-Davidson of St. Petersburg",
     "address": "2805 54th Avenue North, St. Petersburg, FL 33714, USA",
     "lat": 27.821237,
     "lng": -82.671548,
@@ -1534,7 +1534,7 @@
   },
   {
     "externalId": "725",
-    "name": "System.Xml.XmlElement",
+    "name": "Rossiter's Harley-Davidson",
     "address": "330 Cattlemen Road, Sarasota, FL 34232, USA",
     "lat": 27.333689,
     "lng": -82.449453,
@@ -1579,7 +1579,7 @@
   },
   {
     "externalId": "2009",
-    "name": "System.Xml.XmlElement",
+    "name": "Bruce Rossmeyer's Boca Raton Harley-Davidson",
     "address": "5050 Town Center Circle, Boca Raton, FL 33486, USA",
     "lat": 26.36233,
     "lng": -80.12211,
@@ -1587,7 +1587,7 @@
   },
   {
     "externalId": "1978",
-    "name": "System.Xml.XmlElement",
+    "name": "Fletcher's Clearwater Beach Harley-Davidson",
     "address": "389 Mandalay Blvd, Clearwater Beach, FL 33767-2010, USA",
     "lat": 27.979741,
     "lng": -82.82716,
@@ -1652,7 +1652,7 @@
   },
   {
     "externalId": "1923",
-    "name": "System.Xml.XmlElement",
+    "name": "Bruce Rossmeyer's New Smyrna Harley-Davidson",
     "address": "1899 State Road 44, New Smyrna Beach, FL 32168, USA",
     "lat": 29.013894,
     "lng": -80.944549,
@@ -1702,7 +1702,7 @@
   },
   {
     "externalId": "1134",
-    "name": "System.Xml.XmlElement",
+    "name": "Bruce Rossmeyer's Pompano H-D Shop",
     "address": "2900 Center Port Circle, Pompano Beach, FL 33064, USA",
     "lat": 26.2643155,
     "lng": -80.132825,
@@ -1711,7 +1711,7 @@
   },
   {
     "externalId": "8108",
-    "name": "System.Xml.XmlElement",
+    "name": "Jim's on the Beach",
     "address": "6600 Gulf Boulevard, St. Pete Beach, FL 33706, USA",
     "lat": 27.736549,
     "lng": -82.748011,
@@ -1818,7 +1818,7 @@
   },
   {
     "externalId": "767",
-    "name": "System.Xml.XmlElement",
+    "name": "Frazier's Harley-Davidson",
     "address": "4699 Friendship Road, Buford, GA 30519, USA",
     "lat": 34.141431,
     "lng": -83.952069,
@@ -1872,7 +1872,7 @@
   },
   {
     "externalId": "822",
-    "name": "System.Xml.XmlElement",
+    "name": "Earl Small's Harley-Davidson",
     "address": "993 South Cobb Drive, Marietta, GA 30060, USA",
     "lat": 33.928592,
     "lng": -84.550395,
@@ -1960,7 +1960,7 @@
   {
     "externalId": "833",
     "name": "Cycle City, Ltd.",
-    "address": "System.Xml.XmlElement, Honolulu, HI 96819-2003, USA",
+    "address": "600 Pu'uloa Road, Honolulu, HI 96819-2003, USA",
     "lat": 21.335278,
     "lng": -157.901436,
     "phone": "808-831-2600",
@@ -2011,7 +2011,7 @@
   },
   {
     "externalId": "1638",
-    "name": "System.Xml.XmlElement",
+    "name": "Chipp's Harley-Davidson Shop",
     "address": "1301 Southwest Blvd., Osceola, IA 50213, USA",
     "lat": 41.024959,
     "lng": -93.798363,
@@ -2028,7 +2028,7 @@
   },
   {
     "externalId": "1341",
-    "name": "System.Xml.XmlElement",
+    "name": "Ernie's Harley-Davidson",
     "address": "2613 Highway 18E, Algona, IA 50511, USA",
     "lat": 43.083123,
     "lng": -94.205992,
@@ -2037,7 +2037,7 @@
   },
   {
     "externalId": "1348",
-    "name": "System.Xml.XmlElement",
+    "name": "Wiebler's Quad Cities Harley-Davidson",
     "address": "5320 Corporate Park Drive, Davenport, IA 52807, USA",
     "lat": 41.575034,
     "lng": -90.51949,
@@ -2100,7 +2100,7 @@
   },
   {
     "externalId": "1379",
-    "name": "System.Xml.XmlElement",
+    "name": "Walker's Harley-Davidson, Inc.",
     "address": "57408 190th St., Pacific Junction, IA 51561, USA",
     "lat": 41.050513,
     "lng": -95.824273,
@@ -2109,7 +2109,7 @@
   },
   {
     "externalId": "1392",
-    "name": "System.Xml.XmlElement",
+    "name": "Zook's Harley-Davidson",
     "address": "81 NW 49th Place, Des Moines, IA 50313, USA",
     "lat": 41.650537,
     "lng": -93.618473,
@@ -2118,7 +2118,7 @@
   },
   {
     "externalId": "1394",
-    "name": "System.Xml.XmlElement",
+    "name": "Wilwert's Harley-Davidson Sales",
     "address": "145 North Crescent Ridge, Dubuque, IA 52003, USA",
     "lat": 42.492183,
     "lng": -90.733178,
@@ -2145,7 +2145,7 @@
   },
   {
     "externalId": "1440",
-    "name": "System.Xml.XmlElement",
+    "name": "C & C Harley-Davidson",
     "address": "130 East Lincoln, Chariton, IA 50049, USA",
     "lat": 41.003959,
     "lng": -93.291585,
@@ -2163,7 +2163,7 @@
   },
   {
     "externalId": "1534",
-    "name": "System.Xml.XmlElement",
+    "name": "Rooster's Harley-Davidson",
     "address": "1930 North Lewis Road,, Sioux City, IA 51105, USA",
     "lat": 42.509725,
     "lng": -96.373387,
@@ -2243,7 +2243,7 @@
   },
   {
     "externalId": "880",
-    "name": "System.Xml.XmlElement",
+    "name": "Ted's Harley-Davidson of Alton",
     "address": "4103 Humbert Road, Alton, IL 62002, USA",
     "lat": 38.93426,
     "lng": -90.153787,
@@ -2252,7 +2252,7 @@
   },
   {
     "externalId": "903",
-    "name": "System.Xml.XmlElement",
+    "name": "Chuck's Harley-Davidson, Inc.",
     "address": "2027 Ireland Grove Road, Bloomington, IL 61704, USA",
     "lat": 40.459232,
     "lng": -88.96511,
@@ -2342,7 +2342,7 @@
   },
   {
     "externalId": "1025",
-    "name": "System.Xml.XmlElement",
+    "name": "Conrad's Harley-Davidson, Inc.",
     "address": "1541 Riverboat Center Dr., Joliet, IL 60431, USA",
     "lat": 41.495276,
     "lng": -88.16539,
@@ -2351,7 +2351,7 @@
   },
   {
     "externalId": "1034",
-    "name": "System.Xml.XmlElement",
+    "name": "Reiman's Harley-Davidson",
     "address": "623 North Main, Kewanee, IL 61443, USA",
     "lat": 41.249564,
     "lng": -89.924984,
@@ -2360,7 +2360,7 @@
   },
   {
     "externalId": "1052",
-    "name": "System.Xml.XmlElement",
+    "name": "Shreffler's Land of Lincoln H-D, Inc.",
     "address": "291 Cypress Street, Manteno, IL 60950, USA",
     "lat": 41.253684,
     "lng": -87.849705,
@@ -2369,7 +2369,7 @@
   },
   {
     "externalId": "1055",
-    "name": "System.Xml.XmlElement",
+    "name": "Campbell's Harley-Davidson",
     "address": "2400 Williamson County Parkway, Marion, IL 62959, USA",
     "lat": 37.74574,
     "lng": -88.970225,
@@ -2378,7 +2378,7 @@
   },
   {
     "externalId": "1060",
-    "name": "System.Xml.XmlElement",
+    "name": "Dale's Harley-Davidson",
     "address": "205 North 44th Street, Mount Vernon, IL 62864, USA",
     "lat": 38.313872,
     "lng": -88.94875,
@@ -2432,7 +2432,7 @@
   },
   {
     "externalId": "1097",
-    "name": "System.Xml.XmlElement",
+    "name": "Dant's Harley-Davidson",
     "address": "230 Backbone Road East, Princeton, IL 61356, USA",
     "lat": 41.393352,
     "lng": -89.462035,
@@ -2459,7 +2459,7 @@
   },
   {
     "externalId": "1116",
-    "name": "System.Xml.XmlElement",
+    "name": "Hall's Harley-Davidson, Inc.",
     "address": "2301 North Dirksen Pkwy., Springfield, IL 62702, USA",
     "lat": 39.833097,
     "lng": -89.604845,
@@ -2477,7 +2477,7 @@
   },
   {
     "externalId": "1122",
-    "name": "System.Xml.XmlElement",
+    "name": "Andrae's Harley-Davidson, Inc.",
     "address": "2010 North Lincoln Avenue, Urbana, IL 61801, USA",
     "lat": 40.132523,
     "lng": -88.219433,
@@ -2521,8 +2521,8 @@
   },
   {
     "externalId": "1307",
-    "name": "System.Xml.XmlElement",
-    "address": "1607 West Highway 50, System.Xml.XmlElement, IL 62269, USA",
+    "name": "Frieze Harley-Davidson O'Fallon",
+    "address": "1607 West Highway 50, O'Fallon, IL 62269, USA",
     "lat": 38.5924635,
     "lng": -89.95482,
     "phone": "618-622-0045",
@@ -2592,7 +2592,7 @@
   },
   {
     "externalId": "1182",
-    "name": "System.Xml.XmlElement",
+    "name": "Mann's Harley-Davidson",
     "address": "3250 W. Market Place Dr., Edinburgh, IN 46124, USA",
     "lat": 39.311201,
     "lng": -85.9642,
@@ -2619,7 +2619,7 @@
   },
   {
     "externalId": "1210",
-    "name": "System.Xml.XmlElement",
+    "name": "Bud's Harley-Davidson Sales, Inc.",
     "address": "4700 East Morgan Avenue, Evansville, IN 47715, USA",
     "lat": 37.991401,
     "lng": -87.496349,
@@ -2628,7 +2628,7 @@
   },
   {
     "externalId": "1218",
-    "name": "System.Xml.XmlElement",
+    "name": "Jim Bailey's Harley-Davidson",
     "address": "6315 Illinois Road, Fort Wayne, IN 46804, USA",
     "lat": 41.074557,
     "lng": -85.221411,
@@ -2673,7 +2673,7 @@
   },
   {
     "externalId": "1261",
-    "name": "System.Xml.XmlElement",
+    "name": "Stone's Harley-Davidson",
     "address": "6333 E. Steltzer Drive, Marion, IN 46953, USA",
     "lat": 40.553111,
     "lng": -85.553447,
@@ -2700,7 +2700,7 @@
   },
   {
     "externalId": "1309",
-    "name": "System.Xml.XmlElement",
+    "name": "McDaniel's Harley-Davidson, Inc.",
     "address": "1910 Lincoln Way East, South Bend, IN 46613, USA",
     "lat": 41.657519,
     "lng": -86.217628,
@@ -2727,7 +2727,7 @@
   },
   {
     "externalId": "1320",
-    "name": "System.Xml.XmlElement",
+    "name": "Brandt's Harley-Davidson, Inc.",
     "address": "1400 North Cass Street, Wabash, IN 46992, USA",
     "lat": 40.815037,
     "lng": -85.838151,
@@ -2736,7 +2736,7 @@
   },
   {
     "externalId": "1326",
-    "name": "System.Xml.XmlElement",
+    "name": "Kersting's Harley-Davidson",
     "address": "8774 West 700 North, Winamac, IN 46996, USA",
     "lat": 41.157599,
     "lng": -86.772178,
@@ -2745,7 +2745,7 @@
   },
   {
     "externalId": "8221",
-    "name": "System.Xml.XmlElement",
+    "name": "Bud's Harley-Davidson Shop",
     "address": "2124 West Franklin, Evansville, IN 47712, USA",
     "lat": 37.980363,
     "lng": -87.596075,
@@ -2806,7 +2806,7 @@
   },
   {
     "externalId": "1500",
-    "name": "System.Xml.XmlElement",
+    "name": "Doerflers' Harley-Davidson",
     "address": "1100 East 43rd Street, Hays, KS 67601, USA",
     "lat": 38.816101,
     "lng": -99.283415,
@@ -2860,7 +2860,7 @@
   },
   {
     "externalId": "2211",
-    "name": "System.Xml.XmlElement",
+    "name": "Charlie's Harley-Davidson",
     "address": "500 Winchester Ave, Ashland, KY 41101, USA",
     "lat": 38.485442,
     "lng": -82.652652,
@@ -2911,7 +2911,7 @@
   },
   {
     "externalId": "1873",
-    "name": "System.Xml.XmlElement",
+    "name": "Man O' War Harley-Davidson",
     "address": "2073 Bryant Road, Lexington, KY 40509, USA",
     "lat": 38.04932,
     "lng": -84.456322,
@@ -2947,7 +2947,7 @@
   },
   {
     "externalId": "1024",
-    "name": "System.Xml.XmlElement",
+    "name": "Mike Bruno's Bayou Country Harley-Davidson",
     "address": "1740 Martin Luther King Blvd., Houma, LA 70360, USA",
     "lat": 29.614684,
     "lng": -90.755125,
@@ -3042,7 +3042,7 @@
   },
   {
     "externalId": "2147",
-    "name": "System.Xml.XmlElement",
+    "name": "Mike Bruno's Northshore Harley-Davidson",
     "address": "791 West I-10 Service Rd, Slidell, LA 70458, USA",
     "lat": 30.282334,
     "lng": -89.751348,
@@ -3060,7 +3060,7 @@
   },
   {
     "externalId": "1842",
-    "name": "System.Xml.XmlElement",
+    "name": "Aldo's Harley-Davidson",
     "address": "203 South Street, Bernardston, MA 01337, USA",
     "lat": 42.666766,
     "lng": -72.556044,
@@ -3077,7 +3077,7 @@
   },
   {
     "externalId": "1851",
-    "name": "System.Xml.XmlElement",
+    "name": "Kelly's House of Harley-Davidson, Inc.",
     "address": "1 Chelmsford Road, North Billerica, MA 1862, USA",
     "lat": 42.584445,
     "lng": -71.291571,
@@ -3104,7 +3104,7 @@
   },
   {
     "externalId": "2030",
-    "name": "System.Xml.XmlElement",
+    "name": "Ronnie's Harley-Davidson",
     "address": "501 Wahconah Street, Pittsfield, MA 1201, USA",
     "lat": 42.473489,
     "lng": -73.247201,
@@ -3122,7 +3122,7 @@
   },
   {
     "externalId": "2080",
-    "name": "System.Xml.XmlElement",
+    "name": "Tibby's Harley-Davidson Sales, Inc.",
     "address": "227 Berkshire Avenue, Springfield, MA 1109, USA",
     "lat": 42.128427,
     "lng": -72.535408,
@@ -3148,7 +3148,7 @@
   },
   {
     "externalId": "2148",
-    "name": "System.Xml.XmlElement",
+    "name": "Sheldon's Harley-Davidson",
     "address": "914 Southbridge Street, Auburn, MA 1501, USA",
     "lat": 42.175399,
     "lng": -71.875691,
@@ -3251,7 +3251,7 @@
   },
   {
     "externalId": "1804",
-    "name": "System.Xml.XmlElement",
+    "name": "Eisenhauer's Chesapeake Harley-Davidson, Inc.",
     "address": "3938 Conowingo Road, Darlington, MD 21034, USA",
     "lat": 39.646092,
     "lng": -76.250304,
@@ -3323,7 +3323,7 @@
   },
   {
     "externalId": "1725",
-    "name": "System.Xml.XmlElement",
+    "name": "Plourde's Harley-Davidson",
     "address": "11 Laurette Street, Caribou, ME 04736, USA",
     "lat": 46.867719,
     "lng": -68.004384,
@@ -3386,7 +3386,7 @@
   },
   {
     "externalId": "1502",
-    "name": "System.Xml.XmlElement",
+    "name": "Biker Bob's Harley-Davidson Motown",
     "address": "830 Metro Airport 6-2B, Detroit, MI 48242, USA",
     "lat": 42.215617,
     "lng": -83.347016,
@@ -3454,8 +3454,8 @@
   },
   {
     "externalId": "2194",
-    "name": "System.Xml.XmlElement",
-    "address": "System.Xml.XmlElement, Cement City, MI 49233, USA",
+    "name": "Town & Country Sports Center Harley-Davidson",
+    "address": "US 12 & US 127, Cement City, MI 49233, USA",
     "lat": 42.048144,
     "lng": -84.35704,
     "phone": "517-547-3333",
@@ -3463,7 +3463,7 @@
   },
   {
     "externalId": "2229",
-    "name": "System.Xml.XmlElement",
+    "name": "Cummings' Harley-Davidson Sales, Inc.",
     "address": "5350 Davison Road, Burton, MI 48509, USA",
     "lat": 43.033249,
     "lng": -83.60199,
@@ -3472,7 +3472,7 @@
   },
   {
     "externalId": "2232",
-    "name": "System.Xml.XmlElement",
+    "name": "Sandy's Harley-Davidson Sport Center, Inc.",
     "address": "11940 N Maple Island Road, Fremont, MI 49412, USA",
     "lat": 43.462977,
     "lng": -86.039346,
@@ -3517,7 +3517,7 @@
   },
   {
     "externalId": "2286",
-    "name": "System.Xml.XmlElement",
+    "name": "Ray C's Harley-Davidson of Lapeer",
     "address": "1422 Imlay City Road, Lapeer, MI 48446, USA",
     "lat": 43.046591,
     "lng": -83.285764,
@@ -3526,7 +3526,7 @@
   },
   {
     "externalId": "2311",
-    "name": "System.Xml.XmlElement",
+    "name": "C & S Harley-Davidson",
     "address": "4741 East Pickard, Mt. Pleasant, MI 48858, USA",
     "lat": 43.611733,
     "lng": -84.753041,
@@ -3544,7 +3544,7 @@
   },
   {
     "externalId": "2335",
-    "name": "System.Xml.XmlElement",
+    "name": "Gilbert's Harley-Davidson",
     "address": "3350 Lapeer Road, Port Huron, MI 48060, USA",
     "lat": 42.978752,
     "lng": -82.466297,
@@ -3553,7 +3553,7 @@
   },
   {
     "externalId": "2355",
-    "name": "System.Xml.XmlElement",
+    "name": "Hamlin's Harley-Davidson, Inc.",
     "address": "68951 White School Road, Sturgis, MI 49091, USA",
     "lat": 41.796872,
     "lng": -85.447983,
@@ -3562,7 +3562,7 @@
   },
   {
     "externalId": "2357",
-    "name": "System.Xml.XmlElement",
+    "name": "Biker Bob's Harley-Davidson Motown",
     "address": "14100 Telegraph Road, Taylor, MI 48180, USA",
     "lat": 42.204002,
     "lng": -83.268256,
@@ -3598,7 +3598,7 @@
   },
   {
     "externalId": "2369",
-    "name": "System.Xml.XmlElement",
+    "name": "Gildner's Harley-Davidson",
     "address": "2723 South M-76, West Branch, MI 48661, USA",
     "lat": 44.25373,
     "lng": -84.21024,
@@ -3608,14 +3608,14 @@
   {
     "externalId": "2002",
     "name": "Twin Cities Harley-Davidson",
-    "address": "System.Xml.XmlElement, St. Paul, MN 55111, USA",
+    "address": "Int'l Airport, St. Paul, MN 55111, USA",
     "lat": 44.884561,
     "lng": -93.194803,
     "phone": "612-727-2563"
   },
   {
     "externalId": "1959",
-    "name": "System.Xml.XmlElement",
+    "name": "Apol's Harley-Davidson Shop",
     "address": "Highway 23, Raymond, MN 56282, USA",
     "lat": 45.016467,
     "lng": -95.239067,
@@ -3694,7 +3694,7 @@
   },
   {
     "externalId": "2442",
-    "name": "System.Xml.XmlElement",
+    "name": "Apol's Harley-Davidson",
     "address": "1515 42nd Avenue West, Alexandria, MN 56308, USA",
     "lat": 45.848516,
     "lng": -95.395866,
@@ -3784,7 +3784,7 @@
   },
   {
     "externalId": "2530",
-    "name": "System.Xml.XmlElement",
+    "name": "Gail's Harley-Davidson/Buell",
     "address": "5900 East 150 Hwy, Grandview, MO 64030, USA",
     "lat": 38.857564,
     "lng": -94.527142,
@@ -3802,7 +3802,7 @@
   },
   {
     "externalId": "2534",
-    "name": "System.Xml.XmlElement",
+    "name": "Minor's Harley-Davidson",
     "address": "2100 East Outer Road North, Scott City, MO 63780, USA",
     "lat": 37.233062,
     "lng": -89.564416,
@@ -3838,7 +3838,7 @@
   },
   {
     "externalId": "2573",
-    "name": "System.Xml.XmlElement",
+    "name": "Doc's Harley-Davidson",
     "address": "930 South Kirkwood Road, Kirkwood, MO 63122, USA",
     "lat": 38.567563,
     "lng": -90.406523,
@@ -3883,7 +3883,7 @@
   },
   {
     "externalId": "2606",
-    "name": "System.Xml.XmlElement",
+    "name": "Denney's Harley-Davidson",
     "address": "3980 West Sunshine, Springfield, MO 65807, USA",
     "lat": 37.179301,
     "lng": -93.36467,
@@ -3910,7 +3910,7 @@
   },
   {
     "externalId": "2041",
-    "name": "System.Xml.XmlElement",
+    "name": "Bruce Rossmeyer's Southern Thunder H-D",
     "address": "6935 Windchase Drive, Horn Lake, MS 38637, USA",
     "lat": 34.961759,
     "lng": -90.009398,
@@ -4006,7 +4006,7 @@
   },
   {
     "externalId": "70311",
-    "name": "System.Xml.XmlElement",
+    "name": "Eldridge's",
     "address": "1230 Fairville Boulevard, Saint John, NB E2M 5T7, Canada",
     "lat": 45.24436152,
     "lng": -66.11170958,
@@ -4050,7 +4050,7 @@
   },
   {
     "externalId": "1530",
-    "name": "System.Xml.XmlElement",
+    "name": "Shelton's Harley-Davidson of Durham",
     "address": "300 Muldee Street, Durham, NC 27703, USA",
     "lat": 35.996763,
     "lng": -78.862481,
@@ -4103,7 +4103,7 @@
   },
   {
     "externalId": "8204",
-    "name": "System.Xml.XmlElement",
+    "name": "Shelton's Harley-Davidson Mall Shop",
     "address": "1043 Industrial Park Dr., Smithfield, NC 27577, USA",
     "lat": 35.5131775,
     "lng": -78.304696,
@@ -4112,7 +4112,7 @@
   },
   {
     "externalId": "1880",
-    "name": "System.Xml.XmlElement",
+    "name": "J & E Harley-Davidson @ River City Shop",
     "address": "985 Carolina Avenue, Washington, NC 27889, USA",
     "lat": 35.558052,
     "lng": -77.059726,
@@ -4120,7 +4120,7 @@
   },
   {
     "externalId": "3446",
-    "name": "System.Xml.XmlElement",
+    "name": "Cox's Harley-Davidson, Inc.",
     "address": "2795 NC Highway 134, Asheboro, NC 27205, USA",
     "lat": 35.616775,
     "lng": -79.823999,
@@ -4129,7 +4129,7 @@
   },
   {
     "externalId": "3451",
-    "name": "System.Xml.XmlElement",
+    "name": "Davis' Harley-Davidson",
     "address": "2215 Hanford Road, Burlington, NC 27215, USA",
     "lat": 36.062303,
     "lng": -79.433761,
@@ -4165,7 +4165,7 @@
   },
   {
     "externalId": "3486",
-    "name": "System.Xml.XmlElement",
+    "name": "Shelton's Harley-Davidson, Inc.",
     "address": "606 Corporate Drive, Goldsboro, NC 27534, USA",
     "lat": 35.400164,
     "lng": -77.983764,
@@ -4183,8 +4183,8 @@
   },
   {
     "externalId": "3492",
-    "name": "System.Xml.XmlElement",
-    "address": "System.Xml.XmlElement, Winterville, NC 28590, USA",
+    "name": "J & E Harley-Davidson",
+    "address": "2300 Elaines' Way, Winterville, NC 28590, USA",
     "lat": 35.53572,
     "lng": -77.408371,
     "phone": "252-439-1345",
@@ -4255,7 +4255,7 @@
   },
   {
     "externalId": "3565",
-    "name": "System.Xml.XmlElement",
+    "name": "Curly's Harley-Davidson, Inc.",
     "address": "3441 Myer Lee Drive, Winston-Salem, NC 27101, USA",
     "lat": 36.10974,
     "lng": -80.16973,
@@ -4318,7 +4318,7 @@
   },
   {
     "externalId": "3590",
-    "name": "System.Xml.XmlElement",
+    "name": "Fargo Harley-Davidson Sales & Service, Inc.",
     "address": "600 West Main, West Fargo, ND 58078, USA",
     "lat": 46.876539,
     "lng": -96.909306,
@@ -4327,7 +4327,7 @@
   },
   {
     "externalId": "3594",
-    "name": "System.Xml.XmlElement",
+    "name": "Andy's Harley-Davidson",
     "address": "2756 N. Washington St., Grand Forks, ND 58203, USA",
     "lat": 47.948581,
     "lng": -97.068095,
@@ -4380,7 +4380,7 @@
   },
   {
     "externalId": "2706",
-    "name": "System.Xml.XmlElement",
+    "name": "Elworths H-D Sls & Svc Inc",
     "address": "2311 Riverside Blvd, Norfolk, NE 68701, USA",
     "lat": 42.05567,
     "lng": -97.42231,
@@ -4388,7 +4388,7 @@
   },
   {
     "externalId": "2707",
-    "name": "System.Xml.XmlElement",
+    "name": "Budke's Harley Davidson",
     "address": "695 Halligan Drive, North Platte, NE 69101, USA",
     "lat": 41.110555,
     "lng": -100.754868,
@@ -4584,7 +4584,7 @@
   },
   {
     "externalId": "3093",
-    "name": "System.Xml.XmlElement",
+    "name": "Barb's Harley-Davidson",
     "address": "926 Black Horse Pike, W. Collingswood Hts, NJ 08059, USA",
     "lat": 39.889399,
     "lng": -75.089562,
@@ -4619,7 +4619,7 @@
   },
   {
     "externalId": "1610",
-    "name": "System.Xml.XmlElement",
+    "name": "Barnett's Las Cruces Harley-Davidson",
     "address": "2600 Lakeside Drive, Las Cruces, NM 88005, USA",
     "lat": 32.292689,
     "lng": -106.804889,
@@ -4664,7 +4664,7 @@
   },
   {
     "externalId": "70000",
-    "name": "System.Xml.XmlElement",
+    "name": "Ramsay's Cycle & Sport",
     "address": "616 Keltic Drive, Sydney, NS B1L 1B6, Canada",
     "lat": 46.1269,
     "lng": -60.2513,
@@ -4867,7 +4867,7 @@
   },
   {
     "externalId": "3167",
-    "name": "System.Xml.XmlElement",
+    "name": "Sovie's Harley-Davidson",
     "address": "590 Ames Road, Potsdam, NY 13676, USA",
     "lat": 44.630574,
     "lng": -75.085314,
@@ -4875,7 +4875,7 @@
   },
   {
     "externalId": "1520",
-    "name": "System.Xml.XmlElement",
+    "name": "Spitzie's Harley-Davidson of Saratoga Springs",
     "address": "514 Broadway, Saratoga Springs, NY 12866, USA",
     "lat": 43.084566,
     "lng": -73.784149,
@@ -4909,7 +4909,7 @@
   },
   {
     "externalId": "3145",
-    "name": "System.Xml.XmlElement",
+    "name": "Stan's Harley-Davidson, Inc.",
     "address": "4425 West Saile Drive, Batavia, NY 14020, USA",
     "lat": 43.029063,
     "lng": -78.179766,
@@ -4963,8 +4963,8 @@
   },
   {
     "externalId": "3210",
-    "name": "System.Xml.XmlElement",
-    "address": "System.Xml.XmlElement, Geneva, NY 14456, USA",
+    "name": "Geneva Harley-Davidson Sales & Service, Inc.",
+    "address": "1103 Route 5 & 20, Geneva, NY 14456, USA",
     "lat": 42.858954,
     "lng": -77.031898,
     "phone": "315-789-7976",
@@ -4981,7 +4981,7 @@
   },
   {
     "externalId": "3223",
-    "name": "System.Xml.XmlElement",
+    "name": "Van's Harley-Davidson, Inc.",
     "address": "432 S. Main Street, Gloversville, NY 12078, USA",
     "lat": 43.034805,
     "lng": -74.356488,
@@ -5017,7 +5017,7 @@
   },
   {
     "externalId": "3269",
-    "name": "System.Xml.XmlElement",
+    "name": "O'Toole's Harley-Davidson",
     "address": "4 Sullivan Street, Wurtsboro, NY 12790, USA",
     "lat": 41.5717,
     "lng": -74.475621,
@@ -5026,7 +5026,7 @@
   },
   {
     "externalId": "3295",
-    "name": "System.Xml.XmlElement",
+    "name": "Harv's Harley-Davidson, Inc.",
     "address": "3120 Kittering Road, Macedon, NY 14502, USA",
     "lat": 43.120799,
     "lng": -77.371478,
@@ -5035,7 +5035,7 @@
   },
   {
     "externalId": "3315",
-    "name": "System.Xml.XmlElement",
+    "name": "Moroney's Harley-Davidson Sales",
     "address": "833 Union Ave, New Windsor, NY 12553, USA",
     "lat": 41.489366,
     "lng": -74.078143,
@@ -5062,7 +5062,7 @@
   },
   {
     "externalId": "3396",
-    "name": "System.Xml.XmlElement",
+    "name": "Dick's Harley-Davidson Co.",
     "address": "725 Erie Boulevard West, Rome, NY 13440, USA",
     "lat": 43.215667,
     "lng": -75.472834,
@@ -5080,7 +5080,7 @@
   },
   {
     "externalId": "3408",
-    "name": "System.Xml.XmlElement",
+    "name": "Spitzie's Harley-Davidson",
     "address": "1970 Central Ave, Albany, NY 12205, USA",
     "lat": 42.742105,
     "lng": -73.861263,
@@ -5126,7 +5126,7 @@
   {
     "externalId": "3434",
     "name": "Wyoming County Harley-Davidson, Inc.",
-    "address": "System.Xml.XmlElement, Varysburg, NY 14167, USA",
+    "address": "Route 20A & 98, Varysburg, NY 14167, USA",
     "lat": 42.762729,
     "lng": -78.31317,
     "phone": "585-535-7900"
@@ -5214,7 +5214,7 @@
   },
   {
     "externalId": "2022",
-    "name": "System.Xml.XmlElement",
+    "name": "Aces & Eights Harley-Davidson",
     "address": "2383 Kings Center Court, Mason, OH 45040, USA",
     "lat": 39.355496,
     "lng": -84.259515,
@@ -5232,7 +5232,7 @@
   },
   {
     "externalId": "2101",
-    "name": "System.Xml.XmlElement",
+    "name": "Thiel's Wheels Harley-Davidson",
     "address": "350 Tarhe Trail, Upper Sandusky, OH 43351, USA",
     "lat": 40.857233,
     "lng": -83.273191,
@@ -5267,7 +5267,7 @@
   },
   {
     "externalId": "2190",
-    "name": "System.Xml.XmlElement",
+    "name": "S & P Harley-Davidson",
     "address": "1100 Pike Street, Marietta, OH 45750, USA",
     "lat": 39.400104,
     "lng": -81.40877,
@@ -5355,7 +5355,7 @@
   },
   {
     "externalId": "3714",
-    "name": "System.Xml.XmlElement",
+    "name": "F & S Harley-Davidson",
     "address": "7220 North Dixie Drive, Dayton, OH 45414, USA",
     "lat": 39.834453,
     "lng": -84.198253,
@@ -5417,7 +5417,7 @@
   },
   {
     "externalId": "3804",
-    "name": "System.Xml.XmlElement",
+    "name": "Hale's Harley-Davidson",
     "address": "1400 Airport Road, Mansfield, OH 44903, USA",
     "lat": 40.794042,
     "lng": -82.512823,
@@ -5444,7 +5444,7 @@
   },
   {
     "externalId": "3815",
-    "name": "System.Xml.XmlElement",
+    "name": "Jim's Harley-Davidson Sales, Inc.",
     "address": "7172  State Route 707, Mendon, OH 45862, USA",
     "lat": 40.670038,
     "lng": -84.529042,
@@ -5471,7 +5471,7 @@
   },
   {
     "externalId": "3824",
-    "name": "System.Xml.XmlElement",
+    "name": "Harley-Davidson Sales & Service, Inc.",
     "address": "862 American Road, Napoleon, OH 43545, USA",
     "lat": 41.417713,
     "lng": -84.111868,
@@ -5498,7 +5498,7 @@
   },
   {
     "externalId": "3879",
-    "name": "System.Xml.XmlElement",
+    "name": "Fink's Harley-Davidson",
     "address": "2650 Maysville Pike, Zanesville, OH 43701, USA",
     "lat": 39.94939,
     "lng": -82.01761,
@@ -5507,7 +5507,7 @@
   },
   {
     "externalId": "3881",
-    "name": "System.Xml.XmlElement",
+    "name": "Neidengard's Harley-Davidson",
     "address": "284 Canton Road, Wintersville, OH 43953, USA",
     "lat": 40.380335,
     "lng": -80.707068,
@@ -5525,7 +5525,7 @@
   },
   {
     "externalId": "3931",
-    "name": "System.Xml.XmlElement",
+    "name": "C & A Harley-Davidson, Inc.",
     "address": "7610 Commerce Place, Plain City, OH 43064, USA",
     "lat": 40.124317,
     "lng": -83.190526,
@@ -5543,7 +5543,7 @@
   },
   {
     "externalId": "3938",
-    "name": "System.Xml.XmlElement",
+    "name": "Buckminn's Harley-Davidson, Inc.",
     "address": "1213 Cincinnati, Xenia, OH 45385, USA",
     "lat": 39.669288,
     "lng": -83.943981,
@@ -5623,7 +5623,7 @@
   },
   {
     "externalId": "50001",
-    "name": "System.Xml.XmlElement",
+    "name": "Cameron's Motorcycle Sales",
     "address": "R.R.7, Perth, ON K7H 3C9, Canada",
     "lat": 44.898136,
     "lng": -76.413742,
@@ -5631,7 +5631,7 @@
   },
   {
     "externalId": "50003",
-    "name": "System.Xml.XmlElement",
+    "name": "Clare's Cycle & Sports Ltd.",
     "address": "799 Highway 20, Fenwick, ON L0S 1C0, Canada",
     "lat": 43.0438435,
     "lng": -79.361417,
@@ -5640,7 +5640,7 @@
   },
   {
     "externalId": "50011",
-    "name": "System.Xml.XmlElement",
+    "name": "Duke's Harley-Davidson",
     "address": "5 Classic Car Drive, Blenheim, ON N0P 1A0, Canada",
     "lat": 42.383183,
     "lng": -82.0847,
@@ -5675,7 +5675,7 @@
   },
   {
     "externalId": "50040",
-    "name": "System.Xml.XmlElement",
+    "name": "Poole's Cycle",
     "address": "215 Parkdale North, Hamilton, ON L8H 5X4, Canada",
     "lat": 43.24261407,
     "lng": -79.7893683,
@@ -5691,7 +5691,7 @@
   },
   {
     "externalId": "50055",
-    "name": "System.Xml.XmlElement",
+    "name": "Rocky's Harley-Davidson",
     "address": "900 Wilton Grove Road, London, ON N6N 1C7, Canada",
     "lat": 42.92700469,
     "lng": -81.2044947,
@@ -5797,7 +5797,7 @@
   },
   {
     "externalId": "52911",
-    "name": "System.Xml.XmlElement",
+    "name": "Pete's Sales & Service Ltd.",
     "address": "2107 Petawawa Blvd., Pembroke, ON K8A 7G8, Canada",
     "lat": 45.8587,
     "lng": -77.2001,
@@ -5859,7 +5859,7 @@
   },
   {
     "externalId": "4099",
-    "name": "System.Xml.XmlElement",
+    "name": "D & S Harley-Davidson, Inc.",
     "address": "3846 South Pacific Highway, Medford, OR 97501, USA",
     "lat": 42.283393,
     "lng": -122.828102,
@@ -5877,7 +5877,7 @@
   },
   {
     "externalId": "4115",
-    "name": "System.Xml.XmlElement",
+    "name": "Doyle's Harley-Davidson, Inc.",
     "address": "86441 College View, Eugene, OR 97405, USA",
     "lat": 44.012103,
     "lng": -123.021442,
@@ -5886,7 +5886,7 @@
   },
   {
     "externalId": "8158",
-    "name": "System.Xml.XmlElement",
+    "name": "Doyle's Harley-Davidson Shop",
     "address": "2675 NW Edenbower Blvd., Roseburg, OR 97470, USA",
     "lat": 43.24375,
     "lng": -123.36145,
@@ -5904,7 +5904,7 @@
   },
   {
     "externalId": "1363",
-    "name": "System.Xml.XmlElement",
+    "name": "Cerini's National Road Harley-Davidson",
     "address": "69 Romeo Lane, Uniontown, PA 15401, USA",
     "lat": 39.914104,
     "lng": -79.72298,
@@ -5957,7 +5957,7 @@
   },
   {
     "externalId": "4322",
-    "name": "System.Xml.XmlElement",
+    "name": "Larry's Sport Center",
     "address": "US Route 6 West Pike, Galeton, PA 16922, USA",
     "lat": 41.788331,
     "lng": -77.76308,
@@ -5975,7 +5975,7 @@
   },
   {
     "externalId": "1965",
-    "name": "System.Xml.XmlElement",
+    "name": "Barb's Harley-Davidson",
     "address": "Philadelphia Airport, Philadelphia, PA 19153, USA",
     "lat": 39.90055,
     "lng": -75.22505,
@@ -5983,7 +5983,7 @@
   },
   {
     "externalId": "1155",
-    "name": "System.Xml.XmlElement",
+    "name": "Noto's Harley-Davidson Shop",
     "address": "1022 Highway Route 315, Plains, PA 18702, USA",
     "lat": 41.2525,
     "lng": -75.83203,
@@ -6008,7 +6008,7 @@
   },
   {
     "externalId": "4155",
-    "name": "System.Xml.XmlElement",
+    "name": "McMahon's Harley-Davidson",
     "address": "613 7th Avenue, Beaver Falls, PA 15010, USA",
     "lat": 40.738492,
     "lng": -80.328576,
@@ -6026,7 +6026,7 @@
   },
   {
     "externalId": "4170",
-    "name": "System.Xml.XmlElement",
+    "name": "Vreeland's Harley-Davidson, Inc.",
     "address": "317 Montour Boulevard, Bloomsburg, PA 17815, USA",
     "lat": 40.986837,
     "lng": -76.480293,
@@ -6044,7 +6044,7 @@
   },
   {
     "externalId": "4222",
-    "name": "System.Xml.XmlElement",
+    "name": "M & S Harley-Davidson, Inc",
     "address": "160 Falling Spring Road, Chambersburg, PA 17201, USA",
     "lat": 39.926346,
     "lng": -77.634737,
@@ -6053,7 +6053,7 @@
   },
   {
     "externalId": "4239",
-    "name": "System.Xml.XmlElement",
+    "name": "Street Track'n Trail Harley-Davidson",
     "address": "13723 Conneaut Lake Rd., Conneaut Lake, PA 16316, USA",
     "lat": 41.610139,
     "lng": -80.277293,
@@ -6080,7 +6080,7 @@
   },
   {
     "externalId": "4269",
-    "name": "System.Xml.XmlElement",
+    "name": "Smaltz's Harley-Davidson, Inc.",
     "address": "12 Pottstown Pike, Eagle, PA 19480, USA",
     "lat": 40.076801,
     "lng": -75.6881,
@@ -6107,7 +6107,7 @@
   },
   {
     "externalId": "4309",
-    "name": "System.Xml.XmlElement",
+    "name": "Brian's Harley-Davidson",
     "address": "600 South Flowers Mill Road, Langhorne, PA 19047, USA",
     "lat": 40.168803,
     "lng": -74.897971,
@@ -6161,7 +6161,7 @@
   },
   {
     "externalId": "4386",
-    "name": "System.Xml.XmlElement",
+    "name": "Z & M Harley-Davidson Sales",
     "address": "6130 Route 30, Greensburg, PA 15601, USA",
     "lat": 40.30445,
     "lng": -79.58947,
@@ -6170,7 +6170,7 @@
   },
   {
     "externalId": "4396",
-    "name": "System.Xml.XmlElement",
+    "name": "White's Harley-Davidson Sales, Inc.",
     "address": "1515 E. Cumberland Street, Lebanon, PA 17042, USA",
     "lat": 40.348849,
     "lng": -76.384365,
@@ -6179,7 +6179,7 @@
   },
   {
     "externalId": "4415",
-    "name": "System.Xml.XmlElement",
+    "name": "Hannum's Harley-Davidson Sales, Inc.",
     "address": "1011 W. Baltimore Pike, Media, PA 19063, USA",
     "lat": 39.914919,
     "lng": -75.425262,
@@ -6206,7 +6206,7 @@
   },
   {
     "externalId": "4495",
-    "name": "System.Xml.XmlElement",
+    "name": "Schaeffer's H-D Sales & Service, Inc.",
     "address": "1123 Brick Hill Road, Orwigsburg, PA 17961, USA",
     "lat": 40.640167,
     "lng": -76.078219,
@@ -6269,7 +6269,7 @@
   },
   {
     "externalId": "4590",
-    "name": "System.Xml.XmlElement",
+    "name": "Dean's Harley-Davidson, Inc.",
     "address": "3255 State Road, Sellersville, PA 18960, USA",
     "lat": 40.327367,
     "lng": -75.336387,
@@ -6278,7 +6278,7 @@
   },
   {
     "externalId": "4592",
-    "name": "System.Xml.XmlElement",
+    "name": "Schoch's Harley-Davidson",
     "address": "4300 Manor Drive, Stroudsburg, PA 18360, USA",
     "lat": 40.950293,
     "lng": -75.287422,
@@ -6296,7 +6296,7 @@
   },
   {
     "externalId": "4687",
-    "name": "System.Xml.XmlElement",
+    "name": "Laugerman's Harley-Davidson Sales, Inc.",
     "address": "100 Arsenal Road, York, PA 17404, USA",
     "lat": 39.983664,
     "lng": -76.732085,
@@ -6404,7 +6404,7 @@
   },
   {
     "externalId": "60045",
-    "name": "System.Xml.XmlElement",
+    "name": "Hamilton & Bourassa",
     "address": "324 boul. LaSalle, Baie Comeau, QC G4Z 2S5, Canada",
     "lat": 49.21443971,
     "lng": -68.19142022,
@@ -6412,7 +6412,7 @@
   },
   {
     "externalId": "60101",
-    "name": "System.Xml.XmlElement",
+    "name": "Harley-Davidson de L'Outaouais",
     "address": "22 Mont-blue Boulevard, Gatineau, QC J8Z 1J1, Canada",
     "lat": 45.46231627,
     "lng": -75.74444831,
@@ -6437,7 +6437,7 @@
   },
   {
     "externalId": "63112",
-    "name": "System.Xml.XmlElement",
+    "name": "L'Ami Denis",
     "address": "2 rue Queen, Lennoxville, QC J1M 1H9, Canada",
     "lat": 45.3583,
     "lng": -71.8661,
@@ -6487,7 +6487,7 @@
   },
   {
     "externalId": "4751",
-    "name": "System.Xml.XmlElement",
+    "name": "Russ' Ocean State Harley-Davidson, Inc.",
     "address": "5 Albany Road, Warwick, RI 02888, USA",
     "lat": 41.749592,
     "lng": -71.436989,
@@ -6496,7 +6496,7 @@
   },
   {
     "externalId": "1877",
-    "name": "System.Xml.XmlElement",
+    "name": "Cox's Harley-Davidson of Rock Hill",
     "address": "1178 Galleria Boulevard, Rock Hill, SC 29730, USA",
     "lat": 34.931637,
     "lng": -80.971905,
@@ -6547,7 +6547,7 @@
   },
   {
     "externalId": "4766",
-    "name": "System.Xml.XmlElement",
+    "name": "Doug's Harley-Davidson",
     "address": "2207 TV Road, Florence, SC 29501, USA",
     "lat": 34.2443,
     "lng": -79.74482,
@@ -6634,7 +6634,7 @@
   },
   {
     "externalId": "2026",
-    "name": "System.Xml.XmlElement",
+    "name": "J & L Harley-Davidson South",
     "address": "5019 South Louise, Sioux Falls, SD 57108, USA",
     "lat": 43.500267,
     "lng": -96.771072,
@@ -6669,7 +6669,7 @@
   },
   {
     "externalId": "4871",
-    "name": "System.Xml.XmlElement",
+    "name": "J & L Harley-Davidson, Inc.",
     "address": "2601 West 60th Street North, Sioux Falls, SD 57107, USA",
     "lat": 43.601817,
     "lng": -96.764558,
@@ -6704,7 +6704,7 @@
   },
   {
     "externalId": "1011",
-    "name": "System.Xml.XmlElement",
+    "name": "Boswell's Harley-Davidson Shop of Cookeville",
     "address": "1424 Interstate Drive, Cookeville, TN 38501, USA",
     "lat": 36.137853,
     "lng": -85.509939,
@@ -6781,7 +6781,7 @@
   },
   {
     "externalId": "4894",
-    "name": "System.Xml.XmlElement",
+    "name": "Appleton's Harley-Davidson, Inc.",
     "address": "2501 Highway 41A Bypass, Clarksville, TN 37043, USA",
     "lat": 36.504956,
     "lng": -87.277461,
@@ -6844,7 +6844,7 @@
   },
   {
     "externalId": "4938",
-    "name": "System.Xml.XmlElement",
+    "name": "Boswell's Harley-Davidson",
     "address": "401 Fesslers Lane, Nashville, TN 37210, USA",
     "lat": 36.148217,
     "lng": -86.743326,
@@ -6853,7 +6853,7 @@
   },
   {
     "externalId": "4939",
-    "name": "System.Xml.XmlElement",
+    "name": "C & S Harley-Davidson of Nashville",
     "address": "4600 Delaware Avenue, Nashville, TN 37209, USA",
     "lat": 36.154634,
     "lng": -86.842589,
@@ -6871,7 +6871,7 @@
   },
   {
     "externalId": "4949",
-    "name": "System.Xml.XmlElement",
+    "name": "Abernathy's Harley-Davidson",
     "address": "1703 West Main Street, Union City, TN 38261, USA",
     "lat": 36.428541,
     "lng": -89.078522,
@@ -6880,7 +6880,7 @@
   },
   {
     "externalId": "8155",
-    "name": "System.Xml.XmlElement",
+    "name": "Boswell's Harley-Davidson Shop",
     "address": "2200 Gallatin Pike North, Madison, TN 37115, USA",
     "lat": 36.3048795,
     "lng": -86.688888,
@@ -7147,7 +7147,7 @@
   },
   {
     "externalId": "4962",
-    "name": "System.Xml.XmlElement",
+    "name": "Tripp's Harley-Davidson, Ltd.",
     "address": "6040 I-40 West, Amarillo, TX 79106, USA",
     "lat": 35.191063,
     "lng": -101.903082,
@@ -7472,7 +7472,7 @@
   },
   {
     "externalId": "5297",
-    "name": "System.Xml.XmlElement",
+    "name": "Whitt's Harley-Davidson Sales, Inc.",
     "address": "9321 Center Street, Manassas, VA 20110, USA",
     "lat": 38.750819,
     "lng": -77.479641,
@@ -7526,7 +7526,7 @@
   },
   {
     "externalId": "5346",
-    "name": "System.Xml.XmlElement",
+    "name": "Grove's Winchester Harley-Davidson",
     "address": "140 Independence Drive, Winchester, VA 22602, USA",
     "lat": 39.158622,
     "lng": -78.150129,
@@ -7722,7 +7722,7 @@
   },
   {
     "externalId": "1176",
-    "name": "System.Xml.XmlElement",
+    "name": "Stock's Harley-Davidson",
     "address": "3206 Menasha Avenue, Manitowoc, WI 54220, USA",
     "lat": 44.118949,
     "lng": -87.688193,
@@ -7794,7 +7794,7 @@
   },
   {
     "externalId": "5533",
-    "name": "System.Xml.XmlElement",
+    "name": "Mischler's Harley-Davidson BMW, LLC",
     "address": "N8131 Kellom Road, Beaver Dam, WI 53916, USA",
     "lat": 43.48997,
     "lng": -88.81914,
@@ -7839,7 +7839,7 @@
   },
   {
     "externalId": "5550",
-    "name": "System.Xml.XmlElement",
+    "name": "McCoy's Harley-Davidson Green Bay",
     "address": "2728 Manitowoc Road, Green Bay, WI 54311, USA",
     "lat": 44.465909,
     "lng": -87.948043,
@@ -7848,7 +7848,7 @@
   },
   {
     "externalId": "5559",
-    "name": "System.Xml.XmlElement",
+    "name": "Uke's Harley-Davidson, Inc.",
     "address": "5995 120th Avenue, Kenosha, WI 53144, USA",
     "lat": 42.582463,
     "lng": -87.952213,
@@ -7874,7 +7874,7 @@
   },
   {
     "externalId": "5584",
-    "name": "System.Xml.XmlElement",
+    "name": "Bala's Harley-Davidson, Inc.",
     "address": "N 4833 Highway 58, Mauston, WI 53948, USA",
     "lat": 43.789015,
     "lng": -90.076754,
@@ -7910,7 +7910,7 @@
   },
   {
     "externalId": "5603",
-    "name": "System.Xml.XmlElement",
+    "name": "Hal's Harley-Davidson, Inc.",
     "address": "1925 S. Moorland Road, New Berlin, WI 53151, USA",
     "lat": 43.009197,
     "lng": -88.107858,
@@ -7964,7 +7964,7 @@
   },
   {
     "externalId": "5629",
-    "name": "System.Xml.XmlElement",
+    "name": "Doc's Harley-Davidson of Shawano",
     "address": "W2709 State Highway 29, Bonduel, WI 54107, USA",
     "lat": 44.702725,
     "lng": -88.369396,
@@ -7982,7 +7982,7 @@
   },
   {
     "externalId": "8199",
-    "name": "System.Xml.XmlElement",
+    "name": "Bala's Harley-Davidson of Wisconsin Dells",
     "address": "524 Wisconsin Dells Pkwy, Wisconsin Dells, WI 53965, USA",
     "lat": 43.5953575,
     "lng": -89.793536,
@@ -8035,7 +8035,7 @@
   },
   {
     "externalId": "5443",
-    "name": "System.Xml.XmlElement",
+    "name": "Mike's Harley-Davidson Sales",
     "address": "US 119 Preece Bottom Road, Delbarton, WV 25670, USA",
     "lat": 37.70177,
     "lng": -82.18563,
@@ -8044,7 +8044,7 @@
   },
   {
     "externalId": "5470",
-    "name": "System.Xml.XmlElement",
+    "name": "B & B Harley-Davidson Cycle & Mower Sales",
     "address": "100 Alexander Avenue, Nutter Fort, WV 26301, USA",
     "lat": 39.263676,
     "lng": -80.333439,
@@ -8052,7 +8052,7 @@
   },
   {
     "externalId": "2201",
-    "name": "System.Xml.XmlElement",
+    "name": "Charlie's Harley-Davidson",
     "address": "408 4th Street, Huntington, WV 25701, USA",
     "lat": 38.419006,
     "lng": -82.452164,

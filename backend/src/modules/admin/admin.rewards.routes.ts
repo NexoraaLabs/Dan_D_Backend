@@ -23,6 +23,7 @@ const dealerSchema = z.object({
   active: z.boolean().optional(),
   // Marks the dealership closed (or reopens it); stored as closedAt.
   closed: z.boolean().optional(),
+  boutique: z.boolean().optional(),
 });
 
 // Keeps the original closing date when a closed dealer is saved again.
@@ -39,7 +40,14 @@ adminDealersRouter.get(
       .extend({
         search: z.string().trim().optional(),
         active: z.enum(["true", "false"]).optional(),
-        status: z.enum(["open", "closed", "archived"]).optional(),
+        status: z.enum(["open", "closed", "archived", "boutique"]).optional(),
+        // Two-letter US state or Canadian province, e.g. "SD" or "AB".
+        state: z
+          .string()
+          .trim()
+          .regex(/^[A-Za-z]{2}$/)
+          .transform((s) => s.toUpperCase())
+          .optional(),
       })
       .parse(req.query);
     const status: Prisma.DealerWhereInput =
@@ -49,10 +57,16 @@ adminDealersRouter.get(
           ? { active: true, closedAt: { not: null } }
           : q.status === "archived"
             ? { active: false }
-            : { active: q.active === undefined ? undefined : q.active === "true" };
+            : q.status === "boutique"
+              ? { boutique: true }
+              : { active: q.active === undefined ? undefined : q.active === "true" };
     const where: Prisma.DealerWhereInput = {
       ...status,
-      ...(q.search ? { OR: [{ name: { contains: q.search } }, { address: { contains: q.search } }] } : {}),
+      AND: [
+        ...(q.search ? [{ OR: [{ name: { contains: q.search } }, { address: { contains: q.search } }] }] : []),
+        // Addresses read "street, City, ST zip, Country".
+        ...(q.state ? [{ address: { contains: `, ${q.state} ` } }] : []),
+      ],
     };
     const [items, total] = await Promise.all([
       prisma.dealer.findMany({ where, include: { _count: { select: { checkIns: true } } }, orderBy: { name: "asc" }, ...pageArgs(q) }),

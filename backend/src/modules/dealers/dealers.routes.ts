@@ -15,12 +15,13 @@ const nearbySchema = z.object({
   radiusKm: z.coerce.number().default(50),
 });
 
-// Screens: Map, Map - Dealers List (1/2)
+// Screens: Map, Map - Dealers List (1/2). Only open dealers: closed ones are off the map
+// (their chips still count in collections, and they stay in the chip picker).
 dealersRouter.get(
   "/nearby",
   asyncHandler(async (req, res) => {
     const q = nearbySchema.parse(req.query);
-    const all = await prisma.dealer.findMany({ where: { active: true } });
+    const all = await prisma.dealer.findMany({ where: { active: true, closedAt: null } });
     const nearby = all
       .map((d) => ({ ...d, distanceKm: distanceKm(q.lat, q.lng, d.lat, d.lng) }))
       .filter((d) => d.distanceKm <= q.radiusKm)
@@ -45,6 +46,8 @@ dealersRouter.get(
 const searchSchema = z.object({
   search: z.string().trim().max(100).default(""),
   limit: z.coerce.number().int().min(1).max(50).default(20),
+  // The map search lists open dealers only; the chip picker keeps closed ones.
+  openOnly: z.enum(["true", "false"]).default("false").transform((v) => v === "true"),
 });
 
 // Words that are on almost every dealer's name, so they don't narrow a search.
@@ -63,11 +66,13 @@ dealersRouter.get(
       .slice(0, 6);
     const dealers = await prisma.dealer.findMany({
       where: {
-        active: true,
+        // The map search shows dealers on the map; the chip picker finds every dealer,
+        // switched off or closed, because chips from them still count.
+        ...(q.openOnly ? { active: true, closedAt: null } : {}),
         AND: words.map((w) => ({ OR: [{ name: { contains: w } }, { address: { contains: w } }] })),
       },
       // Closed dealers stay pickable: a chip from one is still a chip from that dealer.
-      select: { id: true, name: true, address: true, lat: true, lng: true, closedAt: true },
+      select: { id: true, name: true, address: true, lat: true, lng: true, closedAt: true, boutique: true },
       orderBy: { name: "asc" },
       take: q.limit,
     });
