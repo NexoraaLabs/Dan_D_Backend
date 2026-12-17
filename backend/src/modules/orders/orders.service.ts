@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/prisma";
 import { env } from "../../config/env";
 import { HttpError, badRequest, forbidden, notFound } from "../../utils/httpError";
-import { cancelPaymentIntent, createPaymentIntent, getPaymentIntent, refundPayment, stripeEnabled, transferToSeller } from "../../utils/stripe";
+import { cancelPaymentIntent, createPaymentIntent, ensureCustomer, getPaymentIntent, refundPayment, stripeEnabled, transferToSeller } from "../../utils/stripe";
 import { recordAudit } from "../admin/admin.shared";
 import { syncPayoutAccount } from "../payouts/payouts.service";
 import { createNotification } from "../notifications/notifications.service";
@@ -108,7 +108,14 @@ async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
   });
 
   try {
-    const intent = await createPaymentIntent({ amountCents: order.totalCents, orderId: order.id, buyerId: input.buyerId });
+    const customerId = await buyerCustomerId(input.buyerId);
+    const intent = await createPaymentIntent({
+      amountCents: order.totalCents,
+      orderId: order.id,
+      buyerId: input.buyerId,
+      customerId,
+      description: `DAN D order #${order.id}`,
+    });
     const saved = await prisma.order.update({
       where: { id: order.id },
       data: { paymentIntentId: intent.id },
@@ -119,6 +126,25 @@ async function checkoutWithStripe(input: Parameters<typeof checkout>[0]) {
     await releaseOrder(order.id);
     throw err;
   }
+}
+
+/** The buyer's Stripe Customer, made on their first card checkout, so their payments show under them in Stripe. */
+async function buyerCustomerId(buyerId: number) {
+  const buyer = await prisma.user.findUnique({
+    where: { id: buyerId },
+    select: { email: true, username: true, fullName: true, stripeCustomerId: true },
+  });
+  if (!buyer) throw notFound("User not found");
+  const customerId = await ensureCustomer({
+    userId: buyerId,
+    email: buyer.email,
+    name: buyer.fullName?.trim() || buyer.username,
+    existingId: buyer.stripeCustomerId,
+  });
+  if (customerId !== buyer.stripeCustomerId) {
+    await prisma.user.update({ where: { id: buyerId }, data: { stripeCustomerId: customerId } });
+  }
+  return customerId;
 }
 
 /** Buyer closed the payment sheet: cancel the unpaid order now rather than in 30 minutes. */

@@ -77,6 +77,9 @@ model User {
   // stay off until Stripe has the seller's bank and ID details.
   stripeAccountId      String?  @unique
   stripePayoutsEnabled Boolean  @default(false)
+  // Stripe Customer for this user as a buyer: their card payments are listed
+  // under it in the Stripe dashboard. Created on the first card checkout.
+  stripeCustomerId     String?  @unique
 
   isAdmin             Boolean       @default(false)
   status              AccountStatus @default(ACTIVE)

@@ -43,13 +43,52 @@ async function call<T>(method: "GET" | "POST", path: string, params?: Parameters
   return data;
 }
 
-export function createPaymentIntent(input: { amountCents: number; orderId: number; buyerId: number }) {
+/**
+ * Returns a Stripe Customer id for a buyer. Reuses the stored one while Stripe still
+ * has it; makes a new one if there is none, or if it was deleted or belongs to other
+ * keys (test vs live, or a different Stripe account).
+ */
+export async function ensureCustomer(input: {
+  userId: number;
+  email: string;
+  name: string;
+  existingId: string | null;
+}): Promise<string> {
+  if (input.existingId) {
+    const res = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(input.existingId)}`, {
+      headers: { Authorization: `Bearer ${env.stripeSecretKey}` },
+      signal: AbortSignal.timeout(15_000),
+    });
+    const data = (await res.json()) as { id?: string; deleted?: boolean; error?: { code?: string } };
+    if (res.ok && data.id && !data.deleted) return data.id;
+    if (res.status !== 404) {
+      console.error(`[stripe] GET /customers -> ${res.status}`, data.error);
+      throw new HttpError(502, "Payment provider error. Try again.");
+    }
+  }
+  const customer = await call<{ id: string }>("POST", "/customers", {
+    email: input.email,
+    name: input.name,
+    metadata: { userId: input.userId },
+  });
+  return customer.id;
+}
+
+export function createPaymentIntent(input: {
+  amountCents: number;
+  orderId: number;
+  buyerId: number;
+  customerId: string;
+  description: string;
+}) {
   return call<PaymentIntent>(
     "POST",
     "/payment_intents",
     {
       amount: input.amountCents,
       currency: "usd",
+      customer: input.customerId,
+      description: input.description,
       // Cards only: bank debits take days to clear and would outlive the 30-minute hold on the chip.
       "payment_method_types[0]": "card",
       metadata: { orderId: input.orderId, buyerId: input.buyerId },
