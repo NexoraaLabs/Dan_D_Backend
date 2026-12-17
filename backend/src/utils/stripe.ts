@@ -80,22 +80,38 @@ export function refundPayment(input: { paymentIntentId: string; orderId: number 
 
 export type ConnectAccount = { id: string; payouts_enabled: boolean; details_submitted: boolean };
 
-export function createConnectAccount(input: { userId: number; email: string; country: "US" | "CA" }) {
-  return call<ConnectAccount>(
-    "POST",
-    "/accounts",
-    {
-      type: "express",
-      country: input.country,
-      email: input.email,
-      "capabilities[transfers][requested]": "true",
-      // A Canadian seller is paid by a US platform, which Stripe only allows
-      // under the recipient agreement (no card payments on their account).
-      ...(input.country === "CA" ? { "tos_acceptance[service_agreement]": "recipient" } : {}),
-      metadata: { userId: input.userId },
+// Stripe accounts opened in late 2026 can't create connected accounts through
+// v1 /accounts any more, only through v2 (JSON body, pinned version). Everything
+// else about a seller (onboarding link, status, transfers) still goes through v1.
+const STRIPE_V2_VERSION = "2026-12-16.endive";
+
+export async function createConnectAccount(input: { userId: number; email: string; country: "US" | "CA" }) {
+  const res = await fetch("https://api.stripe.com/v2/core/accounts", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.stripeSecretKey}`,
+      "Stripe-Version": STRIPE_V2_VERSION,
+      "Content-Type": "application/json",
+      "Idempotency-Key": `connect-account-v2-${input.userId}`,
     },
-    `connect-account-${input.userId}`
-  );
+    body: JSON.stringify({
+      contact_email: input.email,
+      identity: { country: input.country },
+      dashboard: "express",
+      // DAN D pays Stripe's fees and covers refunds and disputes.
+      defaults: { responsibilities: { fees_collector: "application", losses_collector: "application" } },
+      // Sellers only receive transfers; they never take card payments themselves.
+      configuration: { recipient: { capabilities: { stripe_balance: { stripe_transfers: { requested: true } } } } },
+      metadata: { userId: String(input.userId) },
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  const data = (await res.json()) as { id?: string; error?: { message?: string } };
+  if (!res.ok || !data.id) {
+    console.error(`[stripe] POST /v2/core/accounts -> ${res.status}`, data.error);
+    throw new HttpError(502, "Payment provider error. Try again.");
+  }
+  return { id: data.id };
 }
 
 export function getConnectAccount(id: string) {
