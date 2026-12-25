@@ -14,7 +14,7 @@ auctionsRouter.get(
   asyncHandler(async (req, res) => {
     const auction = await prisma.auction.findUnique({
       where: { id: Number(req.params.id) },
-      include: { listing: { include: { item: { include: { images: true } } } }, bids: { orderBy: { amountCents: "desc" }, take: 20, include: { bidder: { select: { id: true, username: true } } } } },
+      include: { listing: { include: { item: { include: { images: { orderBy: { position: "asc" as const } } } } } }, bids: { orderBy: { amountCents: "desc" }, take: 20, include: { bidder: { select: { id: true, username: true } } } } },
     });
     if (!auction) throw notFound("Auction not found");
     if ((await blockStatus(optionalUserId(req), auction.listing.sellerId)).blockedMe) throw notFound("Auction not found");

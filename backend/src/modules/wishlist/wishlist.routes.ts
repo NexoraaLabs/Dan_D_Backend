@@ -15,7 +15,7 @@ wishlistRouter.get(
   asyncHandler(async (req, res) => {
     const entries = await prisma.wishlist.findMany({
       where: { userId: req.userId! },
-      include: { category: true, matchedItem: { include: { images: true } } },
+      include: { category: true, matchedItem: { include: { images: { orderBy: { position: "asc" as const } } } } },
       orderBy: { createdAt: "desc" },
     });
     res.json(entries);
@@ -68,7 +68,7 @@ wishlistRouter.get(
         ownerId: { notIn: [req.userId!, ...hidden] },
         title: { contains: entry.query },
       },
-      include: { images: true, owner: { select: { id: true, username: true, avatarUrl: true } } },
+      include: { images: { orderBy: { position: "asc" as const } }, owner: { select: { id: true, username: true, avatarUrl: true } } },
       take: 20,
     });
     res.json(matches);

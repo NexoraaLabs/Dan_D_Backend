@@ -35,7 +35,7 @@ const listQuerySchema = z
 const DISTANCE_CANDIDATE_CAP = 1000;
 
 const listInclude = {
-  item: { include: { images: true, category: true } },
+  item: { include: { images: { orderBy: { position: "asc" as const } }, category: true } },
   // lat/lng are only read to compute distanceKm and are stripped before responding.
   seller: { select: { id: true, username: true, avatarUrl: true, lat: true, lng: true } },
   auction: true,
@@ -103,7 +103,7 @@ marketplaceRouter.get(
     const listing = await prisma.marketplaceListing.findUnique({
       where: { id: Number(req.params.id) },
       include: {
-        item: { include: { images: true } },
+        item: { include: { images: { orderBy: { position: "asc" as const } } } },
         // Public fields only: the full row carries passwordHash, email, phone and exact location.
         seller: { select: { id: true, username: true, fullName: true, avatarUrl: true, bio: true, createdAt: true } },
         auction: { include: { bids: { orderBy: { amountCents: "desc" }, take: 5 } } },

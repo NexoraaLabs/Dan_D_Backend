@@ -45,9 +45,9 @@ async function loadTarget(targetType: ReportTargetType, targetId: number) {
         select: { id: true, username: true, fullName: true, avatarUrl: true, bio: true, status: true, createdAt: true },
       });
     case "ITEM":
-      return prisma.item.findUnique({ where: { id: targetId }, include: { images: true, listing: true } });
+      return prisma.item.findUnique({ where: { id: targetId }, include: { images: { orderBy: { position: "asc" as const } }, listing: true } });
     case "LISTING":
-      return prisma.marketplaceListing.findUnique({ where: { id: targetId }, include: { item: { include: { images: true } }, auction: true } });
+      return prisma.marketplaceListing.findUnique({ where: { id: targetId }, include: { item: { include: { images: { orderBy: { position: "asc" as const } } } }, auction: true } });
     case "MESSAGE":
       return prisma.message.findUnique({ where: { id: targetId } });
   }

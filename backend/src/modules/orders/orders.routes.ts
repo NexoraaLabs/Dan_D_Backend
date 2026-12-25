@@ -17,7 +17,7 @@ ordersRouter.get(
   asyncHandler(async (req, res) => {
     const orders = await prisma.order.findMany({
       where: { OR: [{ buyerId: req.userId! }, { sellerId: req.userId! }] },
-      include: { items: { include: { item: { include: { images: true } } } }, listing: true, buyer: { select: { id: true, username: true, fullName: true, avatarUrl: true } }, seller: { select: { id: true, username: true, fullName: true, avatarUrl: true } } },
+      include: { items: { include: { item: { include: { images: { orderBy: { position: "asc" as const } } } } } }, listing: true, buyer: { select: { id: true, username: true, fullName: true, avatarUrl: true } }, seller: { select: { id: true, username: true, fullName: true, avatarUrl: true } } },
       orderBy: { createdAt: "desc" },
     });
     res.json(orders);
@@ -30,7 +30,7 @@ ordersRouter.get(
   asyncHandler(async (req, res) => {
     const order = await prisma.order.findUnique({
       where: { id: Number(req.params.id) },
-      include: { items: { include: { item: { include: { images: true } } } }, listing: true, shippingAddress: true, buyer: { select: { id: true, username: true, fullName: true, avatarUrl: true } }, seller: { select: { id: true, username: true, fullName: true, avatarUrl: true } } },
+      include: { items: { include: { item: { include: { images: { orderBy: { position: "asc" as const } } } } } }, listing: true, shippingAddress: true, buyer: { select: { id: true, username: true, fullName: true, avatarUrl: true } }, seller: { select: { id: true, username: true, fullName: true, avatarUrl: true } } },
     });
     if (!order) throw notFound("Order not found");
     if (order.buyerId !== req.userId && order.sellerId !== req.userId) throw forbidden();
@@ -124,7 +124,7 @@ ordersRouter.get(
   asyncHandler(async (req, res) => {
     const requests = await prisma.orderRequest.findMany({
       where: { OR: [{ buyerId: req.userId! }, { sellerId: req.userId! }] },
-      include: { listing: { include: { item: { include: { images: true } } } } },
+      include: { listing: { include: { item: { include: { images: { orderBy: { position: "asc" as const } } } } } } },
       orderBy: { createdAt: "desc" },
     });
     res.json(requests);

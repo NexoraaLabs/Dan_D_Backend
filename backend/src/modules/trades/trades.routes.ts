@@ -28,7 +28,7 @@ tradesRouter.get(
   asyncHandler(async (req, res) => {
     const trades = await prisma.tradeRequest.findMany({
       where: { OR: [{ initiatorId: req.userId! }, { recipientId: req.userId! }] },
-      include: { offerItems: { include: { item: { include: { images: true } } } }, initiator: { select: tradeUserSelect }, recipient: { select: tradeUserSelect } },
+      include: { offerItems: { include: { item: { include: { images: { orderBy: { position: "asc" as const } } } } } }, initiator: { select: tradeUserSelect }, recipient: { select: tradeUserSelect } },
       orderBy: { createdAt: "desc" },
     });
     res.json(trades);
@@ -41,7 +41,7 @@ tradesRouter.get(
   asyncHandler(async (req, res) => {
     const trade = await prisma.tradeRequest.findUnique({
       where: { id: Number(req.params.id) },
-      include: { offerItems: { include: { item: { include: { images: true } } } }, initiator: { select: tradeUserSelect }, recipient: { select: tradeUserSelect } },
+      include: { offerItems: { include: { item: { include: { images: { orderBy: { position: "asc" as const } } } } } }, initiator: { select: tradeUserSelect }, recipient: { select: tradeUserSelect } },
     });
     if (!trade) throw notFound("Trade request not found");
     if (trade.initiatorId !== req.userId && trade.recipientId !== req.userId) throw forbidden();

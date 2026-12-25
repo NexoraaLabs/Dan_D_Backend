@@ -43,6 +43,8 @@ export const env = {
   googleServiceAccountJson: process.env.GOOGLE_SERVICE_ACCOUNT_JSON,
   // Optional secret the Pub/Sub push URL must carry as ?token=… (Google Play notifications).
   googleRtdnToken: process.env.GOOGLE_RTDN_TOKEN,
+  // Google Places API (New) key for the admin dealer address search. Unset = admin uses the free Photon search.
+  googlePlacesApiKey: process.env.GOOGLE_PLACES_API_KEY,
   // Push notifications (Firebase Cloud Messaging, Android + iOS + web): the Firebase service
   // account key JSON (Project settings -> Service accounts -> Generate new private key), on one line.
   firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON,

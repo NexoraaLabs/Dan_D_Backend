@@ -41,6 +41,14 @@ import { leaderboardRouter, officialChipsRouter, walletRouter } from "./modules/
 import { stripeWebhookRouter } from "./modules/orders/stripe-webhook.routes";
 import { payoutsRouter } from "./modules/payouts/payouts.routes";
 import { adminPayoutsRouter } from "./modules/admin/admin.payouts.routes";
+import {
+  adminDeleteChipRouter,
+  adminDeleteCollectionRouter,
+  adminDeletePayoutRouter,
+  adminItemsRouter,
+  adminListingsRouter,
+} from "./modules/admin/admin.delete.routes";
+import { adminPlacesRouter } from "./modules/admin/admin.places.routes";
 import { requireAdmin } from "./middleware/auth";
 import { errorHandler, notFoundHandler } from "./middleware/error";
 
@@ -126,6 +134,12 @@ export function createApp() {
   app.use("/api/admin/check-ins", adminCheckInsRouter);
   app.use("/api/admin/points", adminPointsRouter);
   app.use("/api/admin/payouts", adminPayoutsRouter);
+  app.use("/api/admin/payouts", adminDeletePayoutRouter);
+  app.use("/api/admin/collections", adminDeleteCollectionRouter);
+  app.use("/api/admin/official-chips", adminDeleteChipRouter);
+  app.use("/api/admin/items", adminItemsRouter);
+  app.use("/api/admin/listings", adminListingsRouter);
+  app.use("/api/admin/places", adminPlacesRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

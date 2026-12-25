@@ -73,7 +73,7 @@ collectionsRouter.get(
       ? await prisma.collection.findUnique({
           where: { id },
           include: {
-            items: { include: { images: true } },
+            items: { include: { images: { orderBy: { position: "asc" as const } } } },
             parent: { select: { id: true, name: true } },
             children: { include: { _count: { select: { items: true } } } },
           },

@@ -28,7 +28,7 @@ adminPayoutsRouter.get(
         include: {
           seller: { select: sellerSelect },
           buyer: { select: adminUserSelect },
-          items: { include: { item: { select: { id: true, title: true, images: { take: 1 } } } } },
+          items: { include: { item: { select: { id: true, title: true, images: { orderBy: { position: "asc" as const }, take: 1 } } } } },
         },
         orderBy: [{ payoutStatus: "desc" }, { deliveredAt: "asc" }, { createdAt: "asc" }],
         ...pageArgs(q),

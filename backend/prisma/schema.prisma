@@ -644,6 +644,8 @@ model Dealer {
   closedAt   DateTime?
   // Retail store, boutique or outpost rather than a full dealership. Shown with a bag on the map.
   boutique   Boolean   @default(false)
+  // Motorcycle brand, sets the pin colour (src/modules/dealers/brands.ts). Every imported dealer is Harley-Davidson.
+  brand      String    @default("harley_davidson") @db.VarChar(40)
   createdAt  DateTime  @default(now())
 
   checkIns DealerCheckIn[]

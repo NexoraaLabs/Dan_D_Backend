@@ -90,7 +90,7 @@ itemsRouter.get(
     const [items, total] = await Promise.all([
       prisma.item.findMany({
         where,
-        include: { images: true, category: true, dealer: { select: DEALER_FIELDS } },
+        include: { images: { orderBy: { position: "asc" as const } }, category: true, dealer: { select: DEALER_FIELDS } },
         orderBy: { createdAt: "desc" },
         skip: (q.page - 1) * q.pageSize,
         take: q.pageSize,
@@ -108,7 +108,7 @@ itemsRouter.get(
     const item = await prisma.item.findUnique({
       where: { id: Number(req.params.id) },
       include: {
-        images: true,
+        images: { orderBy: { position: "asc" as const } },
         category: true,
         dealer: { select: DEALER_FIELDS },
         owner: { select: { id: true, username: true, avatarUrl: true } },
@@ -120,6 +120,16 @@ itemsRouter.get(
     res.json(item);
   })
 );
+
+const ITEM_TYPES = ["chip", "dip-dot", "plate", "plate-frame", "key-ring", "other"] as const;
+const FOLDER_FOR_TYPE: Record<(typeof ITEM_TYPES)[number], string> = {
+  chip: "dealer-chips",
+  "dip-dot": "dip-dots",
+  plate: "dealer-plates",
+  "plate-frame": "dealer-plate-frames",
+  "key-ring": "dealer-key-rings",
+  other: "dealer-chips",
+};
 
 const createSchema = z.object({
   // Optional: a chip with a dealer is titled with the dealer's name.
@@ -135,7 +145,11 @@ const createSchema = z.object({
   brand: z.string().optional(),
   year: z.number().int().optional(),
   estimatedValueCents: z.number().int().optional(),
-  imageUrls: z.array(z.string().url()).default([]),
+  // Photo 1 is the front, photo 2 the back of the chip (client, Dec 2026: "store both sides").
+  imageUrls: z.array(z.string().url()).max(6).default([]),
+  // What was photographed; picks the default folder when no collectionId is given
+  // (a plate goes to Dealer Plates, a key ring to Dealer Key Rings, ...).
+  itemType: z.enum(ITEM_TYPES).optional(),
 });
 
 // Screens: Add Item - Camera Scan -> Item Details Form - Trade/Sale/Auction -> Add to Collection
@@ -143,7 +157,7 @@ itemsRouter.post(
   "/",
   requireAuth,
   asyncHandler(async (req, res) => {
-    const input = createSchema.parse(req.body);
+    const { itemType, ...input } = createSchema.parse(req.body);
     await assertCanAddItem(req.userId!);
     const dealer = await dealerName(input.dealerId);
 
@@ -155,7 +169,7 @@ itemsRouter.post(
         status: input.status,
         rarity: input.rarity,
         categoryId: input.categoryId,
-        collectionId: input.collectionId ?? (await defaultCollectionId(req.userId!)),
+        collectionId: input.collectionId ?? (await defaultCollectionId(req.userId!, FOLDER_FOR_TYPE[itemType ?? "chip"])),
         dealerId: input.dealerId ?? undefined,
         condition: input.condition,
         brand: input.brand,
@@ -163,13 +177,14 @@ itemsRouter.post(
         estimatedValueCents: input.estimatedValueCents,
         images: { create: input.imageUrls.map((url, position) => ({ url, position })) },
       },
-      include: { images: true, dealer: { select: DEALER_FIELDS } },
+      include: { images: { orderBy: { position: "asc" as const } }, dealer: { select: DEALER_FIELDS } },
     });
     res.status(201).json(item);
   })
 );
 
-const updateSchema = createSchema.partial().omit({ imageUrls: true });
+// imageUrls on PATCH replaces the photos (e.g. adding the back of the chip later).
+const updateSchema = createSchema.partial().omit({ itemType: true }).extend({ imageUrls: z.array(z.string().url()).min(1).max(6).optional() });
 
 itemsRouter.patch(
   "/:id",
@@ -180,10 +195,15 @@ itemsRouter.patch(
     if (!existing) throw notFound("Item not found");
     if (existing.ownerId !== req.userId) throw forbidden();
     const dealer = await dealerName(input.dealerId);
+    const { imageUrls, ...fields } = input;
     const item = await prisma.item.update({
       where: { id: existing.id },
-      data: { ...input, ...(dealer ? { title: dealer } : {}) },
-      include: { images: true, dealer: { select: DEALER_FIELDS } },
+      data: {
+        ...fields,
+        ...(dealer ? { title: dealer } : {}),
+        ...(imageUrls ? { images: { deleteMany: {}, create: imageUrls.map((url, position) => ({ url, position })) } } : {}),
+      },
+      include: { images: { orderBy: { position: "asc" as const } }, dealer: { select: DEALER_FIELDS } },
     });
     res.json(item);
   })

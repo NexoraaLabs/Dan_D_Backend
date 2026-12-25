@@ -6,8 +6,14 @@ import { distanceKm } from "../../utils/geo";
 import { optionalUserId, requireAuth } from "../../middleware/auth";
 import { checkIn, lastCheckIns } from "../rewards/checkins.service";
 import { CHECK_IN_COOLDOWN_MS, CHECK_IN_RADIUS_M } from "../rewards/points";
+import { DEALER_BRANDS, withBrand } from "./brands";
 
 export const dealersRouter = Router();
+
+// Brand list with marker colours, for the admin brand picker and map legends.
+dealersRouter.get("/brands", (_req, res) => {
+  res.json(DEALER_BRANDS);
+});
 
 const nearbySchema = z.object({
   lat: z.coerce.number(),
@@ -33,7 +39,7 @@ dealersRouter.get(
       nearby.map((d) => {
         const at = last.get(d.id);
         return {
-          ...d,
+          ...withBrand(d),
           lastCheckInAt: at ?? null,
           nextCheckInAt: at ? new Date(at.getTime() + CHECK_IN_COOLDOWN_MS) : null,
           checkInRadiusM: CHECK_IN_RADIUS_M,
@@ -72,11 +78,11 @@ dealersRouter.get(
         AND: words.map((w) => ({ OR: [{ name: { contains: w } }, { address: { contains: w } }] })),
       },
       // Closed dealers stay pickable: a chip from one is still a chip from that dealer.
-      select: { id: true, name: true, address: true, lat: true, lng: true, closedAt: true, boutique: true },
+      select: { id: true, name: true, address: true, lat: true, lng: true, closedAt: true, boutique: true, brand: true, phone: true, website: true },
       orderBy: { name: "asc" },
       take: q.limit,
     });
-    res.json(dealers);
+    res.json(dealers.map(withBrand));
   })
 );
 
