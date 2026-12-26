@@ -115,7 +115,7 @@ adminDealersRouter.post(
     const { closed, ...data } = dealerSchema.parse(req.body);
     const dealer = await prisma.dealer.create({ data: { ...data, ...openFields(closed ?? false) } });
     await recordAudit(prisma, { actorId: req.userId!, action: "dealer.create", targetType: "dealer", targetId: dealer.id });
-    res.status(201).json(dealer);
+    res.status(201).json(withBrand(dealer));
   })
 );
 
@@ -128,7 +128,7 @@ adminDealersRouter.patch(
     if (!existing) throw notFound("Dealer not found");
     const dealer = await prisma.dealer.update({ where: { id }, data: { ...data, ...openFields(closed, existing.closedAt) } });
     await recordAudit(prisma, { actorId: req.userId!, action: "dealer.update", targetType: "dealer", targetId: id, data: { ...data, closed } });
-    res.json(dealer);
+    res.json(withBrand(dealer));
   })
 );
 
