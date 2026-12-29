@@ -22,6 +22,9 @@ stripeWebhookRouter.post(
         await markOrderPaid(object.id, object.latest_charge);
         break;
       case "payment_intent.payment_failed":
+        // One declined card doesn't end the checkout: the buyer can try another card on the
+        // same payment. The order stays PENDING until it is paid, abandoned or expires.
+        break;
       case "payment_intent.canceled":
         await failOrderPayment(object.id);
         break;

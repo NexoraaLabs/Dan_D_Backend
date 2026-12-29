@@ -15,8 +15,8 @@ export const PAYMENT_WINDOW_MS = 30 * 60 * 1000;
 //
 // With STRIPE_SECRET_KEY set, checkout creates a PENDING order, reserves the
 // listing and returns a PaymentIntent client secret for the app's payment
-// sheet. The Stripe webhook then marks the order PAID (or releases the
-// listing). Without it, checkout is stubbed and the order is PAID at once.
+// sheet. The Stripe webhook then marks the order PAID. A declined card leaves it
+// PENDING so the buyer can try another one. Without it, checkout is stubbed and the order is PAID at once.
 export async function checkout(input: {
   buyerId: number;
   listingId: number;
@@ -171,16 +171,41 @@ export async function releaseOrder(orderId: number) {
 // Stripe webhook outcomes. Both are idempotent: Stripe retries deliveries.
 export async function markOrderPaid(paymentIntentId: string, chargeId?: string | null) {
   const order = await prisma.order.findUnique({ where: { paymentIntentId } });
-  if (!order || order.status !== "PENDING") return;
-  await prisma.order.update({
-    where: { id: order.id },
+  if (!order) return;
+  // Conditional update: the order may be cancelled between the read above and this write.
+  const paid = await prisma.order.updateMany({
+    where: { id: order.id, status: "PENDING" },
     data: { status: "PAID", payoutStatus: "HELD", chargeId: chargeId ?? undefined },
   });
+  if (paid.count === 0) return refundCancelledOrder(order.id, paymentIntentId, chargeId);
   await createNotification(prisma, {
     userId: order.sellerId,
     type: "order_placed",
     title: "Your item sold!",
     data: { orderId: order.id },
+  });
+}
+
+/**
+ * The payment went through after the order was cancelled, so its chip may already be sold to
+ * someone else: give the money back. If Stripe refuses, this throws and the webhook is retried.
+ */
+async function refundCancelledOrder(orderId: number, paymentIntentId: string, chargeId?: string | null) {
+  const order = await prisma.order.findUnique({ where: { id: orderId } });
+  // payoutStatus is NONE only if the order was never paid; REFUNDED means this is a repeat delivery.
+  if (!order || order.status !== "CANCELLED" || order.payoutStatus !== "NONE") return;
+  await refundPayment({ paymentIntentId, orderId });
+  const refunded = await prisma.order.updateMany({
+    where: { id: orderId, status: "CANCELLED", payoutStatus: "NONE" },
+    data: { payoutStatus: "REFUNDED", chargeId: chargeId ?? undefined },
+  });
+  if (refunded.count === 0) return;
+  await createNotification(prisma, {
+    userId: order.buyerId,
+    type: "order_status",
+    title: "Payment refunded",
+    body: "Your payment arrived after the order was cancelled, so it has been refunded.",
+    data: { orderId },
   });
 }
 
